@@ -1,3 +1,4 @@
+import { activeNotificationFilter, isActiveNotification } from '@/lib/notifications';
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -10,10 +11,7 @@ import { Bell, Check, Trash2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 
-const typeIcons: Record<string, string> = {
-  new_lesson: '📚', quiz_deadline: '⏰', streak_reminder: '🔥',
-  achievement: '🏆', certificate: '🎓', info: 'ℹ️',
-};
+const typeIcons: Record<string, string> = { info: 'ℹ️', success: '✅', warning: '⚠️', announcement: '📢' };
 
 const NotificationsPage: React.FC = () => {
   const { user } = useAuth();
@@ -24,22 +22,26 @@ const NotificationsPage: React.FC = () => {
   useEffect(() => { if (user) fetchAll(); }, [user]);
 
   const fetchAll = async () => {
+    if (!user) return;
     const { data } = await supabase
       .from('notifications').select('*')
-      .eq('user_id', user!.id)
+      .eq('user_id', user.id)
+      .not('type', 'in', activeNotificationFilter)
       .order('created_at', { ascending: false });
-    setNotifications(data || []);
+    setNotifications((data || []).filter(isActiveNotification));
     setLoading(false);
   };
 
   const markAllRead = async () => {
-    await supabase.from('notifications').update({ is_read: true }).eq('user_id', user!.id).eq('is_read', false);
+    if (!user) return;
+    await supabase.from('notifications').update({ is_read: true }).eq('user_id', user.id).eq('is_read', false);
     setNotifications(prev => prev.map(n => ({ ...n, is_read: true })));
     toast.success(language === 'am' ? 'ሁሉም ተነበቡ' : 'All marked as read');
   };
 
   const deleteAll = async () => {
-    await supabase.from('notifications').delete().eq('user_id', user!.id);
+    if (!user) return;
+    await supabase.from('notifications').delete().eq('user_id', user.id);
     setNotifications([]);
     toast.success(language === 'am' ? 'ሁሉም ተሰርዘዋል' : 'All notifications cleared');
   };

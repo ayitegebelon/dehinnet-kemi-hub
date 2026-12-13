@@ -20,14 +20,14 @@ import {
 } from 'lucide-react';
 
 const Profile: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t, language, setLanguage } = useLanguage();
   const { profile, user } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [realStats, setRealStats] = useState({ experiments: 0, certificates: 0, achievements: 0, completedLessons: 0 });
+  const [realStats, setRealStats] = useState({ experiments: 0, analyses: 0 });
   const [pwd, setPwd] = useState({ current: '', next: '', confirm: '' });
   const [showPwd, setShowPwd] = useState({ current: false, next: false, confirm: false });
   const [changingPwd, setChangingPwd] = useState(false);
@@ -58,18 +58,15 @@ const Profile: React.FC = () => {
   useEffect(() => {
     if (!user) return;
     const fetchRealStats = async () => {
-      const [expRes, certRes, achRes, lessonsRes] = await Promise.all([
+      const [expRes, analysesRes] = await Promise.all([
         supabase.from('experiments').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-        supabase.from('certificates').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-        supabase.from('achievements').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-        supabase.from('user_progress').select('id', { count: 'exact', head: true }).eq('user_id', user.id).eq('completed', true),
+        supabase.from('safety_analyses').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
       ]);
-      setRealStats({
-        experiments: expRes.count || 0,
-        certificates: certRes.count || 0,
-        achievements: achRes.count || 0,
-        completedLessons: lessonsRes.count || 0,
-      });
+      if (expRes.error || analysesRes.error) {
+        toast.error(t('common.error'));
+        return;
+      }
+      setRealStats({ experiments: expRes.count ?? 0, analyses: analysesRes.count ?? 0 });
     };
     fetchRealStats();
   }, [user]);
@@ -140,6 +137,7 @@ const Profile: React.FC = () => {
         .eq('user_id', user?.id);
 
       if (error) throw error;
+      setLanguage(formData.preferred_language as 'am' | 'en' | 'or');
       toast.success(isAmharic ? 'መገለጫ ተሻሽሏል' : 'Profile updated successfully');
       setIsEditing(false);
       window.location.reload();
@@ -188,10 +186,9 @@ const Profile: React.FC = () => {
   };
 
   const stats = [
-    { icon: Shield, label: isAmharic ? 'የደህንነት ነጥብ' : 'Safety Score', value: `${profile?.safety_score || 100}%`, color: 'text-success' },
+    { icon: Shield, label: isAmharic ? 'የደህንነት ነጥብ' : 'Safety Score', value: `${profile?.safety_score ?? 0}%`, color: 'text-success' },
     { icon: FlaskConical, label: isAmharic ? 'ሙከራዎች' : 'Experiments', value: String(realStats.experiments), color: 'text-science' },
-    { icon: Award, label: isAmharic ? 'ምስክር ወረቀቶች' : 'Certificates', value: String(realStats.certificates), color: 'text-ethiopian-gold' },
-    { icon: Trophy, label: isAmharic ? 'ስኬቶች' : 'Achievements', value: String(realStats.achievements), color: 'text-primary' },
+    { icon: Shield, label: t('dash.analyses'), value: String(realStats.analyses), color: 'text-primary' },
   ];
 
   const getSubscriptionBadge = () => {
@@ -319,7 +316,7 @@ const Profile: React.FC = () => {
           </Card>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8">
             {stats.map((stat, i) => (
               <Card key={i} className="hover:shadow-md transition-shadow">
                 <CardContent className="pt-6">
@@ -501,9 +498,9 @@ const Profile: React.FC = () => {
                         <Shield className="w-4 h-4 text-success" />
                         {isAmharic ? 'የደህንነት ስልጠና' : 'Safety Training'}
                       </span>
-                      <span>{profile?.safety_score || 100}%</span>
+                      <span>{profile?.safety_score ?? 0}%</span>
                     </div>
-                    <Progress value={profile?.safety_score || 100} className="h-3" />
+                    <Progress value={profile?.safety_score ?? 0} className="h-3" />
                   </div>
 
                   <div className="space-y-2">
@@ -531,28 +528,9 @@ const Profile: React.FC = () => {
                     <Progress value={Math.min(realStats.experiments * 10, 100)} className="h-3" />
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="font-medium flex items-center gap-2">
-                        <GraduationCap className="w-4 h-4 text-primary" />
-                        {isAmharic ? 'የተጠናቀቁ ትምህርቶች' : 'Lessons Completed'}
-                      </span>
-                      <span>{realStats.completedLessons}</span>
-                    </div>
-                    <Progress value={Math.min(realStats.completedLessons * 5, 100)} className="h-3" />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-4 bg-muted/50 rounded-xl text-center border border-border/50">
-                      <Award className="w-8 h-8 mx-auto mb-2 text-ethiopian-gold" />
-                      <p className="text-2xl font-bold">{realStats.certificates}</p>
-                      <p className="text-xs text-muted-foreground">{isAmharic ? 'ምስክር ወረቀቶች' : 'Certificates'}</p>
-                    </div>
-                    <div className="p-4 bg-muted/50 rounded-xl text-center border border-border/50">
-                      <Trophy className="w-8 h-8 mx-auto mb-2 text-primary" />
-                      <p className="text-2xl font-bold">{realStats.achievements}</p>
-                      <p className="text-xs text-muted-foreground">{isAmharic ? 'ስኬቶች' : 'Achievements'}</p>
-                    </div>
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium">{t('dash.analyses')}</span>
+                    <span>{realStats.analyses}</span>
                   </div>
                 </CardContent>
               </Card>

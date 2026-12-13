@@ -67,32 +67,6 @@ const Admin: React.FC = () => {
     ingredients: '[]', steps: '[]', safety_requirements: '[]',
   });
 
-  // Course form state
-  const [isCourseDialogOpen, setIsCourseDialogOpen] = useState(false);
-  const [courseForm, setCourseForm] = useState({
-    title_en: '', title_am: '', description_en: '', description_am: '',
-    category: 'general', difficulty: 'beginner', is_premium: false,
-  });
-
-  // Lesson form state
-  const [isLessonDialogOpen, setIsLessonDialogOpen] = useState(false);
-  const [lessonForm, setLessonForm] = useState({
-    course_id: '', title_en: '', title_am: '', video_url: '',
-    content_en: '', content_am: '', duration_minutes: '10', order_index: '0',
-  });
-  const [editingLesson, setEditingLesson] = useState<Lesson | null>(null);
-
-  // Quiz state
-  const [quizzes, setQuizzes] = useState<Quiz[]>([]);
-  const [isQuizDialogOpen, setIsQuizDialogOpen] = useState(false);
-  const [editingQuiz, setEditingQuiz] = useState<Quiz | null>(null);
-  const [quizForm, setQuizForm] = useState({
-    lesson_id: '', question_en: '', question_am: '',
-    option_0: '', option_1: '', option_2: '', option_3: '',
-    correct_answer: '0', explanation_en: '', explanation_am: '',
-  });
-
-
   // User management state
   const [isUserDialogOpen, setIsUserDialogOpen] = useState(false);
   const [isUserDetailOpen, setIsUserDetailOpen] = useState(false);
@@ -679,8 +653,8 @@ const Admin: React.FC = () => {
                 {/* Notification Form */}
                 <div className="grid gap-4">
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2"><Label>Title (English) *</Label><Input value={notifForm.title_en} onChange={(e) => setNotifForm({...notifForm, title_en: e.target.value})} placeholder="New course available!" /></div>
-                    <div className="space-y-2"><Label>Title (Amharic) *</Label><Input value={notifForm.title_am} onChange={(e) => setNotifForm({...notifForm, title_am: e.target.value})} placeholder="አዲስ ኮርስ ተገኝቷል!" /></div>
+                    <div className="space-y-2"><Label>Title (English) *</Label><Input value={notifForm.title_en} onChange={(e) => setNotifForm({...notifForm, title_en: e.target.value})} placeholder="Safety update available!" /></div>
+                    <div className="space-y-2"><Label>Title (Amharic) *</Label><Input value={notifForm.title_am} onChange={(e) => setNotifForm({...notifForm, title_am: e.target.value})} placeholder="አዲስ የደህንነት መረጃ!" /></div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2"><Label>Message (English) *</Label><Textarea value={notifForm.message_en} onChange={(e) => setNotifForm({...notifForm, message_en: e.target.value})} placeholder="We have exciting new content..." rows={3} /></div>
@@ -698,7 +672,7 @@ const Admin: React.FC = () => {
                         </SelectContent>
                       </Select>
                     </div>
-                    <div className="space-y-2"><Label>Link (optional)</Label><Input value={notifForm.link} onChange={(e) => setNotifForm({...notifForm, link: e.target.value})} placeholder="/learn or /dashboard" /></div>
+                    <div className="space-y-2"><Label>Link (optional)</Label><Input value={notifForm.link} onChange={(e) => setNotifForm({...notifForm, link: e.target.value})} placeholder="/safety-history" /></div>
                   </div>
                 </div>
 

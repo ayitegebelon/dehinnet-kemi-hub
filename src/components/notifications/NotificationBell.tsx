@@ -1,3 +1,4 @@
+import { activeNotificationFilter, isActiveNotification } from '@/lib/notifications';
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -14,14 +15,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
-const typeIcons: Record<string, string> = {
-  new_lesson: '📚',
-  quiz_deadline: '⏰',
-  streak_reminder: '🔥',
-  achievement: '🏆',
-  certificate: '🎓',
-  info: 'ℹ️',
-};
+const typeIcons: Record<string, string> = { info: 'ℹ️', success: '✅', warning: '⚠️', announcement: '📢' };
 
 const NotificationBell: React.FC = () => {
   const { user } = useAuth();
@@ -42,6 +36,7 @@ const NotificationBell: React.FC = () => {
           table: 'notifications',
           filter: `user_id=eq.${user.id}`,
         }, (payload) => {
+          if (!isActiveNotification(payload.new)) return;
           setNotifications(prev => [payload.new as any, ...prev]);
           setUnreadCount(prev => prev + 1);
         })
@@ -52,23 +47,26 @@ const NotificationBell: React.FC = () => {
   }, [user]);
 
   const fetchNotifications = async () => {
+    if (!user) return;
     const { data } = await supabase
       .from('notifications')
       .select('*')
-      .eq('user_id', user!.id)
+      .eq('user_id', user.id)
+      .not('type', 'in', activeNotificationFilter)
       .order('created_at', { ascending: false })
       .limit(20);
     if (data) {
-      setNotifications(data);
-      setUnreadCount(data.filter((n: any) => !n.is_read).length);
+      setNotifications(data.filter(isActiveNotification));
+      setUnreadCount(data.filter(isActiveNotification).filter((n: any) => !n.is_read).length);
     }
   };
 
   const markAllRead = async () => {
+    if (!user) return;
     await supabase
       .from('notifications')
       .update({ is_read: true })
-      .eq('user_id', user!.id)
+      .eq('user_id', user.id)
       .eq('is_read', false);
     setNotifications(prev => prev.map(n => ({ ...n, is_read: true })));
     setUnreadCount(0);
