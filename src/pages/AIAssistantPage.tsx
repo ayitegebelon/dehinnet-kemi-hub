@@ -31,7 +31,7 @@ const SUGGESTED_PROMPTS_AM = [
 ];
 
 const AIAssistantPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const { user } = useAuth();
   const isAm = language === 'am';
   const [messages, setMessages] = useState<Message[]>([]);
@@ -71,7 +71,7 @@ IMPORTANT: Do NOT use markdown formatting like ** for bold, ## for headers, or *
 
       if (error) throw error;
 
-      let reply = data?.reply || (isAm ? 'ይቅርታ፣ መልስ ማግኘት አልተቻለም።' : 'Sorry, I could not generate a response.');
+      let reply = data?.reply || (tx('ይቅርታ፣ መልስ ማግኘት አልተቻለም።', 'Sorry, I could not generate a response.'));
       // Strip any remaining markdown bold/italic markers
       reply = reply.replace(/\*\*/g, '').replace(/\*/g, '').replace(/#{1,6}\s/g, '');
 
@@ -85,7 +85,7 @@ IMPORTANT: Do NOT use markdown formatting like ** for bold, ## for headers, or *
       console.error('AI error:', err);
       setMessages(prev => [...prev, {
         role: 'assistant',
-        content: isAm ? 'ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ።' : 'An error occurred. Please try again.',
+        content: tx('ስህተት ተከስቷል። እባክዎ እንደገና ይሞክሩ።', 'An error occurred. Please try again.'),
         timestamp: new Date(),
       }]);
     } finally {
@@ -103,8 +103,8 @@ IMPORTANT: Do NOT use markdown formatting like ** for bold, ## for headers, or *
             <Bot className="w-6 h-6 text-primary-foreground" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'AI የኬሚስትሪ ረዳት' : 'AI Chemistry Assistant'}</h1>
-            <p className="text-muted-foreground text-sm">{isAm ? 'ስለ ኬሚስትሪ ማንኛውንም ጥያቄ ይጠይቁ' : 'Ask anything about chemistry'}</p>
+            <h1 className="text-2xl font-bold">{tx('AI የኬሚስትሪ ረዳት', 'AI Chemistry Assistant')}</h1>
+            <p className="text-muted-foreground text-sm">{tx('ስለ ኬሚስትሪ ማንኛውንም ጥያቄ ይጠይቁ', 'Ask anything about chemistry')}</p>
           </div>
         </div>
 
@@ -117,9 +117,9 @@ IMPORTANT: Do NOT use markdown formatting like ** for bold, ## for headers, or *
                   <Sparkles className="w-10 h-10 text-primary" />
                 </div>
                 <div className="text-center space-y-2">
-                  <h3 className="text-lg font-semibold">{isAm ? 'እንኳን ደህና መጡ!' : 'Welcome!'}</h3>
+                  <h3 className="text-lg font-semibold">{tx('እንኳን ደህና መጡ!', 'Welcome!')}</h3>
                   <p className="text-muted-foreground text-sm max-w-md">
-                    {isAm ? 'ስለ ኬሚስትሪ፣ የላብ ደህንነት፣ ወይም ማንኛውም ሳይንሳዊ ጥያቄ ይጠይቁኝ።' : 'Ask me about chemistry, lab safety, or any science question.'}
+                    {tx('ስለ ኬሚስትሪ፣ የላብ ደህንነት፣ ወይም ማንኛውም ሳይንሳዊ ጥያቄ ይጠይቁኝ።', 'Ask me about chemistry, lab safety, or any science question.')}
                   </p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 w-full max-w-lg">
@@ -186,7 +186,7 @@ IMPORTANT: Do NOT use markdown formatting like ** for bold, ## for headers, or *
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }}
-                placeholder={isAm ? 'ጥያቄዎን ይጻፉ...' : 'Type your question...'}
+                placeholder={tx('ጥያቄዎን ይጻፉ...', 'Type your question...')}
                 className="min-h-[44px] max-h-32 resize-none"
                 rows={1}
               />

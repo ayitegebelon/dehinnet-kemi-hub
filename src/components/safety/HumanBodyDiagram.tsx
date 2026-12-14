@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import React from 'react';
 
 type Route = 'skin' | 'eyes' | 'inhalation' | 'ingestion';
@@ -13,6 +14,7 @@ interface Props {
  * No cartoon/character look — proportional medical illustration style.
  */
 const HumanBodyDiagram: React.FC<Props> = ({ route, severity = 'high' }) => {
+  const { tx } = useLanguage();
   const severityColor = {
     low: '#facc15',
     moderate: '#f97316',
@@ -175,10 +177,10 @@ const HumanBodyDiagram: React.FC<Props> = ({ route, severity = 'high' }) => {
 
         {/* Route label arrow */}
         <g fontFamily="ui-sans-serif, system-ui" fontSize="10" fill={severityColor} fontWeight="600">
-          {isEyes && (<><line x1="155" y1="40" x2="135" y2="40" stroke={severityColor} strokeWidth="1.5" /><text x="158" y="44">Eyes</text></>)}
-          {isInhale && (<><line x1="170" y1="165" x2="150" y2="165" stroke={severityColor} strokeWidth="1.5" /><text x="173" y="169">Lungs</text></>)}
-          {isIngest && (<><line x1="170" y1="180" x2="138" y2="180" stroke={severityColor} strokeWidth="1.5" /><text x="173" y="184">Stomach</text></>)}
-          {isSkin && (<><line x1="180" y1="160" x2="158" y2="160" stroke={severityColor} strokeWidth="1.5" /><text x="183" y="164">Skin</text></>)}
+          {isEyes && (<><line x1="155" y1="40" x2="135" y2="40" stroke={severityColor} strokeWidth="1.5" /><text x="158" y="44">{tx('', "Eyes")}</text></>)}
+          {isInhale && (<><line x1="170" y1="165" x2="150" y2="165" stroke={severityColor} strokeWidth="1.5" /><text x="173" y="169">{tx('', "Lungs")}</text></>)}
+          {isIngest && (<><line x1="170" y1="180" x2="138" y2="180" stroke={severityColor} strokeWidth="1.5" /><text x="173" y="184">{tx('', "Stomach")}</text></>)}
+          {isSkin && (<><line x1="180" y1="160" x2="158" y2="160" stroke={severityColor} strokeWidth="1.5" /><text x="183" y="164">{tx('', "Skin")}</text></>)}
         </g>
       </svg>
     </div>

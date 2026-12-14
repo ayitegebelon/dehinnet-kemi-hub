@@ -108,7 +108,7 @@ const defaultRecipes: Partial<Recipe>[] = [
 ];
 
 const Recipes: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t, language , tx } = useLanguage();
   const { profile } = useAuth();
   const navigate = useNavigate();
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -149,7 +149,7 @@ const Recipes: React.FC = () => {
 
   const handleViewRecipe = (recipe: Recipe) => {
     if (recipe.is_premium && !isPremium) {
-      toast.error(isAmharic ? 'ይህ ሪሰፒ ፕሪሚየም ብቻ ነው' : 'This recipe is premium only');
+      toast.error(tx('ይህ ሪሰፒ ፕሪሚየም ብቻ ነው', 'This recipe is premium only'));
       navigate('/subscription');
       return;
     }
@@ -162,7 +162,7 @@ const Recipes: React.FC = () => {
       // Store recipe context for safety checklist, then navigate
       sessionStorage.setItem('projectStartContext', JSON.stringify({
         projectId: selectedRecipe.id,
-        projectTitle: isAmharic ? selectedRecipe.name_am : selectedRecipe.name_en,
+        projectTitle: tx(selectedRecipe.name_am, selectedRecipe.name_en),
       }));
       setIsDetailOpen(false);
       setSelectedRecipe(null);
@@ -209,7 +209,7 @@ const Recipes: React.FC = () => {
             <div>
               <h1 className="text-2xl font-bold">{t('nav.recipes')}</h1>
               <p className="text-muted-foreground">
-                {isAmharic ? 'ከ50+ ሪሰፕቶች ይምረጡ' : 'Choose from 50+ recipes'}
+                {tx('ከ50+ ሪሰፕቶች ይምረጡ', 'Choose from 50+ recipes')}
               </p>
             </div>
           </div>
@@ -229,7 +229,7 @@ const Recipes: React.FC = () => {
           <TabsList className="grid grid-cols-5 w-full max-w-lg">
             {categories.map((cat) => (
               <TabsTrigger key={cat} value={cat} className="capitalize">
-                {cat === 'all' ? (isAmharic ? 'ሁሉም' : 'All') : cat}
+                {cat === 'all' ? (tx('ሁሉም', 'All')) : cat}
               </TabsTrigger>
             ))}
           </TabsList>
@@ -252,10 +252,10 @@ const Recipes: React.FC = () => {
                   <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-10 flex items-center justify-center">
                     <div className="text-center p-4">
                       <Lock className="w-8 h-8 mx-auto mb-2 text-ethiopian-gold" />
-                      <p className="font-medium">{isAmharic ? 'ፕሪሚየም ብቻ' : 'Premium Only'}</p>
+                      <p className="font-medium">{tx('ፕሪሚየም ብቻ', 'Premium Only')}</p>
                       <Button size="sm" className="mt-2 bg-ethiopian-gold text-black hover:bg-ethiopian-gold/90">
                         <Crown className="w-4 h-4 mr-1" />
-                        {isAmharic ? 'አሳድግ' : 'Upgrade'}
+                        {tx('አሳድግ', 'Upgrade')}
                       </Button>
                     </div>
                   </div>
@@ -271,10 +271,10 @@ const Recipes: React.FC = () => {
                     )}
                   </div>
                   <CardTitle className="text-lg line-clamp-2 group-hover:text-primary transition-colors">
-                    {isAmharic ? recipe.name_am : recipe.name_en}
+                    {tx(recipe.name_am, recipe.name_en)}
                   </CardTitle>
                   <CardDescription className="line-clamp-2">
-                    {isAmharic ? recipe.description_am : recipe.description_en}
+                    {tx(recipe.description_am, recipe.description_en)}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="pb-3">
@@ -315,15 +315,14 @@ const Recipes: React.FC = () => {
                     {selectedRecipe.is_premium && (
                       <Badge className="bg-ethiopian-gold text-black">
                         <Crown className="w-3 h-3 mr-1" />
-                        Premium
-                      </Badge>
+                        {tx('', "Premium")}</Badge>
                     )}
                   </div>
                   <DialogTitle className="text-2xl">
-                    {isAmharic ? selectedRecipe.name_am : selectedRecipe.name_en}
+                    {tx(selectedRecipe.name_am, selectedRecipe.name_en)}
                   </DialogTitle>
                   <DialogDescription>
-                    {isAmharic ? selectedRecipe.description_am : selectedRecipe.description_en}
+                    {tx(selectedRecipe.description_am, selectedRecipe.description_en)}
                   </DialogDescription>
                 </DialogHeader>
 
@@ -333,17 +332,17 @@ const Recipes: React.FC = () => {
                     <div className="text-center p-3 bg-muted/50 rounded-lg">
                       <Clock className="w-5 h-5 mx-auto mb-1 text-primary" />
                       <p className="font-medium">{selectedRecipe.estimated_time_minutes || 60} min</p>
-                      <p className="text-xs text-muted-foreground">{isAmharic ? 'ጊዜ' : 'Time'}</p>
+                      <p className="text-xs text-muted-foreground">{tx('ጊዜ', 'Time')}</p>
                     </div>
                     <div className="text-center p-3 bg-muted/50 rounded-lg">
                       <Star className="w-5 h-5 mx-auto mb-1 text-ethiopian-gold" />
                       <p className="font-medium">{selectedRecipe.success_rate_percent || 95}%</p>
-                      <p className="text-xs text-muted-foreground">{isAmharic ? 'ስኬት' : 'Success'}</p>
+                      <p className="text-xs text-muted-foreground">{tx('ስኬት', 'Success')}</p>
                     </div>
                     <div className="text-center p-3 bg-muted/50 rounded-lg">
                       <Shield className="w-5 h-5 mx-auto mb-1 text-success" />
                       <p className="font-medium">{Array.isArray(selectedRecipe.safety_requirements) ? selectedRecipe.safety_requirements.length : 3}</p>
-                      <p className="text-xs text-muted-foreground">{isAmharic ? 'ደህንነት' : 'Safety'}</p>
+                      <p className="text-xs text-muted-foreground">{tx('ደህንነት', 'Safety')}</p>
                     </div>
                   </div>
 
@@ -351,7 +350,7 @@ const Recipes: React.FC = () => {
                   <div>
                     <h4 className="font-medium flex items-center gap-2 mb-3">
                       <AlertTriangle className="w-4 h-4 text-warning" />
-                      {isAmharic ? 'የደህንነት መስፈርቶች' : 'Safety Requirements'}
+                      {tx('የደህንነት መስፈርቶች', 'Safety Requirements')}
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {(Array.isArray(selectedRecipe.safety_requirements) 
@@ -413,7 +412,7 @@ const Recipes: React.FC = () => {
                   </Button>
                   <Button onClick={handleStartExperiment} className="flex-1">
                     <Play className="w-4 h-4 mr-2" />
-                    {isAmharic ? 'ሙከራ ጀምር' : 'Start Experiment'}
+                    {tx('ሙከራ ጀምር', 'Start Experiment')}
                   </Button>
                 </div>
               </>

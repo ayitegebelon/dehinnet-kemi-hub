@@ -1,3 +1,4 @@
+import { interfaceTranslations } from '@/lib/interface-translations';
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
 type Language = 'am' | 'en' | 'or';
@@ -11,6 +12,14 @@ interface Translations {
 }
 
 export const translations: Translations = {
+  'dash.analyses': { am: 'የደህንነት ትንታኔዎች', en: 'Safety Analyses', or: 'Xiinxala nageenya' },
+  'dash.safetyOverview': { am: 'የእርስዎ የላብ እና ደህንነት አጠቃላይ እይታ', en: 'Your laboratory and safety overview', or: 'Cuunfaa laaboraatorii fi nageenya kee' },
+  'dash.loadError': { am: 'ቁጥሮችን መጫን አልተቻለም። እባክዎ ገጹን ያድሱ።', en: 'Unable to load counts. Please refresh the page.', or: "Lakkoofsa fe'uun hin danda'amne. Maaloo fuula haaromsi." },
+  'common.user': { am: 'ተጠቃሚ', en: 'User', or: 'Fayyadamaa' },
+  'tools.mixing': { am: 'የመቀላቀል ግምት', en: 'Mixing Predictor', or: 'Tilmaama makaa' },
+  'tools.impact': { am: 'የሰው አካል ተጽዕኖ', en: 'Human Impact', or: 'Miidhaa qaama namaa' },
+  'tools.emergency': { am: 'የአደጋ ምላሽ', en: 'Emergency Response', or: 'Deebii balaa tasaa' },
+  'tools.history': { am: 'የእኔ የደህንነት ታሪክ', en: 'My Safety History', or: 'Seenaa nageenya koo' },
   // Navigation
   'nav.home': { am: 'መነሻ', en: 'Home', or: 'Mana' },
   'nav.dashboard': { am: 'ዳሽቦርድ', en: 'Dashboard', or: 'Daashboordii' },
@@ -144,6 +153,7 @@ interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string) => string;
+  tx: (am: string | null | undefined, en: string | null | undefined, or?: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -151,11 +161,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>(() => {
     const saved = localStorage.getItem('dehinnet-language');
-    return (saved as Language) || 'am';
+    return saved === 'en' || saved === 'or' || saved === 'am' ? saved : 'am';
   });
 
   useEffect(() => {
     localStorage.setItem('dehinnet-language', language);
+    document.documentElement.lang = language;
   }, [language]);
 
   const t = (key: string): string => {
@@ -164,8 +175,15 @@ export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }
     return translation[language] || translation.en || key;
   };
 
+  const tx = (am: string | null | undefined, en: string | null | undefined, or?: string): string => {
+    const entry = interfaceTranslations[en ?? ''];
+    if (language === 'am') return am || entry?.am || en || '';
+    if (language === 'or') return or || entry?.or || en || am || '';
+    return en || am || '';
+  };
+
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t, tx }}>
       {children}
     </LanguageContext.Provider>
   );

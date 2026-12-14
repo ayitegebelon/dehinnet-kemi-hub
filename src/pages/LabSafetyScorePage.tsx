@@ -15,7 +15,7 @@ import AiResultCard from '@/components/safety/AiResultCard';
 const PPE_OPTIONS = ['Gloves', 'Goggles', 'Lab coat', 'Face shield', 'Apron', 'Respirator', 'Closed shoes', 'Fume hood'];
 
 const LabSafetyScorePage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [inv, setInv] = useState<string[]>(['']);
   const [vent, setVent] = useState('poor');
@@ -35,19 +35,19 @@ const LabSafetyScorePage: React.FC = () => {
             <Gauge className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'የላብ ደህንነት ነጥብ' : 'Lab Safety Score'}</h1>
+            <h1 className="text-2xl font-bold">{tx('የላብ ደህንነት ነጥብ', 'Lab Safety Score')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'የእርስዎ ላብ ምን ያህል ደህንነቱ የተጠበቀ ነው?' : 'How safe is your lab? Get an honest score and improvements.'}
+              {tx('የእርስዎ ላብ ምን ያህል ደህንነቱ የተጠበቀ ነው?', 'How safe is your lab? Get an honest score and improvements.')}
             </p>
           </div>
         </div>
 
         <Card className="p-6 mb-6 space-y-5">
           <div>
-            <Label className="mb-2 block">{isAm ? 'በእጅ ያሉ ኬሚካሎች' : 'Chemicals on hand'}</Label>
+            <Label className="mb-2 block">{tx('በእጅ ያሉ ኬሚካሎች', 'Chemicals on hand')}</Label>
             {inv.map((c, i) => (
               <div key={i} className="flex gap-2 mb-2">
-                <Input value={c} onChange={(e) => { const n = [...inv]; n[i] = e.target.value; setInv(n); }} placeholder="e.g., HCl" maxLength={80} />
+                <Input value={c} onChange={(e) => { const n = [...inv]; n[i] = e.target.value; setInv(n); }} placeholder={tx('', "e.g., HCl")} maxLength={80} />
                 {inv.length > 1 && (
                   <Button variant="ghost" size="icon" onClick={() => setInv(inv.filter((_, idx) => idx !== i))}>
                     <X className="h-4 w-4" />
@@ -57,39 +57,39 @@ const LabSafetyScorePage: React.FC = () => {
             ))}
             {inv.length < 15 && (
               <Button variant="outline" size="sm" onClick={() => setInv([...inv, ''])}>
-                <Plus className="h-4 w-4 mr-1" /> {isAm ? 'ጨምር' : 'Add chemical'}
+                <Plus className="h-4 w-4 mr-1" /> {tx('ጨምር', 'Add chemical')}
               </Button>
             )}
           </div>
 
           <div>
-            <Label>{isAm ? 'አየር ማስወጫ' : 'Ventilation'}</Label>
+            <Label>{tx('አየር ማስወጫ', 'Ventilation')}</Label>
             <Select value={vent} onValueChange={setVent}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="none">None</SelectItem>
-                <SelectItem value="poor">Poor</SelectItem>
-                <SelectItem value="good">Good</SelectItem>
-                <SelectItem value="excellent">Excellent (fume hood)</SelectItem>
+                <SelectItem value="none">{tx('', "None")}</SelectItem>
+                <SelectItem value="poor">{tx('', "Poor")}</SelectItem>
+                <SelectItem value="good">{tx('', "Good")}</SelectItem>
+                <SelectItem value="excellent">{tx('', "Excellent (fume hood)")}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div>
-            <Label className="mb-2 block">{isAm ? 'የሚገኝ የግል መከላከያ መሣሪያ' : 'Available PPE'}</Label>
+            <Label className="mb-2 block">{tx('የሚገኝ የግል መከላከያ መሣሪያ', 'Available PPE')}</Label>
             <div className="grid grid-cols-2 gap-2">
               {PPE_OPTIONS.map((item) => (
                 <label key={item} className="flex items-center gap-2 p-2 rounded border cursor-pointer hover:bg-muted/50">
                   <Checkbox checked={ppe.includes(item)} onCheckedChange={() => togglePpe(item)} />
-                  <span className="text-sm">{item}</span>
+                  <span className="text-sm">{tx('', item)}</span>
                 </label>
               ))}
             </div>
           </div>
 
           <div>
-            <Label>{isAm ? 'የማከማቻ ሁኔታ' : 'Storage description'}</Label>
-            <Textarea value={storage} onChange={(e) => setStorage(e.target.value)} rows={3} maxLength={500} placeholder="e.g., Acids and bases on same shelf, no separate cabinet" />
+            <Label>{tx('የማከማቻ ሁኔታ', 'Storage description')}</Label>
+            <Textarea value={storage} onChange={(e) => setStorage(e.target.value)} rows={3} maxLength={500} placeholder={tx('', "e.g., Acids and bases on same shelf, no separate cabinet")} />
           </div>
 
           <Button
@@ -97,7 +97,7 @@ const LabSafetyScorePage: React.FC = () => {
             disabled={loading}
             className="w-full"
           >
-            {loading ? (isAm ? 'በመገምገም ላይ…' : 'Scoring…') : (isAm ? 'ላቤን ግምግም' : 'Score my lab')}
+            {loading ? (tx('በመገምገም ላይ…', 'Scoring…')) : (tx('ላቤን ግምግም', 'Score my lab'))}
           </Button>
         </Card>
 

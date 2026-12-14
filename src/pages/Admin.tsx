@@ -50,8 +50,8 @@ interface Recipe {
 
 
 const Admin: React.FC = () => {
-  const { t, language } = useLanguage();
-  const { isAdmin, isSuperAdmin, user } = useAuth();
+  const { t, language , tx } = useLanguage();
+  const { isAdmin, isSuperAdmin, user, authorizationLoading } = useAuth();
   const navigate = useNavigate();
   const [users, setUsers] = useState<User[]>([]);
   const [recipes, setRecipes] = useState<Recipe[]>([]);
@@ -87,13 +87,14 @@ const Admin: React.FC = () => {
 
 
   useEffect(() => {
+    if (authorizationLoading) return;
     if (!isAdmin && !isSuperAdmin) {
       navigate('/dashboard');
       return;
     }
     fetchData();
     
-  }, [isAdmin, isSuperAdmin, navigate]);
+  }, [isAdmin, isSuperAdmin, authorizationLoading, navigate]);
 
   const fetchData = async () => {
     setLoading(true);
@@ -103,11 +104,13 @@ const Admin: React.FC = () => {
         supabase.from('recipes').select('*').order('created_at', { ascending: false }),
       ]);
 
+      if (usersRes.error) throw usersRes.error;
+      if (recipesRes.error) throw recipesRes.error;
       if (usersRes.data) setUsers(usersRes.data);
       if (recipesRes.data) setRecipes(recipesRes.data);
     } catch (error) {
       console.error('Error fetching data:', error);
-      toast.error('Failed to load data');
+      toast.error(tx('መረጃ መጫን አልተቻለም', 'Failed to load data', "Odeeffannoo fe'uun hin danda'amne"));
     } finally {
       setLoading(false);
     }
@@ -297,7 +300,7 @@ const Admin: React.FC = () => {
             <div>
               <h1 className="text-2xl font-bold">{t('admin.title')}</h1>
               <p className="text-muted-foreground">
-                {isSuperAdmin ? '🔐 Superadmin Access' : '👤 Admin Access'}
+                {isSuperAdmin ? tx('ዋና አስተዳዳሪ', 'Superadmin Access', 'Hayyama bulchaa olaanaa') : tx('የአስተዳዳሪ መዳረሻ', 'Admin Access', 'Hayyama bulchaa')}
               </p>
             </div>
           </div>
@@ -321,7 +324,7 @@ const Admin: React.FC = () => {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-ethiopian-gold/20"><Crown className="h-5 w-5 text-ethiopian-gold" /></div>
-                <div><p className="text-2xl font-bold">{premiumUsers}</p><p className="text-sm text-muted-foreground">Premium</p></div>
+                <div><p className="text-2xl font-bold">{premiumUsers}</p><p className="text-sm text-muted-foreground">{tx('', "Premium")}</p></div>
               </div>
             </CardContent>
           </Card>
@@ -329,7 +332,7 @@ const Admin: React.FC = () => {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-science/20"><FlaskConical className="h-5 w-5 text-science" /></div>
-                <div><p className="text-2xl font-bold">{recipes.length}</p><p className="text-sm text-muted-foreground">Recipes</p></div>
+                <div><p className="text-2xl font-bold">{recipes.length}</p><p className="text-sm text-muted-foreground">{tx('', "Recipes")}</p></div>
               </div>
             </CardContent>
           </Card>
@@ -337,7 +340,7 @@ const Admin: React.FC = () => {
             <CardContent className="pt-6">
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-success/20"><Shield className="h-5 w-5 text-success" /></div>
-                <div><p className="text-2xl font-bold">{avgSafetyScore}%</p><p className="text-sm text-muted-foreground">Avg Safety</p></div>
+                <div><p className="text-2xl font-bold">{avgSafetyScore}%</p><p className="text-sm text-muted-foreground">{tx('', "Avg Safety")}</p></div>
               </div>
             </CardContent>
           </Card>
@@ -345,11 +348,11 @@ const Admin: React.FC = () => {
 
         {/* Tabs */}
         <Tabs value={selectedTab} onValueChange={setSelectedTab}>
-          <TabsList className="grid w-full grid-cols-4 mb-6">
-            <TabsTrigger value="users" className="flex items-center gap-1 text-xs"><Users className="h-4 w-4" />{t('admin.users')}</TabsTrigger>
-            <TabsTrigger value="recipes" className="flex items-center gap-1 text-xs"><FlaskConical className="h-4 w-4" />{t('admin.recipes')}</TabsTrigger>
-            <TabsTrigger value="notifications" className="flex items-center gap-1 text-xs"><Bell className="h-4 w-4" />Notify</TabsTrigger>
-            <TabsTrigger value="analytics" className="flex items-center gap-1 text-xs"><BarChart3 className="h-4 w-4" />{t('admin.analytics')}</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 h-auto gap-1 mb-6">
+            <TabsTrigger value="users" className="flex items-center gap-1 text-xs whitespace-normal min-h-9"><Users className="h-4 w-4" />{t('admin.users')}</TabsTrigger>
+            <TabsTrigger value="recipes" className="flex items-center gap-1 text-xs whitespace-normal min-h-9"><FlaskConical className="h-4 w-4" />{t('admin.recipes')}</TabsTrigger>
+            <TabsTrigger value="notifications" className="flex items-center gap-1 text-xs whitespace-normal min-h-9"><Bell className="h-4 w-4" />{tx('', "Notify")}</TabsTrigger>
+            <TabsTrigger value="analytics" className="flex items-center gap-1 text-xs whitespace-normal min-h-9"><BarChart3 className="h-4 w-4" />{t('admin.analytics')}</TabsTrigger>
           </TabsList>
 
           {/* Users Tab */}
@@ -358,9 +361,9 @@ const Admin: React.FC = () => {
               <CardHeader className="flex flex-row items-center justify-between">
                 <div>
                   <CardTitle>{t('admin.users')}</CardTitle>
-                  <CardDescription>Full user management — view, edit, change roles, and remove users</CardDescription>
+                  <CardDescription>{tx('', "Full user management — view, edit, change roles, and remove users")}</CardDescription>
                 </div>
-                <Badge variant="outline" className="text-sm">{filteredUsers.length} users</Badge>
+                <Badge variant="outline" className="text-sm">{filteredUsers.length} {tx('', "users")}</Badge>
               </CardHeader>
               <CardContent>
                 {loading ? (
@@ -370,14 +373,14 @@ const Admin: React.FC = () => {
                     <Table>
                       <TableHeader>
                         <TableRow>
-                          <TableHead>User</TableHead>
-                          <TableHead>Email</TableHead>
-                          <TableHead>Phone</TableHead>
-                          <TableHead>Level</TableHead>
-                          <TableHead>Subscription</TableHead>
-                          <TableHead>Safety</TableHead>
-                          <TableHead>Joined</TableHead>
-                          <TableHead>Actions</TableHead>
+                          <TableHead>{tx('', "User")}</TableHead>
+                          <TableHead>{tx('', "Email")}</TableHead>
+                          <TableHead>{tx('', "Phone")}</TableHead>
+                          <TableHead>{tx('', "Level")}</TableHead>
+                          <TableHead>{tx('', "Subscription")}</TableHead>
+                          <TableHead>{tx('', "Safety")}</TableHead>
+                          <TableHead>{tx('', "Joined")}</TableHead>
+                          <TableHead>{tx('', "Actions")}</TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -396,12 +399,12 @@ const Admin: React.FC = () => {
                             </TableCell>
                             <TableCell className="text-sm">{u.email}</TableCell>
                             <TableCell className="text-sm">{u.phone || '-'}</TableCell>
-                            <TableCell><Badge variant="secondary" className="text-xs">{u.skill_level}</Badge></TableCell>
+                            <TableCell><Badge variant="secondary" className="text-xs">{t(`recipe.${u.skill_level}`)}</Badge></TableCell>
                             <TableCell>
                               <Badge className={
                                 u.subscription_tier === 'premium' ? 'bg-ethiopian-gold text-foreground' :
                                 u.subscription_tier === 'institution' ? 'bg-science text-primary-foreground' : 'bg-muted'
-                              }>{u.subscription_tier}</Badge>
+                              }>{t(`sub.${u.subscription_tier}`)}</Badge>
                             </TableCell>
                             <TableCell>
                               <div className="flex items-center gap-1">
@@ -416,10 +419,10 @@ const Admin: React.FC = () => {
                             </TableCell>
                             <TableCell>
                               <div className="flex items-center gap-1">
-                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openViewUser(u)} title="View">
+                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openViewUser(u)} title={tx('', "View")}>
                                   <Eye className="h-4 w-4" />
                                 </Button>
-                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEditUser(u)} title="Edit">
+                                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => openEditUser(u)} title={tx('', "Edit")}>
                                   <Edit className="h-4 w-4" />
                                 </Button>
                                 {isSuperAdmin && (
@@ -427,11 +430,11 @@ const Admin: React.FC = () => {
                                     <Select defaultValue="user" onValueChange={(value) => handleUpdateUserRole(u.user_id, value as 'user' | 'admin')}>
                                       <SelectTrigger className="w-20 h-8 text-xs"><SelectValue /></SelectTrigger>
                                       <SelectContent>
-                                        <SelectItem value="user">User</SelectItem>
-                                        <SelectItem value="admin">Admin</SelectItem>
+                                        <SelectItem value="user">{tx('', "User")}</SelectItem>
+                                        <SelectItem value="admin">{tx('', "Admin")}</SelectItem>
                                       </SelectContent>
                                     </Select>
-                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => handleDeleteUser(u)} title="Delete">
+                                    <Button variant="ghost" size="icon" className="h-8 w-8 text-destructive hover:text-destructive" onClick={() => handleDeleteUser(u)} title={tx('', "Delete")}>
                                       <Trash2 className="h-4 w-4" />
                                     </Button>
                                   </>
@@ -451,45 +454,45 @@ const Admin: React.FC = () => {
             <Dialog open={isUserDialogOpen} onOpenChange={setIsUserDialogOpen}>
               <DialogContent className="max-w-lg">
                 <DialogHeader>
-                  <DialogTitle>Edit User: {editingUser?.full_name}</DialogTitle>
-                  <DialogDescription>Update user profile information</DialogDescription>
+                  <DialogTitle>{tx('', "Edit User:")}{editingUser?.full_name}</DialogTitle>
+                  <DialogDescription>{tx('', "Update user profile information")}</DialogDescription>
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2"><Label>Full Name</Label><Input value={userForm.full_name} onChange={(e) => setUserForm({...userForm, full_name: e.target.value})} /></div>
-                    <div className="space-y-2"><Label>Father's Name</Label><Input value={userForm.father_name} onChange={(e) => setUserForm({...userForm, father_name: e.target.value})} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Full Name")}</Label><Input value={userForm.full_name} onChange={(e) => setUserForm({...userForm, full_name: e.target.value})} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Father's Name")}</Label><Input value={userForm.father_name} onChange={(e) => setUserForm({...userForm, father_name: e.target.value})} /></div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2"><Label>Phone</Label><Input value={userForm.phone} onChange={(e) => setUserForm({...userForm, phone: e.target.value})} /></div>
-                    <div className="space-y-2"><Label>Age</Label><Input type="number" value={userForm.age} onChange={(e) => setUserForm({...userForm, age: e.target.value})} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Phone")}</Label><Input value={userForm.phone} onChange={(e) => setUserForm({...userForm, phone: e.target.value})} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Age")}</Label><Input type="number" value={userForm.age} onChange={(e) => setUserForm({...userForm, age: e.target.value})} /></div>
                   </div>
                   <div className="grid grid-cols-3 gap-4">
-                    <div className="space-y-2"><Label>Skill Level</Label>
+                    <div className="space-y-2"><Label>{tx('', "Skill Level")}</Label>
                       <Select value={userForm.skill_level} onValueChange={(v) => setUserForm({...userForm, skill_level: v})}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="beginner">Beginner</SelectItem>
-                          <SelectItem value="intermediate">Intermediate</SelectItem>
-                          <SelectItem value="advanced">Advanced</SelectItem>
+                          <SelectItem value="beginner">{tx('', "Beginner")}</SelectItem>
+                          <SelectItem value="intermediate">{tx('', "Intermediate")}</SelectItem>
+                          <SelectItem value="advanced">{tx('', "Advanced")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
-                    <div className="space-y-2"><Label>Subscription</Label>
+                    <div className="space-y-2"><Label>{tx('', "Subscription")}</Label>
                       <Select value={userForm.subscription_tier} onValueChange={(v) => setUserForm({...userForm, subscription_tier: v})}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="free">Free</SelectItem>
-                          <SelectItem value="premium">Premium</SelectItem>
-                          <SelectItem value="institution">Institution</SelectItem>
+                          <SelectItem value="free">{tx('', "Free")}</SelectItem>
+                          <SelectItem value="premium">{tx('', "Premium")}</SelectItem>
+                          <SelectItem value="institution">{tx('', "Institution")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
-                    <div className="space-y-2"><Label>Safety Score</Label><Input type="number" max={100} min={0} value={userForm.safety_score} onChange={(e) => setUserForm({...userForm, safety_score: e.target.value})} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Safety Score")}</Label><Input type="number" max={100} min={0} value={userForm.safety_score} onChange={(e) => setUserForm({...userForm, safety_score: e.target.value})} /></div>
                   </div>
                 </div>
                 <DialogFooter>
-                  <Button variant="outline" onClick={() => setIsUserDialogOpen(false)}>Cancel</Button>
-                  <Button onClick={handleSaveUser}>Save Changes</Button>
+                  <Button variant="outline" onClick={() => setIsUserDialogOpen(false)}>{tx('', "Cancel")}</Button>
+                  <Button onClick={handleSaveUser}>{tx('', "Save Changes")}</Button>
                 </DialogFooter>
               </DialogContent>
             </Dialog>
@@ -498,7 +501,7 @@ const Admin: React.FC = () => {
             <Dialog open={isUserDetailOpen} onOpenChange={setIsUserDetailOpen}>
               <DialogContent className="max-w-lg">
                 <DialogHeader>
-                  <DialogTitle>User Details</DialogTitle>
+                  <DialogTitle>{tx('', "User Details")}</DialogTitle>
                 </DialogHeader>
                 {viewingUser && (
                   <div className="space-y-4">
@@ -508,23 +511,23 @@ const Admin: React.FC = () => {
                       </div>
                       <div>
                         <h3 className="text-lg font-bold">{viewingUser.full_name}</h3>
-                        {viewingUser.father_name && <p className="text-sm text-muted-foreground">Father: {viewingUser.father_name}</p>}
+                        {viewingUser.father_name && <p className="text-sm text-muted-foreground">{tx('', "Father:")}{viewingUser.father_name}</p>}
                         <p className="text-sm text-muted-foreground">{viewingUser.email}</p>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-3 text-sm">
-                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">Phone:</span> <span className="font-medium">{viewingUser.phone || 'N/A'}</span></div>
-                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">Age:</span> <span className="font-medium">{viewingUser.age || 'N/A'}</span></div>
-                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">Skill:</span> <Badge variant="secondary" className="ml-1">{viewingUser.skill_level}</Badge></div>
-                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">Plan:</span> <Badge className="ml-1">{viewingUser.subscription_tier}</Badge></div>
-                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">Safety:</span> <span className="font-medium">{viewingUser.safety_score}%</span></div>
-                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">Joined:</span> <span className="font-medium">{new Date(viewingUser.created_at).toLocaleDateString()}</span></div>
+                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">{tx('', "Phone:")}</span> <span className="font-medium">{viewingUser.phone || 'N/A'}</span></div>
+                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">{tx('', "Age:")}</span> <span className="font-medium">{viewingUser.age || 'N/A'}</span></div>
+                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">{tx('', "Skill:")}</span> <Badge variant="secondary" className="ml-1">{viewingUser.skill_level}</Badge></div>
+                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">{tx('', "Plan:")}</span> <Badge className="ml-1">{viewingUser.subscription_tier}</Badge></div>
+                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">{tx('', "Safety:")}</span> <span className="font-medium">{viewingUser.safety_score}%</span></div>
+                      <div className="p-3 bg-muted/50 rounded-lg"><span className="text-muted-foreground">{tx('', "Joined:")}</span> <span className="font-medium">{new Date(viewingUser.created_at).toLocaleDateString()}</span></div>
                     </div>
                   </div>
                 )}
                 <DialogFooter>
-                  <Button variant="outline" onClick={() => setIsUserDetailOpen(false)}>Close</Button>
-                  {viewingUser && <Button onClick={() => { setIsUserDetailOpen(false); openEditUser(viewingUser); }}>Edit User</Button>}
+                  <Button variant="outline" onClick={() => setIsUserDetailOpen(false)}>{tx('', "Close")}</Button>
+                  {viewingUser && <Button onClick={() => { setIsUserDetailOpen(false); openEditUser(viewingUser); }}>{tx('', "Edit User")}</Button>}
                 </DialogFooter>
               </DialogContent>
             </Dialog>
@@ -536,42 +539,42 @@ const Admin: React.FC = () => {
               <CardHeader className="flex flex-row items-center justify-between">
                 <div>
                   <CardTitle>{t('admin.recipes')}</CardTitle>
-                  <CardDescription>Manage chemistry recipes</CardDescription>
+                  <CardDescription>{tx('', "Manage chemistry recipes")}</CardDescription>
                 </div>
                 <Dialog open={isRecipeDialogOpen} onOpenChange={setIsRecipeDialogOpen}>
                   <DialogTrigger asChild>
-                    <Button className="flex items-center gap-2"><Plus className="h-4 w-4" />Add Recipe</Button>
+                    <Button className="flex items-center gap-2"><Plus className="h-4 w-4" />{tx('', "Add Recipe")}</Button>
                   </DialogTrigger>
                   <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
                     <DialogHeader>
-                      <DialogTitle>Create New Recipe</DialogTitle>
-                      <DialogDescription>Add a new chemistry recipe to the platform</DialogDescription>
+                      <DialogTitle>{tx('', "Create New Recipe")}</DialogTitle>
+                      <DialogDescription>{tx('', "Add a new chemistry recipe to the platform")}</DialogDescription>
                     </DialogHeader>
                     <div className="grid gap-4 py-4">
                       <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2"><Label>Name (English)</Label><Input value={recipeForm.name_en} onChange={(e) => setRecipeForm({...recipeForm, name_en: e.target.value})} /></div>
-                        <div className="space-y-2"><Label>Name (Amharic)</Label><Input value={recipeForm.name_am} onChange={(e) => setRecipeForm({...recipeForm, name_am: e.target.value})} /></div>
+                        <div className="space-y-2"><Label>{tx('', "Name (English)")}</Label><Input value={recipeForm.name_en} onChange={(e) => setRecipeForm({...recipeForm, name_en: e.target.value})} /></div>
+                        <div className="space-y-2"><Label>{tx('', "Name (Amharic)")}</Label><Input value={recipeForm.name_am} onChange={(e) => setRecipeForm({...recipeForm, name_am: e.target.value})} /></div>
                       </div>
                       <div className="grid grid-cols-2 gap-4">
-                        <div className="space-y-2"><Label>Description (EN)</Label><Textarea value={recipeForm.description_en} onChange={(e) => setRecipeForm({...recipeForm, description_en: e.target.value})} /></div>
-                        <div className="space-y-2"><Label>Description (AM)</Label><Textarea value={recipeForm.description_am} onChange={(e) => setRecipeForm({...recipeForm, description_am: e.target.value})} /></div>
+                        <div className="space-y-2"><Label>{tx('', "Description (EN)")}</Label><Textarea value={recipeForm.description_en} onChange={(e) => setRecipeForm({...recipeForm, description_en: e.target.value})} /></div>
+                        <div className="space-y-2"><Label>{tx('', "Description (AM)")}</Label><Textarea value={recipeForm.description_am} onChange={(e) => setRecipeForm({...recipeForm, description_am: e.target.value})} /></div>
                       </div>
                       <div className="grid grid-cols-3 gap-4">
-                        <div className="space-y-2"><Label>Category</Label>
-                          <Select value={recipeForm.category} onValueChange={(v) => setRecipeForm({...recipeForm, category: v})}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="soap">Soap</SelectItem><SelectItem value="detergent">Detergent</SelectItem><SelectItem value="cleaner">Cleaner</SelectItem><SelectItem value="cosmetic">Cosmetic</SelectItem></SelectContent></Select>
+                        <div className="space-y-2"><Label>{tx('', "Category")}</Label>
+                          <Select value={recipeForm.category} onValueChange={(v) => setRecipeForm({...recipeForm, category: v})}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="soap">{tx('', "Soap")}</SelectItem><SelectItem value="detergent">{tx('', "Detergent")}</SelectItem><SelectItem value="cleaner">{tx('', "Cleaner")}</SelectItem><SelectItem value="cosmetic">{tx('', "Cosmetic")}</SelectItem></SelectContent></Select>
                         </div>
-                        <div className="space-y-2"><Label>Difficulty</Label>
-                          <Select value={recipeForm.difficulty} onValueChange={(v) => setRecipeForm({...recipeForm, difficulty: v})}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="beginner">Beginner</SelectItem><SelectItem value="intermediate">Intermediate</SelectItem><SelectItem value="advanced">Advanced</SelectItem></SelectContent></Select>
+                        <div className="space-y-2"><Label>{tx('', "Difficulty")}</Label>
+                          <Select value={recipeForm.difficulty} onValueChange={(v) => setRecipeForm({...recipeForm, difficulty: v})}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="beginner">{tx('', "Beginner")}</SelectItem><SelectItem value="intermediate">{tx('', "Intermediate")}</SelectItem><SelectItem value="advanced">{tx('', "Advanced")}</SelectItem></SelectContent></Select>
                         </div>
-                        <div className="space-y-2"><Label>Premium</Label><div className="flex items-center h-10"><Switch checked={recipeForm.is_premium} onCheckedChange={(c) => setRecipeForm({...recipeForm, is_premium: c})} /></div></div>
+                        <div className="space-y-2"><Label>{tx('', "Premium")}</Label><div className="flex items-center h-10"><Switch checked={recipeForm.is_premium} onCheckedChange={(c) => setRecipeForm({...recipeForm, is_premium: c})} /></div></div>
                       </div>
-                      <div className="space-y-2"><Label>Ingredients (JSON)</Label><Textarea value={recipeForm.ingredients} onChange={(e) => setRecipeForm({...recipeForm, ingredients: e.target.value})} className="font-mono text-sm" /></div>
-                      <div className="space-y-2"><Label>Steps (JSON)</Label><Textarea value={recipeForm.steps} onChange={(e) => setRecipeForm({...recipeForm, steps: e.target.value})} className="font-mono text-sm" /></div>
-                      <div className="space-y-2"><Label>Safety Requirements (JSON)</Label><Textarea value={recipeForm.safety_requirements} onChange={(e) => setRecipeForm({...recipeForm, safety_requirements: e.target.value})} className="font-mono text-sm" /></div>
+                      <div className="space-y-2"><Label>{tx('', "Ingredients (JSON)")}</Label><Textarea value={recipeForm.ingredients} onChange={(e) => setRecipeForm({...recipeForm, ingredients: e.target.value})} className="font-mono text-sm" /></div>
+                      <div className="space-y-2"><Label>{tx('', "Steps (JSON)")}</Label><Textarea value={recipeForm.steps} onChange={(e) => setRecipeForm({...recipeForm, steps: e.target.value})} className="font-mono text-sm" /></div>
+                      <div className="space-y-2"><Label>{tx('', "Safety Requirements (JSON)")}</Label><Textarea value={recipeForm.safety_requirements} onChange={(e) => setRecipeForm({...recipeForm, safety_requirements: e.target.value})} className="font-mono text-sm" /></div>
                     </div>
                     <DialogFooter>
-                      <Button variant="outline" onClick={() => setIsRecipeDialogOpen(false)}>Cancel</Button>
-                      <Button onClick={handleCreateRecipe}>Create Recipe</Button>
+                      <Button variant="outline" onClick={() => setIsRecipeDialogOpen(false)}>{tx('', "Cancel")}</Button>
+                      <Button onClick={handleCreateRecipe}>{tx('', "Create Recipe")}</Button>
                     </DialogFooter>
                   </DialogContent>
                 </Dialog>
@@ -582,13 +585,13 @@ const Admin: React.FC = () => {
                 ) : (
                   <div className="overflow-x-auto">
                     <Table>
-                      <TableHeader><TableRow><TableHead>Name</TableHead><TableHead>Category</TableHead><TableHead>Difficulty</TableHead><TableHead>Premium</TableHead><TableHead>Actions</TableHead></TableRow></TableHeader>
+                      <TableHeader><TableRow><TableHead>{tx('', "Name")}</TableHead><TableHead>{tx('', "Category")}</TableHead><TableHead>{tx('', "Difficulty")}</TableHead><TableHead>{tx('', "Premium")}</TableHead><TableHead>{tx('', "Actions")}</TableHead></TableRow></TableHeader>
                       <TableBody>
                         {filteredRecipes.map((recipe) => (
                           <TableRow key={recipe.id}>
-                            <TableCell className="font-medium">{language === 'am' ? recipe.name_am : recipe.name_en}</TableCell>
-                            <TableCell><Badge variant="secondary">{recipe.category}</Badge></TableCell>
-                            <TableCell><Badge className={recipe.difficulty === 'advanced' ? 'bg-destructive' : recipe.difficulty === 'intermediate' ? 'bg-accent' : 'bg-primary'}>{recipe.difficulty}</Badge></TableCell>
+                            <TableCell className="font-medium">{tx(recipe.name_am, recipe.name_en)}</TableCell>
+                            <TableCell><Badge variant="secondary">{tx('', recipe.category.charAt(0).toUpperCase() + recipe.category.slice(1))}</Badge></TableCell>
+                            <TableCell><Badge className={recipe.difficulty === 'advanced' ? 'bg-destructive' : recipe.difficulty === 'intermediate' ? 'bg-accent' : 'bg-primary'}>{t(`recipe.${recipe.difficulty}`)}</Badge></TableCell>
                             <TableCell>{recipe.is_premium ? <Crown className="h-4 w-4 text-ethiopian-gold" /> : <span className="text-muted-foreground">—</span>}</TableCell>
                             <TableCell>
                               <Button variant="ghost" size="icon" onClick={() => handleDeleteRecipe(recipe.id)} className="text-destructive hover:text-destructive"><Trash2 className="h-4 w-4" /></Button>
@@ -607,27 +610,26 @@ const Admin: React.FC = () => {
           <TabsContent value="notifications">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Bell className="h-5 w-5 text-primary" />Send Notifications</CardTitle>
-                <CardDescription>Send announcements to all users or specific individuals</CardDescription>
+                <CardTitle className="flex items-center gap-2"><Bell className="h-5 w-5 text-primary" />{tx('', "Send Notifications")}</CardTitle>
+                <CardDescription>{tx('', "Send announcements to all users or specific individuals")}</CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 {/* Target Selection */}
                 <div className="space-y-2">
-                  <Label className="text-sm font-medium">Send To</Label>
+                  <Label className="text-sm font-medium">{tx('', "Send To")}</Label>
                   <div className="flex gap-3">
                     <Button variant={notifTarget === 'all' ? 'default' : 'outline'} onClick={() => setNotifTarget('all')} className="flex items-center gap-2">
-                      <Users className="h-4 w-4" />All Users ({users.length})
+                      <Users className="h-4 w-4" />{tx('', "All Users (")}{users.length})
                     </Button>
                     <Button variant={notifTarget === 'specific' ? 'default' : 'outline'} onClick={() => setNotifTarget('specific')} className="flex items-center gap-2">
-                      <Eye className="h-4 w-4" />Specific Users
-                    </Button>
+                      <Eye className="h-4 w-4" />{tx('', "Specific Users")}</Button>
                   </div>
                 </div>
 
                 {/* User selection for specific */}
                 {notifTarget === 'specific' && (
                   <div className="space-y-2">
-                    <Label className="text-sm font-medium">Select Users ({notifSelectedUsers.length} selected)</Label>
+                    <Label className="text-sm font-medium">{tx('', "Select Users (")}{notifSelectedUsers.length} {tx('', "selected)")}</Label>
                     <div className="max-h-48 overflow-y-auto border rounded-lg p-2 space-y-1">
                       {users.map(u => (
                         <label key={u.user_id} className="flex items-center gap-3 p-2 rounded-md hover:bg-muted/50 cursor-pointer">
@@ -653,35 +655,35 @@ const Admin: React.FC = () => {
                 {/* Notification Form */}
                 <div className="grid gap-4">
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2"><Label>Title (English) *</Label><Input value={notifForm.title_en} onChange={(e) => setNotifForm({...notifForm, title_en: e.target.value})} placeholder="Safety update available!" /></div>
-                    <div className="space-y-2"><Label>Title (Amharic) *</Label><Input value={notifForm.title_am} onChange={(e) => setNotifForm({...notifForm, title_am: e.target.value})} placeholder="አዲስ የደህንነት መረጃ!" /></div>
+                    <div className="space-y-2"><Label>{tx('', "Title (English) *")}</Label><Input value={notifForm.title_en} onChange={(e) => setNotifForm({...notifForm, title_en: e.target.value})} placeholder={tx('', "Safety update available!")} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Title (Amharic) *")}</Label><Input value={notifForm.title_am} onChange={(e) => setNotifForm({...notifForm, title_am: e.target.value})} placeholder="አዲስ የደህንነት መረጃ!" /></div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2"><Label>Message (English) *</Label><Textarea value={notifForm.message_en} onChange={(e) => setNotifForm({...notifForm, message_en: e.target.value})} placeholder="We have exciting new content..." rows={3} /></div>
-                    <div className="space-y-2"><Label>Message (Amharic) *</Label><Textarea value={notifForm.message_am} onChange={(e) => setNotifForm({...notifForm, message_am: e.target.value})} placeholder="አዲስ ይዘት አለን..." rows={3} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Message (English) *")}</Label><Textarea value={notifForm.message_en} onChange={(e) => setNotifForm({...notifForm, message_en: e.target.value})} placeholder={tx('', "We have exciting new content...")} rows={3} /></div>
+                    <div className="space-y-2"><Label>{tx('', "Message (Amharic) *")}</Label><Textarea value={notifForm.message_am} onChange={(e) => setNotifForm({...notifForm, message_am: e.target.value})} placeholder="አዲስ ይዘት አለን..." rows={3} /></div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2"><Label>Type</Label>
+                    <div className="space-y-2"><Label>{tx('', "Type")}</Label>
                       <Select value={notifForm.type} onValueChange={(v) => setNotifForm({...notifForm, type: v})}>
                         <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="info">ℹ️ Info</SelectItem>
-                          <SelectItem value="success">✅ Success</SelectItem>
-                          <SelectItem value="warning">⚠️ Warning</SelectItem>
-                          <SelectItem value="announcement">📢 Announcement</SelectItem>
+                          <SelectItem value="info">{tx('', "ℹ️ Info")}</SelectItem>
+                          <SelectItem value="success">{tx('', "✅ Success")}</SelectItem>
+                          <SelectItem value="warning">{tx('', "⚠️ Warning")}</SelectItem>
+                          <SelectItem value="announcement">{tx('', "📢 Announcement")}</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
-                    <div className="space-y-2"><Label>Link (optional)</Label><Input value={notifForm.link} onChange={(e) => setNotifForm({...notifForm, link: e.target.value})} placeholder="/safety-history" /></div>
+                    <div className="space-y-2"><Label>{tx('', "Link (optional)")}</Label><Input value={notifForm.link} onChange={(e) => setNotifForm({...notifForm, link: e.target.value})} placeholder="/safety-history" /></div>
                   </div>
                 </div>
 
                 <div className="flex justify-end pt-2">
                   <Button onClick={handleSendNotification} disabled={sendingNotif} size="lg" className="flex items-center gap-2">
                     {sendingNotif ? (
-                      <><div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground" /> Sending...</>
+                      <><div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary-foreground" /> {tx('', "Sending...")}</>
                     ) : (
-                      <><Send className="h-4 w-4" /> Send Notification</>
+                      <><Send className="h-4 w-4" /> {tx('', "Send Notification")}</>
                     )}
                   </Button>
                 </div>
@@ -693,33 +695,33 @@ const Admin: React.FC = () => {
           <TabsContent value="analytics">
             <div className="grid md:grid-cols-2 gap-6">
               <Card>
-                <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="h-5 w-5 text-primary" />User Growth</CardTitle></CardHeader>
+                <CardHeader><CardTitle className="flex items-center gap-2"><TrendingUp className="h-5 w-5 text-primary" />{tx('', "User Growth")}</CardTitle></CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center"><span className="text-muted-foreground">Total Users</span><span className="text-2xl font-bold">{totalUsers}</span></div>
-                    <div className="flex justify-between items-center"><span className="text-muted-foreground">Premium Subscribers</span><span className="text-xl font-semibold text-ethiopian-gold">{premiumUsers}</span></div>
-                    <div className="flex justify-between items-center"><span className="text-muted-foreground">Institutions</span><span className="text-xl font-semibold text-science">{institutionUsers}</span></div>
-                    <div className="flex justify-between items-center"><span className="text-muted-foreground">Conversion Rate</span><span className="text-xl font-semibold">{totalUsers > 0 ? Math.round(((premiumUsers + institutionUsers) / totalUsers) * 100) : 0}%</span></div>
+                    <div className="flex justify-between items-center"><span className="text-muted-foreground">{tx('', "Total Users")}</span><span className="text-2xl font-bold">{totalUsers}</span></div>
+                    <div className="flex justify-between items-center"><span className="text-muted-foreground">{tx('', "Premium Subscribers")}</span><span className="text-xl font-semibold text-ethiopian-gold">{premiumUsers}</span></div>
+                    <div className="flex justify-between items-center"><span className="text-muted-foreground">{tx('', "Institutions")}</span><span className="text-xl font-semibold text-science">{institutionUsers}</span></div>
+                    <div className="flex justify-between items-center"><span className="text-muted-foreground">{tx('', "Conversion Rate")}</span><span className="text-xl font-semibold">{totalUsers > 0 ? Math.round(((premiumUsers + institutionUsers) / totalUsers) * 100) : 0}%</span></div>
                   </div>
                 </CardContent>
               </Card>
               <Card>
-                <CardHeader><CardTitle className="flex items-center gap-2"><Activity className="h-5 w-5 text-primary" />Platform Health</CardTitle></CardHeader>
+                <CardHeader><CardTitle className="flex items-center gap-2"><Activity className="h-5 w-5 text-primary" />{tx('', "Platform Health")}</CardTitle></CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    <div className="flex justify-between items-center"><span className="text-muted-foreground">Average Safety Score</span><span className="text-2xl font-bold text-primary">{avgSafetyScore}%</span></div>
-                    <div className="flex justify-between items-center"><span className="text-muted-foreground">Total Recipes</span><span className="text-xl font-semibold">{recipes.length}</span></div>
-                    <div className="flex justify-between items-center"><span className="text-muted-foreground">Registered Users</span><span className="text-xl font-semibold">{totalUsers}</span></div>
+                    <div className="flex justify-between items-center"><span className="text-muted-foreground">{tx('', "Average Safety Score")}</span><span className="text-2xl font-bold text-primary">{avgSafetyScore}%</span></div>
+                    <div className="flex justify-between items-center"><span className="text-muted-foreground">{tx('', "Total Recipes")}</span><span className="text-xl font-semibold">{recipes.length}</span></div>
+                    <div className="flex justify-between items-center"><span className="text-muted-foreground">{tx('', "Registered Users")}</span><span className="text-xl font-semibold">{totalUsers}</span></div>
                   </div>
                 </CardContent>
               </Card>
               <Card className="md:col-span-2">
-                <CardHeader><CardTitle className="flex items-center gap-2"><DollarSign className="h-5 w-5 text-primary" />Revenue Overview</CardTitle></CardHeader>
+                <CardHeader><CardTitle className="flex items-center gap-2"><DollarSign className="h-5 w-5 text-primary" />{tx('', "Revenue Overview")}</CardTitle></CardHeader>
                 <CardContent>
                   <div className="grid grid-cols-3 gap-6 text-center">
-                    <div className="p-4 rounded-lg bg-muted/50"><p className="text-sm text-muted-foreground mb-1">Monthly Estimate</p><p className="text-3xl font-bold text-ethiopian-gold">{(premiumUsers * 199 + institutionUsers * 999).toLocaleString()} ETB</p></div>
-                    <div className="p-4 rounded-lg bg-muted/50"><p className="text-sm text-muted-foreground mb-1">Premium Revenue</p><p className="text-3xl font-bold">{(premiumUsers * 199).toLocaleString()} ETB</p></div>
-                    <div className="p-4 rounded-lg bg-muted/50"><p className="text-sm text-muted-foreground mb-1">Institution Revenue</p><p className="text-3xl font-bold">{(institutionUsers * 999).toLocaleString()} ETB</p></div>
+                    <div className="p-4 rounded-lg bg-muted/50"><p className="text-sm text-muted-foreground mb-1">{tx('', "Monthly Estimate")}</p><p className="text-3xl font-bold text-ethiopian-gold">{(premiumUsers * 199 + institutionUsers * 999).toLocaleString()} ETB</p></div>
+                    <div className="p-4 rounded-lg bg-muted/50"><p className="text-sm text-muted-foreground mb-1">{tx('', "Premium Revenue")}</p><p className="text-3xl font-bold">{(premiumUsers * 199).toLocaleString()} ETB</p></div>
+                    <div className="p-4 rounded-lg bg-muted/50"><p className="text-sm text-muted-foreground mb-1">{tx('', "Institution Revenue")}</p><p className="text-3xl font-bold">{(institutionUsers * 999).toLocaleString()} ETB</p></div>
                   </div>
                 </CardContent>
               </Card>

@@ -14,7 +14,7 @@ import SafetyDisclaimer from '@/components/safety/SafetyDisclaimer';
 import HumanBodyDiagram from '@/components/safety/HumanBodyDiagram';
 
 const HumanImpactPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [chemical, setChemical] = useState('');
   const [route, setRoute] = useState('skin');
@@ -63,9 +63,9 @@ const HumanImpactPage: React.FC = () => {
             <HeartPulse className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'የሰው አካል ላይ ተጽዕኖ' : 'Human Impact Mode'}</h1>
+            <h1 className="text-2xl font-bold">{tx('የሰው አካል ላይ ተጽዕኖ', 'Human Impact Mode')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'ኬሚካል በሰው አካል ላይ ምን እንደሚያደርስ ይወቁ' : 'Real anatomical view of chemical impact on the human body'}
+              {tx('ኬሚካል በሰው አካል ላይ ምን እንደሚያደርስ ይወቁ', 'Real anatomical view of chemical impact on the human body')}
             </p>
           </div>
         </div>
@@ -77,31 +77,31 @@ const HumanImpactPage: React.FC = () => {
           <div className="space-y-4">
             <Card className="p-6 space-y-4">
               <div>
-                <Label>{isAm ? 'ኬሚካል' : 'Chemical'}</Label>
-                <Input value={chemical} onChange={(e) => setChemical(e.target.value)} placeholder="e.g., NaOH" maxLength={80} />
+                <Label>{tx('ኬሚካል', 'Chemical')}</Label>
+                <Input value={chemical} onChange={(e) => setChemical(e.target.value)} placeholder={tx('', "e.g., NaOH")} maxLength={80} />
               </div>
               <div>
-                <Label>{isAm ? 'የተጋላጭነት መንገድ' : 'Exposure route'}</Label>
+                <Label>{tx('የተጋላጭነት መንገድ', 'Exposure route')}</Label>
                 <Select value={route} onValueChange={setRoute}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="skin">{isAm ? 'ቆዳ ላይ' : 'Skin contact'}</SelectItem>
-                    <SelectItem value="eyes">{isAm ? 'አይን ላይ' : 'Eye exposure'}</SelectItem>
-                    <SelectItem value="inhalation">{isAm ? 'መተንፈስ' : 'Inhalation'}</SelectItem>
-                    <SelectItem value="ingestion">{isAm ? 'መዋጥ' : 'Ingestion'}</SelectItem>
+                    <SelectItem value="skin">{tx('ቆዳ ላይ', 'Skin contact')}</SelectItem>
+                    <SelectItem value="eyes">{tx('አይን ላይ', 'Eye exposure')}</SelectItem>
+                    <SelectItem value="inhalation">{tx('መተንፈስ', 'Inhalation')}</SelectItem>
+                    <SelectItem value="ingestion">{tx('መዋጥ', 'Ingestion')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <Button onClick={handleAnalyse} disabled={loading || !chemical.trim()} className="w-full">
                 <User className="h-4 w-4 mr-2" />
-                {loading ? (isAm ? 'በመተንተን ላይ…' : 'Analysing…') : (isAm ? 'ተጽዕኖ ይታይ' : 'Show body impact')}
+                {loading ? (tx('በመተንተን ላይ…', 'Analysing…')) : (tx('ተጽዕኖ ይታይ', 'Show body impact'))}
               </Button>
             </Card>
 
             {instant && (
               <Card className="p-4 border-emerald-500/30 bg-emerald-500/5">
                 <p className="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-1">
-                  {isAm ? 'ፈጣን የመጀመሪያ እርዳታ' : 'Instant First Aid (verified database)'}
+                  {tx('ፈጣን የመጀመሪያ እርዳታ', 'Instant First Aid (verified database)')}
                 </p>
                 <p className="text-sm">{instant}</p>
               </Card>
@@ -111,21 +111,21 @@ const HumanImpactPage: React.FC = () => {
           <Card className="p-6 bg-gradient-to-br from-background to-muted/30">
             <div className="text-center mb-3">
               <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                {isAm ? 'የሰው አካል ምስል' : 'Anatomical Impact View'}
+                {tx('የሰው አካል ምስል', 'Anatomical Impact View')}
               </p>
               <p className="text-sm font-semibold capitalize mt-1">
-                {route === 'skin' && (isAm ? 'የቆዳ ተጋላጭነት' : 'Skin Exposure')}
-                {route === 'eyes' && (isAm ? 'የዓይን ተጋላጭነት' : 'Eye Exposure')}
-                {route === 'inhalation' && (isAm ? 'የመተንፈሻ ተጋላጭነት' : 'Respiratory Exposure')}
-                {route === 'ingestion' && (isAm ? 'የመዋጥ ተጋላጭነት' : 'Digestive Exposure')}
+                {route === 'skin' && (tx('የቆዳ ተጋላጭነት', 'Skin Exposure'))}
+                {route === 'eyes' && (tx('የዓይን ተጋላጭነት', 'Eye Exposure'))}
+                {route === 'inhalation' && (tx('የመተንፈሻ ተጋላጭነት', 'Respiratory Exposure'))}
+                {route === 'ingestion' && (tx('የመዋጥ ተጋላጭነት', 'Digestive Exposure'))}
               </p>
             </div>
             <HumanBodyDiagram route={route as any} severity={severity} />
             <div className="flex items-center justify-center gap-3 mt-4 text-xs">
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-yellow-400" /> Low</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-orange-500" /> Moderate</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-red-500" /> High</span>
-              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-red-700" /> Extreme</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-yellow-400" /> {tx('', "Low")}</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-orange-500" /> {tx('', "Moderate")}</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-red-500" /> {tx('', "High")}</span>
+              <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-red-700" /> {tx('', "Extreme")}</span>
             </div>
           </Card>
         </div>

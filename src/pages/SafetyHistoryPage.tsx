@@ -37,7 +37,7 @@ const typeLabel: Record<string, string> = {
 
 const SafetyHistoryPage: React.FC = () => {
   const { user } = useAuth();
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
@@ -73,9 +73,9 @@ const SafetyHistoryPage: React.FC = () => {
             <History className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'የእኔ የደህንነት ምርመራዎች' : 'My Safety Analyses'}</h1>
+            <h1 className="text-2xl font-bold">{tx('የእኔ የደህንነት ምርመራዎች', 'My Safety Analyses')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'ያለፉት ሁሉም ምርመራዎች' : 'Every mixing, body-impact and risk analysis you have run'}
+              {tx('ያለፉት ሁሉም ምርመራዎች', 'Every mixing, body-impact and risk analysis you have run')}
             </p>
           </div>
         </div>
@@ -84,7 +84,7 @@ const SafetyHistoryPage: React.FC = () => {
           <Card className="p-4 mb-4 border-destructive bg-destructive/10 flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-destructive mt-0.5" />
             <p className="text-sm">
-              {isAm
+              {language === 'or' ? `Xiinxala balaa olaanaa ${highCount} qabda. Balaawwan irra deddeebi'an ilaali.` : isAm
                 ? `${highCount} ጊዜ የከፍተኛ አደጋ ምርመራ አሳይተዋል። እባክዎ ስራዎችዎን ይከልሱ።`
                 : `You have ${highCount} high-risk analyses on record. Review your repeated risks.`}
             </p>
@@ -92,10 +92,10 @@ const SafetyHistoryPage: React.FC = () => {
         )}
 
         {loading ? (
-          <p className="text-sm text-muted-foreground">{isAm ? 'በመጫን ላይ…' : 'Loading…'}</p>
+          <p className="text-sm text-muted-foreground">{tx('በመጫን ላይ…', 'Loading…')}</p>
         ) : rows.length === 0 ? (
           <Card className="p-8 text-center text-muted-foreground text-sm">
-            {isAm ? 'ገና ምንም ምርመራ የለም።' : 'No analyses yet. Run a What-If, Human Impact, or Risk assessment.'}
+            {tx('ገና ምንም ምርመራ የለም።', 'No analyses yet. Run a What-If, Human Impact, or Risk assessment.')}
           </Card>
         ) : (
           <div className="space-y-3">
@@ -104,9 +104,9 @@ const SafetyHistoryPage: React.FC = () => {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-2 mb-2">
-                      <Badge variant="secondary">{typeLabel[r.analysis_type] || r.analysis_type}</Badge>
+                      <Badge variant="secondary">{tx('', typeLabel[r.analysis_type] || r.analysis_type)}</Badge>
                       {r.danger_level && (
-                        <Badge className={dangerColor(r.danger_level)}>{r.danger_level}</Badge>
+                        <Badge className={dangerColor(r.danger_level)}>{tx('', r.danger_level.charAt(0).toUpperCase() + r.danger_level.slice(1).toLowerCase())}</Badge>
                       )}
                       <span className="text-xs text-muted-foreground">
                         {new Date(r.created_at).toLocaleString()}
@@ -121,7 +121,7 @@ const SafetyHistoryPage: React.FC = () => {
                     </p>
                     {r.summary && <p className="text-sm leading-relaxed">{r.summary}</p>}
                   </div>
-                  <Button variant="ghost" size="icon" onClick={() => remove(r.id)} aria-label="delete">
+                  <Button variant="ghost" size="icon" onClick={() => remove(r.id)} aria-label={tx('', "delete")}>
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </div>

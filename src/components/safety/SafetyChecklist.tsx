@@ -80,7 +80,7 @@ interface SafetyChecklistProps {
 }
 
 const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimentType }) => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAmharic = language === 'am';
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
   
@@ -110,17 +110,17 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
           </div>
           <div>
             <h2 className="text-2xl font-bold">
-              {isAmharic ? 'የደህንነት የቁጥጥር ዝርዝር' : 'Safety Checklist'}
+              {tx('የደህንነት የቁጥጥር ዝርዝር', 'Safety Checklist')}
             </h2>
             <p className="text-muted-foreground">
-              {isAmharic ? 'ከመጀመርዎ በፊት ይፈትሹ' : 'Verify before starting'}
+              {tx('ከመጀመርዎ በፊት ይፈትሹ', 'Verify before starting')}
             </p>
           </div>
         </div>
         
         <div className="flex items-center gap-3">
           <Badge variant={allRequiredCompleted ? 'default' : 'secondary'} className="text-sm px-3 py-1">
-            {totalCompleted}/{CHECKLIST_ITEMS.length} {isAmharic ? 'ተጠናቋል' : 'completed'}
+            {totalCompleted}/{CHECKLIST_ITEMS.length} {tx('ተጠናቋል', 'completed')}
           </Badge>
         </div>
       </div>
@@ -130,7 +130,7 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
         <CardContent className="pt-6">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium">
-              {isAmharic ? 'አስፈላጊ ንጥሎች' : 'Required Items'}
+              {tx('አስፈላጊ ንጥሎች', 'Required Items')}
             </span>
             <span className="text-sm text-muted-foreground">
               {completedRequired}/{requiredItems.length}
@@ -139,8 +139,8 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
           <Progress value={progress} className="h-3 progress-animated" />
           <p className="mt-2 text-sm text-muted-foreground">
             {allRequiredCompleted 
-              ? (isAmharic ? '✅ ሁሉም አስፈላጊ ንጥሎች ተጠናቅቀዋል!' : '✅ All required items completed!')
-              : (isAmharic ? 'ሁሉንም * ንጥሎች ያጠናቅቁ' : 'Complete all * items to proceed')}
+              ? (tx('✅ ሁሉም አስፈላጊ ንጥሎች ተጠናቅቀዋል!', '✅ All required items completed!'))
+              : (tx('ሁሉንም * ንጥሎች ያጠናቅቁ', 'Complete all * items to proceed'))}
           </p>
         </CardContent>
       </Card>
@@ -155,7 +155,7 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
                 {category === 'environment' && <Wind className="w-5 h-5 text-primary" />}
                 {category === 'emergency' && <Phone className="w-5 h-5 text-primary" />}
                 {category === 'preparation' && <FlaskConical className="w-5 h-5 text-primary" />}
-                {isAmharic ? categoryNames[category as keyof typeof categoryNames].am : categoryNames[category as keyof typeof categoryNames].en}
+                {tx(categoryNames[category as keyof typeof categoryNames].am, categoryNames[category as keyof typeof categoryNames].en)}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -176,14 +176,14 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <span className="font-medium">
-                        {isAmharic ? item.labelAm : item.labelEn}
+                        {tx(item.labelAm, item.labelEn)}
                       </span>
                       {item.required && (
                         <span className="text-danger text-sm">*</span>
                       )}
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      {isAmharic ? item.descAm : item.descEn}
+                      {tx(item.descAm, item.descEn)}
                     </p>
                   </div>
                   <div className={cn(
@@ -206,24 +206,20 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
         <Alert className="border-primary/50 bg-primary/5">
           <CheckCircle2 className="h-5 w-5 text-primary" />
           <AlertTitle className="text-primary">
-            {isAmharic ? 'ደህንነት ተረጋግጧል!' : 'Safety Verified!'}
+            {tx('ደህንነት ተረጋግጧል!', 'Safety Verified!')}
           </AlertTitle>
           <AlertDescription>
-            {isAmharic 
-              ? 'ሁሉም አስፈላጊ የደህንነት ፍተሻዎች ተጠናቅቀዋል። ሙከራዎን መጀመር ይችላሉ።'
-              : 'All required safety checks completed. You may begin your experiment.'}
+            {tx('ሁሉም አስፈላጊ የደህንነት ፍተሻዎች ተጠናቅቀዋል። ሙከራዎን መጀመር ይችላሉ።', 'All required safety checks completed. You may begin your experiment.')}
           </AlertDescription>
         </Alert>
       ) : (
         <Alert className="border-warning/50 bg-warning/5">
           <AlertTriangle className="h-5 w-5 text-warning" />
           <AlertTitle className="text-warning">
-            {isAmharic ? 'ደህንነት አልተጠናቀቀም' : 'Safety Incomplete'}
+            {tx('ደህንነት አልተጠናቀቀም', 'Safety Incomplete')}
           </AlertTitle>
           <AlertDescription>
-            {isAmharic 
-              ? 'ሙከራ ከመጀመርዎ በፊት ሁሉንም አስፈላጊ (*) ንጥሎች ያጠናቅቁ።'
-              : 'Complete all required (*) items before starting your experiment.'}
+            {tx('ሙከራ ከመጀመርዎ በፊት ሁሉንም አስፈላጊ (*) ንጥሎች ያጠናቅቁ።', 'Complete all required (*) items before starting your experiment.')}
           </AlertDescription>
         </Alert>
       )}
@@ -238,12 +234,12 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
           {allRequiredCompleted ? (
             <>
               <CheckCircle2 className="w-5 h-5 mr-2" />
-              {isAmharic ? 'ሙከራ ይጀምሩ' : 'Start Experiment'}
+              {tx('ሙከራ ይጀምሩ', 'Start Experiment')}
             </>
           ) : (
             <>
               <Lock className="w-5 h-5 mr-2" />
-              {isAmharic ? 'ዝርዝሩን ያጠናቅቁ' : 'Complete Checklist'}
+              {tx('ዝርዝሩን ያጠናቅቁ', 'Complete Checklist')}
             </>
           )}
         </Button>
@@ -255,7 +251,7 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
           <div className="flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-primary to-accent text-white">
             <Award className="w-6 h-6" />
             <span className="font-bold">
-              {isAmharic ? 'የደህንነት ነጥብ: +10' : 'Safety Score: +10'}
+              {tx('የደህንነት ነጥብ: +10', 'Safety Score: +10')}
             </span>
           </div>
         </div>

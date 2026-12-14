@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -66,6 +67,7 @@ const verdictColor = (v?: string) => {
 };
 
 const SafetyInvestigationPage: React.FC = () => {
+  const { tx } = useLanguage();
   const { user } = useAuth();
   const [input, setInput] = useState('');
   const [agents, setAgents] = useState<AgentState[]>(initialAgents());
@@ -216,15 +218,12 @@ const SafetyInvestigationPage: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
           <div>
             <h1 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
-              <Sparkles className="h-7 w-7 text-primary" /> Chemical Safety Intelligence
-            </h1>
+              <Sparkles className="h-7 w-7 text-primary" /> {tx('', "Chemical Safety Intelligence")}</h1>
             <p className="text-xs md:text-sm text-muted-foreground">
-              Autonomous multi-agent chemical safety system with persistent memory · powered by Qwen Cloud
-            </p>
+              {tx('', "Autonomous multi-agent chemical safety system with persistent memory · powered by Qwen Cloud")}</p>
           </div>
           <Button variant="outline" onClick={runDemo} disabled={running}>
-            <Play className="h-4 w-4 mr-2" /> Judge Demo Mode
-          </Button>
+            <Play className="h-4 w-4 mr-2" /> {tx('', "Judge Demo Mode")}</Button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -235,24 +234,22 @@ const SafetyInvestigationPage: React.FC = () => {
                 <Input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="e.g. Sulfuric acid + water"
+                  placeholder={tx('', "e.g. Sulfuric acid + water")}
                   className="flex-1"
                   onKeyDown={(e) => { if (e.key === 'Enter' && !running) runInvestigation(); }}
                 />
                 <Button onClick={() => runInvestigation()} disabled={running} variant="secondary">
-                  <Beaker className="h-4 w-4 mr-2" /> Analyze
-                </Button>
+                  <Beaker className="h-4 w-4 mr-2" /> {tx('', "Analyze")}</Button>
                 <Button onClick={() => runInvestigation()} disabled={running} className="bg-emerald-600 hover:bg-emerald-500 text-white">
                   {running ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <Zap className="h-4 w-4 mr-2" />}
-                  Run Full Safety Investigation
-                </Button>
+                  {tx('', "Run Full Safety Investigation")}</Button>
               </div>
 
               {/* Quick insight cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">
                 <InsightCard label="Risk Level" value={report?.risk_level ?? '—'} accent={riskColor(report?.risk_level)} />
                 <InsightCard label="Environment" value={report ? 'Analyzed' : '—'} />
-                <InsightCard label="Safety Score" value={report ? safetyScore(report.risk_level) : '—'} />
+                <InsightCard label={tx('', "Safety Score")} value={report ? safetyScore(report.risk_level) : '—'} />
                 <InsightCard label="Memory" value={memoryStatus === 'HISTORY' ? 'HISTORY' : 'NEW'} />
               </div>
             </Card>
@@ -260,8 +257,8 @@ const SafetyInvestigationPage: React.FC = () => {
             {/* Live agent feed */}
             <Card className="p-4">
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold flex items-center gap-2"><Brain className="h-4 w-4" /> Agent Execution</h2>
-                {running && <Badge variant="secondary" className="animate-pulse">Live</Badge>}
+                <h2 className="text-sm font-semibold flex items-center gap-2"><Brain className="h-4 w-4" /> {tx('', "Agent Execution")}</h2>
+                {running && <Badge variant="secondary" className="animate-pulse">{tx('', "Live")}</Badge>}
               </div>
               <div className="space-y-2">
                 {agents.map((a) => (
@@ -284,12 +281,12 @@ const SafetyInvestigationPage: React.FC = () => {
             {!report && !running && (
               <Card className="p-6 text-center border-dashed">
                 <Sparkles className="h-8 w-8 mx-auto text-primary mb-2" />
-                <p className="text-sm font-medium">Start a chemical safety investigation</p>
-                <p className="text-xs text-muted-foreground mb-3">Using AI agents + persistent memory</p>
+                <p className="text-sm font-medium">{tx('', "Start a chemical safety investigation")}</p>
+                <p className="text-xs text-muted-foreground mb-3">{tx('', "Using AI agents + persistent memory")}</p>
                 <div className="flex flex-wrap gap-2 justify-center">
                   {DEMO_CHEMICALS.map((c) => (
                     <Button key={c} size="sm" variant="outline" onClick={() => { setInput(c); runInvestigation(c); }}>
-                      Try {c}
+                      {tx('', "Try")}{c}
                     </Button>
                   ))}
                 </div>
@@ -302,26 +299,25 @@ const SafetyInvestigationPage: React.FC = () => {
                 <div>
                   <Card className="p-5 space-y-4">
                     <div className="flex items-center justify-between flex-wrap gap-2">
-                      <h2 className="text-lg font-bold flex items-center gap-2"><FileText className="h-5 w-5" /> Chemical Safety Report</h2>
+                      <h2 className="text-lg font-bold flex items-center gap-2"><FileText className="h-5 w-5" /> {tx('', "Chemical Safety Report")}</h2>
                       <div className="flex items-center gap-2">
-                        <Badge className={`${riskColor(report.risk_level)} text-sm px-3 py-1`}>Risk: {report.risk_level}</Badge>
+                        <Badge className={`${riskColor(report.risk_level)} text-sm px-3 py-1`}>{tx('', "Risk:")}{report.risk_level}</Badge>
                         <Button size="sm" variant="outline" onClick={exportPDF}>
-                          <Download className="h-3.5 w-3.5 mr-1.5" /> Export PDF
-                        </Button>
+                          <Download className="h-3.5 w-3.5 mr-1.5" /> {tx('', "Export PDF")}</Button>
                       </div>
                     </div>
 
-                    <ReportSection title="🔬 Research Summary" body={report.research} />
-                    <ReportSection title="🌍 Environmental Impact" body={report.environmental_impact} />
-                    <ReportSection title="🛡️ Safety Guidelines" list={report.safety_guidelines} />
-                    <ReportSection title="🚨 Emergency Actions" list={report.emergency_actions} accent />
-                    <ReportSection title="🧠 Memory Insights" body={report.memory_insights} />
+                    <ReportSection title={tx('', "🔬 Research Summary")} body={report.research} />
+                    <ReportSection title={tx('', "🌍 Environmental Impact")} body={report.environmental_impact} />
+                    <ReportSection title={tx('', "🛡️ Safety Guidelines")} list={report.safety_guidelines} />
+                    <ReportSection title={tx('', "🚨 Emergency Actions")} list={report.emergency_actions} accent />
+                    <ReportSection title={tx('', "🧠 Memory Insights")} body={report.memory_insights} />
 
                     <div className={`rounded-xl p-5 bg-gradient-to-r ${verdictColor(report.final_verdict)} text-white shadow-lg`}>
                       <div className="flex items-center gap-3">
                         <AlertTriangle className="h-6 w-6" />
                         <div>
-                          <p className="text-xs uppercase tracking-widest opacity-80">Final Verdict</p>
+                          <p className="text-xs uppercase tracking-widest opacity-80">{tx('', "Final Verdict")}</p>
                           <p className="text-xl font-bold">{report.final_verdict}</p>
                         </div>
                       </div>
@@ -337,19 +333,19 @@ const SafetyInvestigationPage: React.FC = () => {
           {/* RIGHT — memory panel */}
           <div className="lg:col-span-4 space-y-4">
             <Card className="p-4">
-              <h3 className="text-sm font-semibold flex items-center gap-2 mb-3"><History className="h-4 w-4" /> Memory Insights</h3>
+              <h3 className="text-sm font-semibold flex items-center gap-2 mb-3"><History className="h-4 w-4" /> {tx('', "Memory Insights")}</h3>
               <div className="rounded-lg border bg-muted/30 p-3 mb-3">
-                <p className="text-xs text-muted-foreground mb-1">Pattern</p>
+                <p className="text-xs text-muted-foreground mb-1">{tx('', "Pattern")}</p>
                 <p className="text-sm">{patternInsight}</p>
               </div>
               <div className="relative mb-2">
                 <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-                <Input value={memSearch} onChange={(e) => setMemSearch(e.target.value)} placeholder="Search past chemicals…" className="pl-8 h-8 text-xs" />
+                <Input value={memSearch} onChange={(e) => setMemSearch(e.target.value)} placeholder={tx('', "Search past chemicals…")} className="pl-8 h-8 text-xs" />
               </div>
               <ScrollArea className="h-[360px] pr-2">
                 <div className="space-y-1.5">
                   {filteredMemory.length === 0 && (
-                    <p className="text-xs text-muted-foreground text-center py-6">No memory yet</p>
+                    <p className="text-xs text-muted-foreground text-center py-6">{tx('', "No memory yet")}</p>
                   )}
                   {filteredMemory.map((m) => (
                     <button key={m.id} onClick={() => { setInput(m.chemical_name); runInvestigation(m.chemical_name); }}

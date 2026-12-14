@@ -27,6 +27,7 @@ interface AuthContextType {
   profile: Profile | null;
   roles: UserRole[];
   loading: boolean;
+  authorizationLoading: boolean;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
   signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
@@ -42,6 +43,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const [profile, setProfile] = useState<Profile | null>(null);
   const [roles, setRoles] = useState<UserRole[]>([]);
   const [loading, setLoading] = useState(true);
+  const [authorizationLoading, setAuthorizationLoading] = useState(true);
 
   useEffect(() => {
     // Set up auth state listener FIRST
@@ -51,6 +53,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setUser(session?.user ?? null);
         
         if (session?.user) {
+          setAuthorizationLoading(true);
           // Defer profile fetch to avoid blocking
           setTimeout(() => {
             fetchProfile(session.user.id);
@@ -59,6 +62,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         } else {
           setProfile(null);
           setRoles([]);
+          setAuthorizationLoading(false);
         }
         
         setLoading(false);
@@ -71,8 +75,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       setUser(session?.user ?? null);
       
       if (session?.user) {
+        setAuthorizationLoading(true);
         fetchProfile(session.user.id);
         fetchRoles(session.user.id);
+      } else {
+        setAuthorizationLoading(false);
       }
       
       setLoading(false);
@@ -94,13 +101,11 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   const fetchRoles = async (userId: string) => {
-    const { data, error } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userId);
-
-    if (!error && data) {
-      setRoles(data as UserRole[]);
+    try {
+      const { data, error } = await supabase.from('user_roles').select('role').eq('user_id', userId);
+      setRoles(!error && data ? data as UserRole[] : []);
+    } finally {
+      setAuthorizationLoading(false);
     }
   };
 
@@ -146,6 +151,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       profile,
       roles,
       loading,
+      authorizationLoading,
       signUp,
       signIn,
       signOut,

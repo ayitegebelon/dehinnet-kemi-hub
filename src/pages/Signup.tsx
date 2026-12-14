@@ -11,7 +11,7 @@ import { Loader2 } from 'lucide-react';
 import logo from '@/assets/logo.png';
 
 const Signup: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t, language , tx } = useLanguage();
   const { signUp } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -29,7 +29,7 @@ const Signup: React.FC = () => {
     if (error) {
       toast({ title: t('common.error'), description: error.message, variant: 'destructive' });
     } else {
-      toast({ title: t('common.success'), description: language === 'am' ? 'መለያዎ ተፈጥሯል!' : 'Account created!' });
+      toast({ title: t('common.success'), description: tx('መለያዎ ተፈጥሯል!', 'Account created!') });
       navigate('/dashboard');
     }
     setLoading(false);
@@ -44,7 +44,7 @@ const Signup: React.FC = () => {
             <img src={logo} alt="ደህንነት ኬሚ" className="h-16 w-16 mx-auto rounded-xl" />
           </Link>
           <CardTitle className="text-2xl font-amharic">{t('auth.signup')}</CardTitle>
-          <CardDescription>{language === 'am' ? 'አዲስ መለያ ይፍጠሩ' : 'Create a new account'}</CardDescription>
+          <CardDescription>{tx('አዲስ መለያ ይፍጠሩ', 'Create a new account')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

@@ -1,3 +1,4 @@
+import { useLanguage } from '@/contexts/LanguageContext';
 import React from 'react';
 import { Card } from '@/components/ui/card';
 import { AlertTriangle, ShieldCheck, Loader2 } from 'lucide-react';
@@ -9,18 +10,19 @@ interface Props {
 }
 
 const AiResultCard: React.FC<Props> = ({ loading, reply, emptyText }) => {
+  const { tx } = useLanguage();
   if (loading) {
     return (
       <Card className="p-6 flex items-center gap-3 border-primary/30 bg-primary/5">
         <Loader2 className="h-5 w-5 animate-spin text-primary" />
-        <span className="text-sm text-muted-foreground">Analysing safely…</span>
+        <span className="text-sm text-muted-foreground">{tx('', "Analysing safely…")}</span>
       </Card>
     );
   }
   if (!reply) {
     return (
       <Card className="p-6 border-dashed text-center text-sm text-muted-foreground">
-        {emptyText || 'Submit details above to get a safety analysis.'}
+        {emptyText || tx('', 'Submit details above to get a safety analysis.')}
       </Card>
     );
   }
@@ -31,7 +33,7 @@ const AiResultCard: React.FC<Props> = ({ loading, reply, emptyText }) => {
     <Card className="p-6 border-primary/30 bg-card">
       <div className="flex items-center gap-2 mb-4 pb-3 border-b border-border">
         <ShieldCheck className="h-5 w-5 text-primary" />
-        <h3 className="font-semibold">Safety Analysis</h3>
+        <h3 className="font-semibold">{tx('', "Safety Analysis")}</h3>
       </div>
       <div className="space-y-1.5 text-sm leading-relaxed">
         {lines.map((line, i) => {

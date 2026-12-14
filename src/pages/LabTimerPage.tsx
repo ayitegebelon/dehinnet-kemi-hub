@@ -60,9 +60,9 @@ const formatTime = (seconds: number): string => {
 };
 
 const LabTimerPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
-  const getText = (en: string, am: string) => isAm ? am : en;
+  const getText = (en: string, am: string) => tx(am, en);
 
   const [timers, setTimers] = useState<LabTimer[]>([]);
   const [newLabel, setNewLabel] = useState('');
@@ -168,9 +168,9 @@ const LabTimerPage: React.FC = () => {
           </h3>
           <div className="flex flex-wrap gap-2">
             {PRESETS.map((p, i) => (
-              <Button key={i} variant="outline" size="sm" onClick={() => addTimer(isAm ? p.labelAm : p.label, p.seconds)} className="gap-1">
+              <Button key={i} variant="outline" size="sm" onClick={() => addTimer(tx(p.labelAm, p.label), p.seconds)} className="gap-1">
                 <Plus className="w-3 h-3" />
-                {isAm ? p.labelAm : p.label} ({formatTime(p.seconds)})
+                {tx(p.labelAm, p.label)} ({formatTime(p.seconds)})
               </Button>
             ))}
           </div>

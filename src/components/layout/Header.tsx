@@ -17,7 +17,7 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 import logo from '@/assets/logo.png';
 
 const Header: React.FC = () => {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, setLanguage, t , tx } = useLanguage();
   const { user, profile, signOut } = useAuth();
   const navigate = useNavigate();
 
@@ -97,7 +97,7 @@ const Header: React.FC = () => {
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => signOut()} className="cursor-pointer text-destructive focus:text-destructive">
                     <LogOut className="h-4 w-4 mr-2" />
-                    {language === 'am' ? 'ውጣ' : 'Sign Out'}
+                    {tx('ውጣ', 'Sign Out')}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

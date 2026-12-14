@@ -20,7 +20,7 @@ import {
 } from 'lucide-react';
 
 const Profile: React.FC = () => {
-  const { t, language, setLanguage } = useLanguage();
+  const { t, language, setLanguage , tx } = useLanguage();
   const { profile, user } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -76,11 +76,11 @@ const Profile: React.FC = () => {
     if (!file || !user) return;
 
     if (!file.type.startsWith('image/')) {
-      toast.error(isAmharic ? 'እባክዎ ምስል ይምረጡ' : 'Please select an image file');
+      toast.error(tx('እባክዎ ምስል ይምረጡ', 'Please select an image file'));
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      toast.error(isAmharic ? 'ፋይሉ ከ5MB መብለጥ የለበትም' : 'File must be less than 5MB');
+      toast.error(tx('ፋይሉ ከ5MB መብለጥ የለበትም', 'File must be less than 5MB'));
       return;
     }
 
@@ -112,10 +112,10 @@ const Profile: React.FC = () => {
       if (updateError) throw updateError;
 
       setAvatarUrl(urlWithCacheBust);
-      toast.success(isAmharic ? 'ፎቶ ተቀይሯል' : 'Profile photo updated');
+      toast.success(tx('ፎቶ ተቀይሯል', 'Profile photo updated'));
     } catch (error) {
       console.error('Upload error:', error);
-      toast.error(isAmharic ? 'ፎቶ መስቀል አልተሳካም' : 'Failed to upload photo');
+      toast.error(tx('ፎቶ መስቀል አልተሳካም', 'Failed to upload photo'));
     } finally {
       setUploading(false);
     }
@@ -138,12 +138,12 @@ const Profile: React.FC = () => {
 
       if (error) throw error;
       setLanguage(formData.preferred_language as 'am' | 'en' | 'or');
-      toast.success(isAmharic ? 'መገለጫ ተሻሽሏል' : 'Profile updated successfully');
+      toast.success(tx('መገለጫ ተሻሽሏል', 'Profile updated successfully'));
       setIsEditing(false);
       window.location.reload();
     } catch (error) {
       console.error('Error updating profile:', error);
-      toast.error(isAmharic ? 'መገለጫ ማሻሻል አልተሳካም' : 'Failed to update profile');
+      toast.error(tx('መገለጫ ማሻሻል አልተሳካም', 'Failed to update profile'));
     } finally {
       setLoading(false);
     }
@@ -152,15 +152,15 @@ const Profile: React.FC = () => {
   const handleChangePassword = async () => {
     if (!user?.email) return;
     if (pwd.next.length < 8) {
-      toast.error(isAmharic ? 'የይለፍ ቃል ቢያንስ 8 ቁምፊዎች መሆን አለበት' : 'Password must be at least 8 characters');
+      toast.error(tx('የይለፍ ቃል ቢያንስ 8 ቁምፊዎች መሆን አለበት', 'Password must be at least 8 characters'));
       return;
     }
     if (pwd.next !== pwd.confirm) {
-      toast.error(isAmharic ? 'የይለፍ ቃሎች አይዛመዱም' : 'Passwords do not match');
+      toast.error(tx('የይለፍ ቃሎች አይዛመዱም', 'Passwords do not match'));
       return;
     }
     if (pwd.next === pwd.current) {
-      toast.error(isAmharic ? 'አዲሱ የይለፍ ቃል ከአሮጌው የተለየ መሆን አለበት' : 'New password must differ from the current one');
+      toast.error(tx('አዲሱ የይለፍ ቃል ከአሮጌው የተለየ መሆን አለበት', 'New password must differ from the current one'));
       return;
     }
     setChangingPwd(true);
@@ -170,35 +170,35 @@ const Profile: React.FC = () => {
         password: pwd.current,
       });
       if (reauthError) {
-        toast.error(isAmharic ? 'የአሁኑ የይለፍ ቃል ትክክል አይደለም' : 'Current password is incorrect');
+        toast.error(tx('የአሁኑ የይለፍ ቃል ትክክል አይደለም', 'Current password is incorrect'));
         return;
       }
       const { error } = await supabase.auth.updateUser({ password: pwd.next });
       if (error) throw error;
-      toast.success(isAmharic ? 'የይለፍ ቃል ተቀይሯል' : 'Password updated successfully');
+      toast.success(tx('የይለፍ ቃል ተቀይሯል', 'Password updated successfully'));
       setPwd({ current: '', next: '', confirm: '' });
     } catch (err) {
       console.error('Password change error:', err);
-      toast.error(isAmharic ? 'የይለፍ ቃል መቀየር አልተሳካም' : 'Failed to update password');
+      toast.error(tx('የይለፍ ቃል መቀየር አልተሳካም', 'Failed to update password'));
     } finally {
       setChangingPwd(false);
     }
   };
 
   const stats = [
-    { icon: Shield, label: isAmharic ? 'የደህንነት ነጥብ' : 'Safety Score', value: `${profile?.safety_score ?? 0}%`, color: 'text-success' },
-    { icon: FlaskConical, label: isAmharic ? 'ሙከራዎች' : 'Experiments', value: String(realStats.experiments), color: 'text-science' },
+    { icon: Shield, label: tx('የደህንነት ነጥብ', 'Safety Score'), value: `${profile?.safety_score ?? 0}%`, color: 'text-success' },
+    { icon: FlaskConical, label: tx('ሙከራዎች', 'Experiments'), value: String(realStats.experiments), color: 'text-science' },
     { icon: Shield, label: t('dash.analyses'), value: String(realStats.analyses), color: 'text-primary' },
   ];
 
   const getSubscriptionBadge = () => {
     switch (profile?.subscription_tier) {
       case 'premium':
-        return <Badge className="bg-ethiopian-gold text-black"><Crown className="w-3 h-3 mr-1" /> Premium</Badge>;
+        return <Badge className="bg-ethiopian-gold text-black"><Crown className="w-3 h-3 mr-1" /> {tx('', "Premium")}</Badge>;
       case 'institution':
-        return <Badge className="bg-science text-white">🏛️ Institution</Badge>;
+        return <Badge className="bg-science text-white">{tx('', "🏛️ Institution")}</Badge>;
       default:
-        return <Badge variant="secondary">🆓 Free</Badge>;
+        return <Badge variant="secondary">{tx('', "🆓 Free")}</Badge>;
     }
   };
 
@@ -211,7 +211,7 @@ const Profile: React.FC = () => {
   };
 
   const memberSince = (profile as any)?.created_at
-    ? new Date((profile as any).created_at).toLocaleDateString(language === 'am' ? 'am-ET' : 'en-US', { year: 'numeric', month: 'long' })
+    ? new Date((profile as any).created_at).toLocaleDateString(language === 'am' ? 'am-ET' : language === 'or' ? 'om-ET' : 'en-US', { year: 'numeric', month: 'long' })
     : '';
 
   return (
@@ -269,7 +269,7 @@ const Profile: React.FC = () => {
                   </div>
                   {(profile as any)?.father_name && (
                     <p className="text-muted-foreground text-sm">
-                      {isAmharic ? 'የአባት ስም' : "Father's Name"}: {(profile as any).father_name}
+                      {tx('የአባት ስም', "Father's Name")}: {(profile as any).father_name}
                     </p>
                   )}
                   <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap pt-1">
@@ -283,17 +283,17 @@ const Profile: React.FC = () => {
                     )}
                     {memberSince && (
                       <span className="flex items-center gap-1">
-                        <Clock className="w-3.5 h-3.5" /> {isAmharic ? 'ከ' : 'Since'} {memberSince}
+                        <Clock className="w-3.5 h-3.5" /> {tx('ከ', 'Since')} {memberSince}
                       </span>
                     )}
                   </div>
                   <div className="flex items-center gap-2 pt-1">
                     <Badge variant="outline" className="text-xs">
-                      {getSkillIcon()} {profile?.skill_level || 'beginner'}
+                      {getSkillIcon()} {t(`recipe.${profile?.skill_level || 'beginner'}`)}
                     </Badge>
                     {profile?.age && (
                       <Badge variant="outline" className="text-xs">
-                        {profile.age} {isAmharic ? 'ዓመት' : 'yrs'}
+                        {profile.age} {tx('ዓመት', 'yrs')}
                       </Badge>
                     )}
                   </div>
@@ -306,9 +306,9 @@ const Profile: React.FC = () => {
                   className="self-start md:self-auto"
                 >
                   {isEditing ? (
-                    <><X className="w-4 h-4 mr-2" />{isAmharic ? 'ሰርዝ' : 'Cancel'}</>
+                    <><X className="w-4 h-4 mr-2" />{tx('ሰርዝ', 'Cancel')}</>
                   ) : (
-                    <><Edit className="w-4 h-4 mr-2" />{isAmharic ? 'አርትዕ' : 'Edit'}</>
+                    <><Edit className="w-4 h-4 mr-2" />{tx('አርትዕ', 'Edit')}</>
                   )}
                 </Button>
               </div>
@@ -339,15 +339,15 @@ const Profile: React.FC = () => {
             <TabsList className="grid w-full grid-cols-3 mb-6">
               <TabsTrigger value="info" className="flex items-center gap-2">
                 <User className="h-4 w-4" />
-                {isAmharic ? 'መረጃ' : 'Info'}
+                {tx('መረጃ', 'Info')}
               </TabsTrigger>
               <TabsTrigger value="progress" className="flex items-center gap-2">
                 <Target className="h-4 w-4" />
-                {isAmharic ? 'እድገት' : 'Progress'}
+                {tx('እድገት', 'Progress')}
               </TabsTrigger>
               <TabsTrigger value="settings" className="flex items-center gap-2">
                 <Settings className="h-4 w-4" />
-                {isAmharic ? 'ቅንብሮች' : 'Settings'}
+                {tx('ቅንብሮች', 'Settings')}
               </TabsTrigger>
             </TabsList>
 
@@ -357,10 +357,10 @@ const Profile: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <GraduationCap className="w-5 h-5 text-primary" />
-                    {isAmharic ? 'የግል መረጃ' : 'Personal Information'}
+                    {tx('የግል መረጃ', 'Personal Information')}
                   </CardTitle>
                   <CardDescription>
-                    {isAmharic ? 'የመገለጫዎን ዝርዝሮች ያስተዳድሩ' : 'Manage your profile details'}
+                    {tx('የመገለጫዎን ዝርዝሮች ያስተዳድሩ', 'Manage your profile details')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -381,13 +381,13 @@ const Profile: React.FC = () => {
                       )}
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="fatherName">{isAmharic ? 'የአባት ስም' : "Father's Name"}</Label>
+                      <Label htmlFor="fatherName">{tx('የአባት ስም', "Father's Name")}</Label>
                       {isEditing ? (
                         <Input
                           id="fatherName"
                           value={formData.father_name}
                           onChange={(e) => setFormData({...formData, father_name: e.target.value})}
-                          placeholder={isAmharic ? 'የአባት ስም' : "Father's name"}
+                          placeholder={tx('የአባት ስም', "Father's name")}
                         />
                       ) : (
                         <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg border border-border/50">
@@ -404,7 +404,7 @@ const Profile: React.FC = () => {
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="phone">{isAmharic ? 'ስልክ' : 'Phone'}</Label>
+                      <Label htmlFor="phone">{tx('ስልክ', 'Phone')}</Label>
                       {isEditing ? (
                         <Input
                           id="phone"
@@ -420,7 +420,7 @@ const Profile: React.FC = () => {
                       )}
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="age">{isAmharic ? 'ዕድሜ' : 'Age'}</Label>
+                      <Label htmlFor="age">{tx('ዕድሜ', 'Age')}</Label>
                       {isEditing ? (
                         <Input
                           id="age"
@@ -436,7 +436,7 @@ const Profile: React.FC = () => {
                       )}
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="skillLevel">{isAmharic ? 'የክህሎት ደረጃ' : 'Skill Level'}</Label>
+                      <Label htmlFor="skillLevel">{tx('የክህሎት ደረጃ', 'Skill Level')}</Label>
                       {isEditing ? (
                         <Select
                           value={formData.skill_level}
@@ -454,15 +454,15 @@ const Profile: React.FC = () => {
                       ) : (
                         <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg border border-border/50">
                           <Star className="w-4 h-4 text-muted-foreground" />
-                          <span className="capitalize font-medium">{profile?.skill_level || 'beginner'}</span>
+                          <span className="capitalize font-medium">{t(`recipe.${profile?.skill_level || 'beginner'}`)}</span>
                         </div>
                       )}
                     </div>
                     <div className="space-y-2">
-                      <Label>{isAmharic ? 'ምዝገባ' : 'Subscription'}</Label>
+                      <Label>{tx('ምዝገባ', 'Subscription')}</Label>
                       <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg border border-border/50">
                         <Crown className="w-4 h-4 text-muted-foreground" />
-                        <span className="capitalize font-medium">{profile?.subscription_tier || 'free'}</span>
+                        <span className="capitalize font-medium">{t(`sub.${profile?.subscription_tier || 'free'}`)}</span>
                       </div>
                     </div>
                   </div>
@@ -471,7 +471,7 @@ const Profile: React.FC = () => {
                     <div className="flex justify-end pt-2">
                       <Button onClick={handleSave} disabled={loading} size="lg">
                         <Save className="w-4 h-4 mr-2" />
-                        {loading ? (isAmharic ? 'በማስቀመጥ ላይ...' : 'Saving...') : t('common.save')}
+                        {loading ? (tx('በማስቀመጥ ላይ...', 'Saving...')) : t('common.save')}
                       </Button>
                     </div>
                   )}
@@ -485,10 +485,10 @@ const Profile: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Zap className="w-5 h-5 text-primary" />
-                    {isAmharic ? 'የእድገት ክትትል' : 'Progress Tracking'}
+                    {tx('የእድገት ክትትል', 'Progress Tracking')}
                   </CardTitle>
                   <CardDescription>
-                    {isAmharic ? 'የኬሚስትሪ ጉዞዎን ይመልከቱ' : 'View your chemistry journey'}
+                    {tx('የኬሚስትሪ ጉዞዎን ይመልከቱ', 'View your chemistry journey')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -496,7 +496,7 @@ const Profile: React.FC = () => {
                     <div className="flex justify-between">
                       <span className="font-medium flex items-center gap-2">
                         <Shield className="w-4 h-4 text-success" />
-                        {isAmharic ? 'የደህንነት ስልጠና' : 'Safety Training'}
+                        {tx('የደህንነት ስልጠና', 'Safety Training')}
                       </span>
                       <span>{profile?.safety_score ?? 0}%</span>
                     </div>
@@ -507,9 +507,9 @@ const Profile: React.FC = () => {
                     <div className="flex justify-between">
                       <span className="font-medium flex items-center gap-2">
                         <Star className="w-4 h-4 text-ethiopian-gold" />
-                        {isAmharic ? 'የክህሎት ደረጃ' : 'Skill Level'}
+                        {tx('የክህሎት ደረጃ', 'Skill Level')}
                       </span>
-                      <span className="capitalize">{profile?.skill_level ?? 'beginner'}</span>
+                      <span className="capitalize">{t(`recipe.${profile?.skill_level ?? 'beginner'}`)}</span>
                     </div>
                     <Progress 
                       value={profile?.skill_level === 'advanced' ? 100 : profile?.skill_level === 'intermediate' ? 66 : 33} 
@@ -521,7 +521,7 @@ const Profile: React.FC = () => {
                     <div className="flex justify-between">
                       <span className="font-medium flex items-center gap-2">
                         <FlaskConical className="w-4 h-4 text-science" />
-                        {isAmharic ? 'ሙከራዎች ተጠናቀዋል' : 'Experiments Completed'}
+                        {tx('ሙከራዎች ተጠናቀዋል', 'Experiments Completed')}
                       </span>
                       <span>{realStats.experiments}</span>
                     </div>
@@ -542,15 +542,15 @@ const Profile: React.FC = () => {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Settings className="w-5 h-5 text-primary" />
-                    {isAmharic ? 'ቅንብሮች' : 'Settings'}
+                    {tx('ቅንብሮች', 'Settings')}
                   </CardTitle>
                   <CardDescription>
-                    {isAmharic ? 'የመተግበሪያ ቅንብሮችዎን ያስተዳድሩ' : 'Manage your app settings'}
+                    {tx('የመተግበሪያ ቅንብሮችዎን ያስተዳድሩ', 'Manage your app settings')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="space-y-2">
-                    <Label>{isAmharic ? 'ተመራጭ ቋንቋ' : 'Preferred Language'}</Label>
+                    <Label>{tx('ተመራጭ ቋንቋ', 'Preferred Language')}</Label>
                     {isEditing ? (
                       <Select
                         value={formData.preferred_language}
@@ -579,19 +579,17 @@ const Profile: React.FC = () => {
                   <div className="space-y-4">
                     <div className="flex items-center gap-2">
                       <KeyRound className="w-5 h-5 text-primary" />
-                      <h4 className="font-semibold text-base">{isAmharic ? 'የይለፍ ቃል ቀይር' : 'Change Password'}</h4>
+                      <h4 className="font-semibold text-base">{tx('የይለፍ ቃል ቀይር', 'Change Password')}</h4>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      {isAmharic
-                        ? 'መለያዎን ለመጠበቅ የይለፍ ቃልዎን በመደበኛነት ይቀይሩ።'
-                        : 'Keep your account secure by updating your password regularly.'}
+                      {tx('መለያዎን ለመጠበቅ የይለፍ ቃልዎን በመደበኛነት ይቀይሩ።', 'Keep your account secure by updating your password regularly.')}
                     </p>
 
                     <div className="grid gap-4 md:grid-cols-3">
                       {([
-                        { key: 'current', label: isAmharic ? 'የአሁኑ የይለፍ ቃል' : 'Current Password' },
-                        { key: 'next', label: isAmharic ? 'አዲስ የይለፍ ቃል' : 'New Password' },
-                        { key: 'confirm', label: isAmharic ? 'አዲሱን ያረጋግጡ' : 'Confirm New' },
+                        { key: 'current', label: tx('የአሁኑ የይለፍ ቃል', 'Current Password') },
+                        { key: 'next', label: tx('አዲስ የይለፍ ቃል', 'New Password') },
+                        { key: 'confirm', label: tx('አዲሱን ያረጋግጡ', 'Confirm New') },
                       ] as const).map((f) => (
                         <div key={f.key} className="space-y-2">
                           <Label>{f.label}</Label>
@@ -620,9 +618,7 @@ const Profile: React.FC = () => {
 
                     <div className="flex items-center justify-between gap-3 flex-wrap">
                       <p className="text-xs text-muted-foreground">
-                        {isAmharic
-                          ? 'ቢያንስ 8 ቁምፊዎች። ጠንካራ የይለፍ ቃል ይምረጡ።'
-                          : 'Minimum 8 characters. Use a strong, unique password.'}
+                        {tx('ቢያንስ 8 ቁምፊዎች። ጠንካራ የይለፍ ቃል ይምረጡ።', 'Minimum 8 characters. Use a strong, unique password.')}
                       </p>
                       <Button
                         onClick={handleChangePassword}
@@ -630,8 +626,8 @@ const Profile: React.FC = () => {
                       >
                         <KeyRound className="w-4 h-4 mr-2" />
                         {changingPwd
-                          ? (isAmharic ? 'በመቀየር ላይ...' : 'Updating...')
-                          : (isAmharic ? 'የይለፍ ቃል አዘምን' : 'Update Password')}
+                          ? (tx('በመቀየር ላይ...', 'Updating...'))
+                          : (tx('የይለፍ ቃል አዘምን', 'Update Password'))}
                       </Button>
                     </div>
                   </div>
@@ -640,13 +636,13 @@ const Profile: React.FC = () => {
 
                   <div className="p-4 border border-destructive/20 rounded-lg">
                     <h4 className="font-medium text-destructive mb-2">
-                      {isAmharic ? 'አደገኛ ዞን' : 'Danger Zone'}
+                      {tx('አደገኛ ዞን', 'Danger Zone')}
                     </h4>
                     <p className="text-sm text-muted-foreground mb-4">
-                      {isAmharic ? 'መለያዎን ለመሰረዝ ድጋፍ ያግኙ' : 'Contact support to delete your account'}
+                      {tx('መለያዎን ለመሰረዝ ድጋፍ ያግኙ', 'Contact support to delete your account')}
                     </p>
                     <Button variant="destructive" size="sm" disabled>
-                      {isAmharic ? 'መለያ ሰርዝ' : 'Delete Account'}
+                      {tx('መለያ ሰርዝ', 'Delete Account')}
                     </Button>
                   </div>
                 </CardContent>

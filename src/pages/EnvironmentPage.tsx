@@ -12,7 +12,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import AiResultCard from '@/components/safety/AiResultCard';
 
 const EnvironmentPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [chemical, setChemical] = useState('');
   const [room, setRoom] = useState('medium');
@@ -28,44 +28,44 @@ const EnvironmentPage: React.FC = () => {
             <Wind className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'የአካባቢ ደህንነት' : 'Environment-Aware Safety'}</h1>
+            <h1 className="text-2xl font-bold">{tx('የአካባቢ ደህንነት', 'Environment-Aware Safety')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'በክፍል ሁኔታ መሠረት የአደጋ ደረጃ ያስሉ' : 'Risk adjusted for your room conditions'}
+              {tx('በክፍል ሁኔታ መሠረት የአደጋ ደረጃ ያስሉ', 'Risk adjusted for your room conditions')}
             </p>
           </div>
         </div>
 
         <Card className="p-6 mb-6 space-y-5">
           <div>
-            <Label>{isAm ? 'ኬሚካል' : 'Chemical'}</Label>
-            <Input value={chemical} onChange={(e) => setChemical(e.target.value)} placeholder="e.g., Bleach" maxLength={80} />
+            <Label>{tx('ኬሚካል', 'Chemical')}</Label>
+            <Input value={chemical} onChange={(e) => setChemical(e.target.value)} placeholder={tx('', "e.g., Bleach")} maxLength={80} />
           </div>
           <div>
-            <Label className="flex items-center gap-1.5"><Home className="h-3.5 w-3.5" />{isAm ? 'የክፍል መጠን' : 'Room size'}</Label>
+            <Label className="flex items-center gap-1.5"><Home className="h-3.5 w-3.5" />{tx('የክፍል መጠን', 'Room size')}</Label>
             <Select value={room} onValueChange={setRoom}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="small">{isAm ? 'ትንሽ (<10m²)' : 'Small (<10m²)'}</SelectItem>
-                <SelectItem value="medium">{isAm ? 'መካከለኛ (10-30m²)' : 'Medium (10-30m²)'}</SelectItem>
-                <SelectItem value="large">{isAm ? 'ትልቅ (>30m²)' : 'Large (>30m²)'}</SelectItem>
-                <SelectItem value="outdoor">{isAm ? 'ከቤት ውጭ' : 'Outdoor'}</SelectItem>
+                <SelectItem value="small">{tx('ትንሽ (<10m²)', 'Small (<10m²)')}</SelectItem>
+                <SelectItem value="medium">{tx('መካከለኛ (10-30m²)', 'Medium (10-30m²)')}</SelectItem>
+                <SelectItem value="large">{tx('ትልቅ (>30m²)', 'Large (>30m²)')}</SelectItem>
+                <SelectItem value="outdoor">{tx('ከቤት ውጭ', 'Outdoor')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div>
-            <Label className="flex items-center gap-1.5"><Wind className="h-3.5 w-3.5" />{isAm ? 'አየር ማስወጫ' : 'Ventilation'}</Label>
+            <Label className="flex items-center gap-1.5"><Wind className="h-3.5 w-3.5" />{tx('አየር ማስወጫ', 'Ventilation')}</Label>
             <Select value={ventilation} onValueChange={setVentilation}>
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="none">{isAm ? 'የለም (የተዘጋ)' : 'None (sealed)'}</SelectItem>
-                <SelectItem value="poor">{isAm ? 'ደካማ (አንድ መስኮት)' : 'Poor (one window)'}</SelectItem>
-                <SelectItem value="good">{isAm ? 'ጥሩ (በርካታ መስኮቶች)' : 'Good (multiple windows / fan)'}</SelectItem>
-                <SelectItem value="excellent">{isAm ? 'በጣም ጥሩ (ፉም ሁድ)' : 'Excellent (fume hood)'}</SelectItem>
+                <SelectItem value="none">{tx('የለም (የተዘጋ)', 'None (sealed)')}</SelectItem>
+                <SelectItem value="poor">{tx('ደካማ (አንድ መስኮት)', 'Poor (one window)')}</SelectItem>
+                <SelectItem value="good">{tx('ጥሩ (በርካታ መስኮቶች)', 'Good (multiple windows / fan)')}</SelectItem>
+                <SelectItem value="excellent">{tx('በጣም ጥሩ (ፉም ሁድ)', 'Excellent (fume hood)')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
           <div>
-            <Label className="flex items-center gap-1.5"><Thermometer className="h-3.5 w-3.5" />{isAm ? 'ሙቀት' : 'Temperature'}: {temp[0]}°C</Label>
+            <Label className="flex items-center gap-1.5"><Thermometer className="h-3.5 w-3.5" />{tx('ሙቀት', 'Temperature')}: {temp[0]}°C</Label>
             <Slider value={temp} onValueChange={setTemp} min={0} max={45} step={1} className="mt-3" />
           </div>
           <Button
@@ -73,7 +73,7 @@ const EnvironmentPage: React.FC = () => {
             disabled={loading || !chemical.trim()}
             className="w-full"
           >
-            {loading ? (isAm ? 'በመተንተን ላይ…' : 'Analysing…') : (isAm ? 'ደህንነት አስላ' : 'Assess safety')}
+            {loading ? (tx('በመተንተን ላይ…', 'Analysing…')) : (tx('ደህንነት አስላ', 'Assess safety'))}
           </Button>
         </Card>
 

@@ -19,7 +19,7 @@ const typeIcons: Record<string, string> = { info: 'ℹ️', success: '✅', warn
 
 const NotificationBell: React.FC = () => {
   const { user } = useAuth();
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const [notifications, setNotifications] = useState<any[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [open, setOpen] = useState(false);
@@ -80,7 +80,7 @@ const NotificationBell: React.FC = () => {
 
   const timeAgo = (date: string) => {
     const mins = Math.floor((Date.now() - new Date(date).getTime()) / 60000);
-    if (mins < 1) return language === 'am' ? 'አሁን' : 'now';
+    if (mins < 1) return tx('አሁን', 'now');
     if (mins < 60) return `${mins}m`;
     if (mins < 1440) return `${Math.floor(mins / 60)}h`;
     return `${Math.floor(mins / 1440)}d`;
@@ -103,18 +103,18 @@ const NotificationBell: React.FC = () => {
       <PopoverContent align="end" className="w-80 p-0">
         <div className="flex items-center justify-between p-3 border-b border-border">
           <h4 className="text-sm font-semibold">
-            {language === 'am' ? 'ማሳወቂያዎች' : 'Notifications'}
+            {tx('ማሳወቂያዎች', 'Notifications')}
           </h4>
           {unreadCount > 0 && (
             <button onClick={markAllRead} className="text-xs text-primary hover:underline">
-              {language === 'am' ? 'ሁሉንም አንብብ' : 'Mark all read'}
+              {tx('ሁሉንም አንብብ', 'Mark all read')}
             </button>
           )}
         </div>
         <ScrollArea className="max-h-80">
           {notifications.length === 0 ? (
             <div className="p-6 text-center text-sm text-muted-foreground">
-              {language === 'am' ? 'ምንም ማሳወቂያ የለም' : 'No notifications yet'}
+              {tx('ምንም ማሳወቂያ የለም', 'No notifications yet')}
             </div>
           ) : (
             notifications.map(n => (
@@ -129,10 +129,10 @@ const NotificationBell: React.FC = () => {
                 <span className="text-lg flex-shrink-0">{typeIcons[n.type] || 'ℹ️'}</span>
                 <div className="flex-1 min-w-0">
                   <p className={cn('text-sm', !n.is_read && 'font-semibold')}>
-                    {language === 'am' ? n.title_am : n.title_en}
+                    {tx(n.title_am, n.title_en)}
                   </p>
                   <p className="text-xs text-muted-foreground line-clamp-2">
-                    {language === 'am' ? n.message_am : n.message_en}
+                    {tx(n.message_am, n.message_en)}
                   </p>
                   <p className="text-[10px] text-muted-foreground mt-1">{timeAgo(n.created_at)}</p>
                 </div>
@@ -146,7 +146,7 @@ const NotificationBell: React.FC = () => {
         <div className="p-2 border-t border-border">
           <Button asChild variant="ghost" size="sm" className="w-full text-xs">
             <Link to="/notifications" onClick={() => setOpen(false)}>
-              {language === 'am' ? 'ሁሉንም ይመልከቱ' : 'View all notifications'}
+              {tx('ሁሉንም ይመልከቱ', 'View all notifications')}
             </Link>
           </Button>
         </div>

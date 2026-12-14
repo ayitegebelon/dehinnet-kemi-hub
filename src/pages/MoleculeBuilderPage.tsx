@@ -56,7 +56,7 @@ const COMMON_MOLECULES = [
 ];
 
 const MoleculeBuilderPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [atoms, setAtoms] = useState<AtomEntry[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -109,8 +109,8 @@ const MoleculeBuilderPage: React.FC = () => {
             <Beaker className="w-6 h-6 text-primary-foreground" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'ሞለኪዩል ገንቢ' : 'Molecule Builder'}</h1>
-            <p className="text-muted-foreground text-sm">{isAm ? 'ሞለኪዩሎችን ይገንቡ እና ክብደታቸውን ያስሉ' : 'Build molecules and calculate molecular weight'}</p>
+            <h1 className="text-2xl font-bold">{tx('ሞለኪዩል ገንቢ', 'Molecule Builder')}</h1>
+            <p className="text-muted-foreground text-sm">{tx('ሞለኪዩሎችን ይገንቡ እና ክብደታቸውን ያስሉ', 'Build molecules and calculate molecular weight')}</p>
           </div>
         </div>
 
@@ -119,10 +119,10 @@ const MoleculeBuilderPage: React.FC = () => {
           <div className="lg:col-span-1 space-y-4">
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-base">{isAm ? 'ንጥረ ነገሮች' : 'Elements'}</CardTitle>
+                <CardTitle className="text-base">{tx('ንጥረ ነገሮች', 'Elements')}</CardTitle>
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <Input placeholder={isAm ? 'ፈልግ...' : 'Search...'} value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9" />
+                  <Input placeholder={tx('ፈልግ...', 'Search...')} value={searchTerm} onChange={e => setSearchTerm(e.target.value)} className="pl-9" />
                 </div>
               </CardHeader>
               <CardContent>
@@ -133,7 +133,7 @@ const MoleculeBuilderPage: React.FC = () => {
                         key={sym}
                         onClick={() => addAtom(sym)}
                         className="flex flex-col items-center p-2 rounded-lg border border-border hover:border-primary/40 hover:bg-primary/5 transition-all text-center"
-                        title={isAm ? data.nameAm : data.name}
+                        title={tx(data.nameAm, data.name)}
                       >
                         <span className="text-sm font-bold">{sym}</span>
                         <span className="text-[9px] text-muted-foreground">{data.mass.toFixed(1)}</span>
@@ -147,7 +147,7 @@ const MoleculeBuilderPage: React.FC = () => {
             {/* Common Molecules */}
             <Card>
               <CardHeader className="pb-3">
-                <CardTitle className="text-base">{isAm ? 'የተለመዱ ሞለኪዩሎች' : 'Common Molecules'}</CardTitle>
+                <CardTitle className="text-base">{tx('የተለመዱ ሞለኪዩሎች', 'Common Molecules')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 gap-2">
@@ -158,7 +158,7 @@ const MoleculeBuilderPage: React.FC = () => {
                       className="text-left p-2 rounded-lg border border-border hover:border-primary/40 hover:bg-muted/50 transition-all"
                     >
                       <p className="font-mono text-sm font-bold">{mol.formula}</p>
-                      <p className="text-[10px] text-muted-foreground">{isAm ? mol.nameAm : mol.name}</p>
+                      <p className="text-[10px] text-muted-foreground">{tx(mol.nameAm, mol.name)}</p>
                     </button>
                   ))}
                 </div>
@@ -174,14 +174,14 @@ const MoleculeBuilderPage: React.FC = () => {
                 {atoms.length === 0 ? (
                   <div className="py-4">
                     <Atom className="h-12 w-12 text-muted-foreground/30 mx-auto mb-2" />
-                    <p className="text-muted-foreground">{isAm ? 'ንጥረ ነገሮችን ይጨምሩ' : 'Add elements to build a molecule'}</p>
+                    <p className="text-muted-foreground">{tx('ንጥረ ነገሮችን ይጨምሩ', 'Add elements to build a molecule')}</p>
                   </div>
                 ) : (
                   <>
                     <p className="text-4xl font-mono font-bold tracking-wide mb-2">{formula}</p>
                     <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground">
-                      <span>{isAm ? 'ሞለኪዩላር ክብደት' : 'Molecular Weight'}: <strong className="text-foreground">{totalMass.toFixed(3)} g/mol</strong></span>
-                      <span>{isAm ? 'ጠቅላላ አቶሞች' : 'Total Atoms'}: <strong className="text-foreground">{totalAtoms}</strong></span>
+                      <span>{tx('ሞለኪዩላር ክብደት', 'Molecular Weight')}: <strong className="text-foreground">{totalMass.toFixed(3)} g/mol</strong></span>
+                      <span>{tx('ጠቅላላ አቶሞች', 'Total Atoms')}: <strong className="text-foreground">{totalAtoms}</strong></span>
                     </div>
                   </>
                 )}
@@ -192,9 +192,9 @@ const MoleculeBuilderPage: React.FC = () => {
             {atoms.length > 0 && (
               <Card>
                 <CardHeader className="pb-3 flex flex-row items-center justify-between">
-                  <CardTitle className="text-base">{isAm ? 'ቅንብር' : 'Composition'}</CardTitle>
+                  <CardTitle className="text-base">{tx('ቅንብር', 'Composition')}</CardTitle>
                   <Button variant="ghost" size="sm" onClick={() => setAtoms([])}>
-                    <Trash2 className="h-4 w-4 mr-1" />{isAm ? 'አጽዳ' : 'Clear'}
+                    <Trash2 className="h-4 w-4 mr-1" />{tx('አጽዳ', 'Clear')}
                   </Button>
                 </CardHeader>
                 <CardContent>
@@ -208,7 +208,7 @@ const MoleculeBuilderPage: React.FC = () => {
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center justify-between mb-1">
-                              <span className="text-sm font-medium">{isAm ? ATOM_DATA[atom.symbol]?.nameAm : atom.name}</span>
+                              <span className="text-sm font-medium">{tx(ATOM_DATA[atom.symbol]?.nameAm, atom.name)}</span>
                               <span className="text-xs text-muted-foreground">{(atom.mass * atom.count).toFixed(3)} g/mol ({percent.toFixed(1)}%)</span>
                             </div>
                             <div className="w-full bg-muted rounded-full h-1.5">

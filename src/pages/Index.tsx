@@ -23,13 +23,13 @@ const ScrollSection: React.FC<{ children: React.ReactNode; delay?: number; class
 };
 
 const Index: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t, language , tx } = useLanguage();
 
   const features = [
-    { icon: Shield, title: language === 'am' ? 'የደህንነት ስልጠና' : 'Safety Training', desc: language === 'am' ? 'ከመጀመሪያው የደህንነት ፈተና' : 'Safety-first approach' },
-    { icon: FlaskConical, title: language === 'am' ? 'ሪሰፕቶች' : 'Recipes', desc: language === 'am' ? 'ሳሙና፣ መዶሻ እና ሌሎች' : 'Soap, detergent & more' },
-    { icon: Atom, title: language === 'am' ? 'ንጥረ ነገሮች' : 'Elements', desc: language === 'am' ? 'የንጥረ ነገሮች ሰንጠረዥ' : 'Interactive periodic table' },
-    { icon: Calculator, title: language === 'am' ? 'ካልኩሌተር' : 'Calculator', desc: language === 'am' ? 'ትክክለኛ መለኪያዎች' : 'Precise measurements' },
+    { icon: Shield, title: tx('የደህንነት ስልጠና', 'Safety Training'), desc: tx('ከመጀመሪያው የደህንነት ፈተና', 'Safety-first approach') },
+    { icon: FlaskConical, title: tx('ሪሰፕቶች', 'Recipes'), desc: tx('ሳሙና፣ መዶሻ እና ሌሎች', 'Soap, detergent & more') },
+    { icon: Atom, title: tx('ንጥረ ነገሮች', 'Elements'), desc: tx('የንጥረ ነገሮች ሰንጠረዥ', 'Interactive periodic table') },
+    { icon: Calculator, title: tx('ካልኩሌተር', 'Calculator'), desc: tx('ትክክለኛ መለኪያዎች', 'Precise measurements') },
   ];
 
   return (
@@ -64,7 +64,7 @@ const Index: React.FC = () => {
         <div className="container mx-auto px-4">
           <ScrollSection>
             <h2 className="text-3xl font-bold text-center mb-12 font-display">
-              {language === 'am' ? 'ዋና ባህሪያት' : 'Key Features'}
+              {tx('ዋና ባህሪያት', 'Key Features')}
             </h2>
           </ScrollSection>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -88,10 +88,10 @@ const Index: React.FC = () => {
         <div className="container mx-auto px-4 text-center">
           <ScrollSection>
             <h2 className="text-2xl md:text-3xl font-bold mb-4 font-amharic">
-              {language === 'am' ? 'ዛሬ ጀምር!' : 'Start Today!'}
+              {tx('ዛሬ ጀምር!', 'Start Today!')}
             </h2>
             <p className="mb-8 opacity-90">
-              {language === 'am' ? 'በነጻ ተመዝገብ እና የኬሚስትሪ ጉዞህን ጀምር' : 'Sign up for free and begin your chemistry journey'}
+              {tx('በነጻ ተመዝገብ እና የኬሚስትሪ ጉዞህን ጀምር', 'Sign up for free and begin your chemistry journey')}
             </p>
             <Button size="lg" variant="secondary" asChild>
               <Link to="/signup">{t('nav.signup')} <CheckCircle className="ml-2 h-5 w-5" /></Link>

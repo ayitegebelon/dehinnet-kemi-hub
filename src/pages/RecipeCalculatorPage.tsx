@@ -50,13 +50,14 @@ const SafetyBanner: React.FC<{ assessment: ReturnType<typeof assessConcentration
 
 // ============ MOLAR MASS ============
 const MolarMassTab: React.FC = () => {
+  const { tx } = useLanguage();
   const [formula, setFormula] = useState('H2SO4');
   const result = useMemo(() => calculateMolarMass(formula), [formula]);
 
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <Label>Chemical formula</Label>
+        <Label>{tx('', "Chemical formula")}</Label>
         <Input value={formula} onChange={(e) => setFormula(e.target.value)} placeholder="e.g., H2SO4, Ca(OH)2, NaCl" />
         <p className="text-xs text-muted-foreground mt-1">Use proper case: H, Na, Ca, Cl. Subscripts as numbers (H2O), parentheses supported.</p>
       </div>
@@ -64,11 +65,11 @@ const MolarMassTab: React.FC = () => {
       {result ? (
         <div className="space-y-3">
           <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
-            <p className="text-xs uppercase tracking-wider text-muted-foreground">Molar mass</p>
+            <p className="text-xs uppercase tracking-wider text-muted-foreground">{tx('', "Molar mass")}</p>
             <p className="text-3xl font-bold text-primary">{result.mass} g/mol</p>
           </div>
           <div>
-            <Label className="text-xs">Breakdown</Label>
+            <Label className="text-xs">{tx('', "Breakdown")}</Label>
             <div className="space-y-1 mt-2">
               {result.breakdown.map((b) => (
                 <div key={b.element} className="flex items-center justify-between text-sm border-b pb-1">
@@ -88,6 +89,7 @@ const MolarMassTab: React.FC = () => {
 
 // ============ MOLARITY ============
 const MolarityTab: React.FC = () => {
+  const { tx } = useLanguage();
   const [chemical, setChemical] = useState('HCl');
   const [moles, setMoles] = useState('0.5');
   const [volume, setVolume] = useState('1');
@@ -99,20 +101,20 @@ const MolarityTab: React.FC = () => {
     <Card className="p-6 space-y-4">
       <div className="grid sm:grid-cols-3 gap-3">
         <div>
-          <Label>Chemical</Label>
+          <Label>{tx('', "Chemical")}</Label>
           <Input value={chemical} onChange={(e) => setChemical(e.target.value)} />
         </div>
         <div>
-          <Label>Moles (mol)</Label>
+          <Label>{tx('', "Moles (mol)")}</Label>
           <Input type="number" value={moles} onChange={(e) => setMoles(e.target.value)} />
         </div>
         <div>
-          <Label>Volume (L)</Label>
+          <Label>{tx('', "Volume (L)")}</Label>
           <Input type="number" value={volume} onChange={(e) => setVolume(e.target.value)} />
         </div>
       </div>
       <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">Molarity</p>
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">{tx('', "Molarity")}</p>
         <p className="text-3xl font-bold text-primary">{isFinite(molarity) ? molarity.toFixed(3) : '—'} mol/L</p>
         <p className="text-xs text-muted-foreground mt-1">Formula: M = n / V</p>
       </div>
@@ -123,6 +125,7 @@ const MolarityTab: React.FC = () => {
 
 // ============ DILUTION ============
 const DilutionTab: React.FC = () => {
+  const { tx } = useLanguage();
   const [chemical, setChemical] = useState('HCl');
   const [c1, setC1] = useState('5');
   const [c2, setC2] = useState('1');
@@ -135,29 +138,29 @@ const DilutionTab: React.FC = () => {
     <Card className="p-6 space-y-4">
       <div className="grid sm:grid-cols-2 gap-3">
         <div>
-          <Label>Chemical</Label>
+          <Label>{tx('', "Chemical")}</Label>
           <Input value={chemical} onChange={(e) => setChemical(e.target.value)} />
         </div>
         <div>
-          <Label>Stock concentration C₁ (mol/L)</Label>
+          <Label>{tx('', "Stock concentration C₁ (mol/L)")}</Label>
           <Input type="number" value={c1} onChange={(e) => setC1(e.target.value)} />
         </div>
         <div>
-          <Label>Final concentration C₂ (mol/L)</Label>
+          <Label>{tx('', "Final concentration C₂ (mol/L)")}</Label>
           <Input type="number" value={c2} onChange={(e) => setC2(e.target.value)} />
         </div>
         <div>
-          <Label>Final volume V₂ (L)</Label>
+          <Label>{tx('', "Final volume V₂ (L)")}</Label>
           <Input type="number" value={v2} onChange={(e) => setV2(e.target.value)} />
         </div>
       </div>
       <div className="grid sm:grid-cols-2 gap-3">
         <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">Stock to take (V₁)</p>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">{tx('', "Stock to take (V₁)")}</p>
           <p className="text-2xl font-bold text-primary">{isFinite(V1) ? (V1 * 1000).toFixed(1) : '—'} mL</p>
         </div>
         <div className="p-4 rounded-lg bg-cyan-500/10 border border-cyan-500/30">
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">Water to add</p>
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">{tx('', "Water to add")}</p>
           <p className="text-2xl font-bold text-cyan-600 dark:text-cyan-400">{isFinite(water) && water > 0 ? (water * 1000).toFixed(1) : '—'} mL</p>
         </div>
       </div>
@@ -169,6 +172,7 @@ const DilutionTab: React.FC = () => {
 
 // ============ STOICHIOMETRY ============
 const StoichTab: React.FC = () => {
+  const { tx } = useLanguage();
   const [reactantFormula, setReactantFormula] = useState('NaOH');
   const [productFormula, setProductFormula] = useState('Na2SO4');
   const [reactantCoef, setReactantCoef] = useState('2');
@@ -185,31 +189,31 @@ const StoichTab: React.FC = () => {
 
   return (
     <Card className="p-6 space-y-4">
-      <p className="text-sm text-muted-foreground">Calculate product yield: {rCoef} {reactantFormula} → {pCoef} {productFormula}</p>
+      <p className="text-sm text-muted-foreground">{tx('', "Calculate product yield:")}{rCoef} {reactantFormula} → {pCoef} {productFormula}</p>
       <div className="grid sm:grid-cols-2 gap-3">
         <div>
-          <Label>Reactant formula</Label>
+          <Label>{tx('', "Reactant formula")}</Label>
           <Input value={reactantFormula} onChange={(e) => setReactantFormula(e.target.value)} />
         </div>
         <div>
-          <Label>Product formula</Label>
+          <Label>{tx('', "Product formula")}</Label>
           <Input value={productFormula} onChange={(e) => setProductFormula(e.target.value)} />
         </div>
         <div>
-          <Label>Reactant coefficient</Label>
+          <Label>{tx('', "Reactant coefficient")}</Label>
           <Input type="number" value={reactantCoef} onChange={(e) => setReactantCoef(e.target.value)} />
         </div>
         <div>
-          <Label>Product coefficient</Label>
+          <Label>{tx('', "Product coefficient")}</Label>
           <Input type="number" value={productCoef} onChange={(e) => setProductCoef(e.target.value)} />
         </div>
         <div className="sm:col-span-2">
-          <Label>Reactant mass (g)</Label>
+          <Label>{tx('', "Reactant mass (g)")}</Label>
           <Input type="number" value={grams} onChange={(e) => setGrams(e.target.value)} />
         </div>
       </div>
       <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">Theoretical yield of {productFormula}</p>
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">{tx('', "Theoretical yield of")}{productFormula}</p>
         <p className="text-3xl font-bold text-primary">{productGrams !== null && isFinite(productGrams) ? productGrams.toFixed(2) : '—'} g</p>
       </div>
     </Card>
@@ -218,6 +222,7 @@ const StoichTab: React.FC = () => {
 
 // ============ UNIT CONVERSION ============
 const UnitConvertTab: React.FC = () => {
+  const { tx } = useLanguage();
   const [mode, setMode] = useState('g_to_mol');
   const [value, setValue] = useState('98');
   const [formula, setFormula] = useState('H2SO4');
@@ -253,15 +258,15 @@ const UnitConvertTab: React.FC = () => {
   return (
     <Card className="p-6 space-y-4">
       <div>
-        <Label>Conversion type</Label>
+        <Label>{tx('', "Conversion type")}</Label>
         <Select value={mode} onValueChange={setMode}>
           <SelectTrigger><SelectValue /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="g_to_mol">Grams → Moles</SelectItem>
-            <SelectItem value="mol_to_g">Moles → Grams</SelectItem>
+            <SelectItem value="g_to_mol">{tx('', "Grams → Moles")}</SelectItem>
+            <SelectItem value="mol_to_g">{tx('', "Moles → Grams")}</SelectItem>
             <SelectItem value="ppm_to_pct">ppm → %</SelectItem>
             <SelectItem value="pct_to_ppm">% → ppm</SelectItem>
-            <SelectItem value="mass_ppm">Mass ratio → ppm</SelectItem>
+            <SelectItem value="mass_ppm">{tx('', "Mass ratio → ppm")}</SelectItem>
           </SelectContent>
         </Select>
       </div>
@@ -269,12 +274,12 @@ const UnitConvertTab: React.FC = () => {
       {(mode === 'g_to_mol' || mode === 'mol_to_g') && (
         <>
           <div>
-            <Label>Formula</Label>
+            <Label>{tx('', "Formula")}</Label>
             <Input value={formula} onChange={(e) => setFormula(e.target.value)} />
-            {mass && <p className="text-xs text-muted-foreground mt-1">Molar mass: {mass.mass} g/mol</p>}
+            {mass && <p className="text-xs text-muted-foreground mt-1">{tx('', "Molar mass:")}{mass.mass} g/mol</p>}
           </div>
           <div>
-            <Label>Value</Label>
+            <Label>{tx('', "Value")}</Label>
             <Input type="number" value={value} onChange={(e) => setValue(e.target.value)} />
           </div>
         </>
@@ -282,7 +287,7 @@ const UnitConvertTab: React.FC = () => {
 
       {(mode === 'ppm_to_pct' || mode === 'pct_to_ppm') && (
         <div>
-          <Label>Value</Label>
+          <Label>{tx('', "Value")}</Label>
           <Input type="number" value={value} onChange={(e) => setValue(e.target.value)} />
         </div>
       )}
@@ -290,18 +295,18 @@ const UnitConvertTab: React.FC = () => {
       {mode === 'mass_ppm' && (
         <>
           <div>
-            <Label>Mass of solute (g)</Label>
+            <Label>{tx('', "Mass of solute (g)")}</Label>
             <Input type="number" value={solute} onChange={(e) => setSolute(e.target.value)} />
           </div>
           <div>
-            <Label>Total mass of solution (g)</Label>
+            <Label>{tx('', "Total mass of solution (g)")}</Label>
             <Input type="number" value={solution} onChange={(e) => setSolution(e.target.value)} />
           </div>
         </>
       )}
 
       <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">Result</p>
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">{tx('', "Result")}</p>
         <p className="text-3xl font-bold text-primary">{result} {unit}</p>
       </div>
     </Card>
@@ -309,7 +314,7 @@ const UnitConvertTab: React.FC = () => {
 };
 
 const RecipeCalculatorPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
 
   return (
@@ -320,20 +325,20 @@ const RecipeCalculatorPage: React.FC = () => {
             <Calculator className="w-6 h-6 text-primary-foreground" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'የላቀ የኬሚስትሪ ካልኩሌተር' : 'Advanced Chemistry Calculator'}</h1>
+            <h1 className="text-2xl font-bold">{tx('የላቀ የኬሚስትሪ ካልኩሌተር', 'Advanced Chemistry Calculator')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'ስሌት + ደህንነት ማስጠንቀቂያ' : 'Calculations with built-in safety warnings'}
+              {tx('ስሌት + ደህንነት ማስጠንቀቂያ', 'Calculations with built-in safety warnings')}
             </p>
           </div>
         </div>
 
         <Tabs defaultValue="molar">
           <TabsList className="grid grid-cols-5 mb-4 w-full">
-            <TabsTrigger value="molar"><Atom className="h-4 w-4 mr-1 hidden sm:inline" />Molar</TabsTrigger>
-            <TabsTrigger value="molarity"><Beaker className="h-4 w-4 mr-1 hidden sm:inline" />Molarity</TabsTrigger>
-            <TabsTrigger value="dilution"><Droplets className="h-4 w-4 mr-1 hidden sm:inline" />Dilution</TabsTrigger>
-            <TabsTrigger value="stoich"><FlaskConical className="h-4 w-4 mr-1 hidden sm:inline" />Stoich</TabsTrigger>
-            <TabsTrigger value="convert"><Repeat className="h-4 w-4 mr-1 hidden sm:inline" />Convert</TabsTrigger>
+            <TabsTrigger value="molar"><Atom className="h-4 w-4 mr-1 hidden sm:inline" />{tx('', "Molar")}</TabsTrigger>
+            <TabsTrigger value="molarity"><Beaker className="h-4 w-4 mr-1 hidden sm:inline" />{tx('', "Molarity")}</TabsTrigger>
+            <TabsTrigger value="dilution"><Droplets className="h-4 w-4 mr-1 hidden sm:inline" />{tx('', "Dilution")}</TabsTrigger>
+            <TabsTrigger value="stoich"><FlaskConical className="h-4 w-4 mr-1 hidden sm:inline" />{tx('', "Stoich")}</TabsTrigger>
+            <TabsTrigger value="convert"><Repeat className="h-4 w-4 mr-1 hidden sm:inline" />{tx('', "Convert")}</TabsTrigger>
           </TabsList>
           <TabsContent value="molar"><MolarMassTab /></TabsContent>
           <TabsContent value="molarity"><MolarityTab /></TabsContent>

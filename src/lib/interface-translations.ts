@@ -1420,144 +1420,144 @@ export const interfaceTranslations: Record<string, { am: string; en: string; or:
     "or": "Akkaawuntii haqi"
   },
   "Chemical formula": {
-    "am": "",
     "en": "Chemical formula",
-    "or": "Foormulaa keemikaalaa"
+    "or": "Foormulaa keemikaalaa",
+    "am": "የኬሚካል ቀመር"
   },
   "Molar mass": {
-    "am": "",
     "en": "Molar mass",
-    "or": "Ulfaatina moolaarrii"
+    "or": "Ulfaatina moolaarrii",
+    "am": "ሞላር ክብደት"
   },
   "Breakdown": {
-    "am": "",
     "en": "Breakdown",
-    "or": "Ibsa bal'aa"
+    "or": "Ibsa bal'aa",
+    "am": "ዝርዝር"
   },
   "Moles (mol)": {
-    "am": "",
     "en": "Moles (mol)",
-    "or": "Moolota (mol)"
+    "or": "Moolota (mol)",
+    "am": "ሞል (mol)"
   },
   "Volume (L)": {
-    "am": "",
     "en": "Volume (L)",
-    "or": "Qabee (L)"
+    "or": "Qabee (L)",
+    "am": "መጠን (L)"
   },
   "Molarity": {
-    "am": "",
     "en": "Molarity",
-    "or": "Moolaariitii"
+    "or": "Moolaariitii",
+    "am": "ሞላሪቲ"
   },
   "Stock concentration C₁ (mol/L)": {
-    "am": "",
     "en": "Stock concentration C₁ (mol/L)",
-    "or": "Cimina jalqabaa C₁ (mol/L)"
+    "or": "Cimina jalqabaa C₁ (mol/L)",
+    "am": "የመነሻ ክምችት C₁ (mol/L)"
   },
   "Final concentration C₂ (mol/L)": {
-    "am": "",
     "en": "Final concentration C₂ (mol/L)",
-    "or": "Cimina dhumaa C₂ (mol/L)"
+    "or": "Cimina dhumaa C₂ (mol/L)",
+    "am": "የመጨረሻ ክምችት C₂ (mol/L)"
   },
   "Final volume V₂ (L)": {
-    "am": "",
     "en": "Final volume V₂ (L)",
-    "or": "Qabee dhumaa V₂ (L)"
+    "or": "Qabee dhumaa V₂ (L)",
+    "am": "የመጨረሻ መጠን V₂ (L)"
   },
   "Stock to take (V₁)": {
-    "am": "",
     "en": "Stock to take (V₁)",
-    "or": "Hamma fudhatamu (V₁)"
+    "or": "Hamma fudhatamu (V₁)",
+    "am": "የሚወሰድ መጠን (V₁)"
   },
   "Water to add": {
-    "am": "",
     "en": "Water to add",
-    "or": "Bishaan dabalamu"
+    "or": "Bishaan dabalamu",
+    "am": "የሚጨመር ውሃ"
   },
   "Calculate product yield:": {
-    "am": "",
     "en": "Calculate product yield:",
-    "or": "Hamma oomishaa herregi:"
+    "or": "Hamma oomishaa herregi:",
+    "am": "ምርት አስላ:"
   },
   "Reactant formula": {
-    "am": "",
     "en": "Reactant formula",
-    "or": "Foormulaa walnyaataa"
+    "or": "Foormulaa walnyaataa",
+    "am": "የምላሽ ሰጪ ቀመር"
   },
   "Product formula": {
-    "am": "",
     "en": "Product formula",
-    "or": "Foormulaa oomishaa"
+    "or": "Foormulaa oomishaa",
+    "am": "የምርት ቀመር"
   },
   "Reactant coefficient": {
-    "am": "",
     "en": "Reactant coefficient",
-    "or": "Koofishentii walnyaataa"
+    "or": "Koofishentii walnyaataa",
+    "am": "የምላሽ ሰጪ ኮኤፊሺየንት"
   },
   "Product coefficient": {
-    "am": "",
     "en": "Product coefficient",
-    "or": "Koofishentii oomishaa"
+    "or": "Koofishentii oomishaa",
+    "am": "የምርት ኮኤፊሺየንት"
   },
   "Reactant mass (g)": {
-    "am": "",
     "en": "Reactant mass (g)",
-    "or": "Ulfaatina walnyaataa (g)"
+    "or": "Ulfaatina walnyaataa (g)",
+    "am": "የምላሽ ሰጪ ክብደት (g)"
   },
   "Theoretical yield of": {
-    "am": "",
     "en": "Theoretical yield of",
-    "or": "Hamma oomishaa tilmaamame"
+    "or": "Hamma oomishaa tilmaamame",
+    "am": "የተገመተ ምርት"
   },
   "Conversion type": {
-    "am": "",
     "en": "Conversion type",
-    "or": "Gosa jijjiiramaa"
+    "or": "Gosa jijjiiramaa",
+    "am": "የልወጣ አይነት"
   },
   "Grams → Moles": {
-    "am": "",
     "en": "Grams → Moles",
-    "or": "Giraamii → Moolota"
+    "or": "Giraamii → Moolota",
+    "am": "ግራም → ሞል"
   },
   "Moles → Grams": {
-    "am": "",
     "en": "Moles → Grams",
-    "or": "Moolota → Giraamii"
+    "or": "Moolota → Giraamii",
+    "am": "ሞል → ግራም"
   },
   "Mass ratio → ppm": {
-    "am": "",
     "en": "Mass ratio → ppm",
-    "or": "Reeshiyoo ulfaatinaa → ppm"
+    "or": "Reeshiyoo ulfaatinaa → ppm",
+    "am": "የክብደት ሬሾ → ppm"
   },
   "Formula": {
-    "am": "",
     "en": "Formula",
-    "or": "Foormulaa"
+    "or": "Foormulaa",
+    "am": "ቀመር"
   },
   "Molar mass:": {
-    "am": "",
     "en": "Molar mass:",
-    "or": "Ulfaatina moolaarrii:"
+    "or": "Ulfaatina moolaarrii:",
+    "am": "ሞላር ክብደት:"
   },
   "Value": {
-    "am": "",
     "en": "Value",
-    "or": "Gatii"
+    "or": "Gatii",
+    "am": "እሴት"
   },
   "Mass of solute (g)": {
-    "am": "",
     "en": "Mass of solute (g)",
-    "or": "Ulfaatina wanta bulbulamuu (g)"
+    "or": "Ulfaatina wanta bulbulamuu (g)",
+    "am": "የሚሟሟ ንጥረ ነገር ክብደት (g)"
   },
   "Total mass of solution (g)": {
-    "am": "",
     "en": "Total mass of solution (g)",
-    "or": "Ulfaatina bulbulaa waliigalaa (g)"
+    "or": "Ulfaatina bulbulaa waliigalaa (g)",
+    "am": "አጠቃላይ የመፍትሄ ክብደት (g)"
   },
   "Result": {
-    "am": "",
     "en": "Result",
-    "or": "Bu'aa"
+    "or": "Bu'aa",
+    "am": "ውጤት"
   },
   "Advanced Chemistry Calculator": {
     "am": "የላቀ የኬሚስትሪ ካልኩሌተር",
@@ -1570,24 +1570,24 @@ export const interfaceTranslations: Record<string, { am: string; en: string; or:
     "or": "Herrega akeekkachiisa nageenyaa waliin"
   },
   "Molar": {
-    "am": "",
     "en": "Molar",
-    "or": "Moolaarii"
+    "or": "Moolaarii",
+    "am": "ሞላር"
   },
   "Dilution": {
-    "am": "",
     "en": "Dilution",
-    "or": "Qallisuun"
+    "or": "Qallisuun",
+    "am": "ማቅለል"
   },
   "Stoich": {
-    "am": "",
     "en": "Stoich",
-    "or": "Istookiyoometirii"
+    "or": "Istookiyoometirii",
+    "am": "ስቶኪዮሜትሪ"
   },
   "Convert": {
-    "am": "",
     "en": "Convert",
-    "or": "Jijjiiri"
+    "or": "Jijjiiri",
+    "am": "ለውጥ"
   },
   "This recipe is premium only": {
     "am": "ይህ ሪሰፒ ፕሪሚየም ብቻ ነው",
@@ -2308,5 +2308,620 @@ export const interfaceTranslations: Record<string, { am: string; en: string; or:
     "am": "በተሰበረ ብርጭቆ መቆረጥ",
     "en": "Cut from broken glassware",
     "or": "Madaa burcuqqoo cabeen"
+  },
+  "timer complete!": {
+    "en": "timer complete!",
+    "or": "Sa'aatiin xumurame!",
+    "am": "ሰዓት ቆጣሪ ተጠናቀቀ!"
+  },
+  "Timer": {
+    "en": "Timer",
+    "or": "Sa'aatii",
+    "am": "ሰዓት ቆጣሪ"
+  },
+  "Set a time greater than 0": {
+    "en": "Set a time greater than 0",
+    "or": "Yeroo 0 ol galchi",
+    "am": "ከ0 በላይ ጊዜ ያስገቡ"
+  },
+  "Lab Timer & Tracker": {
+    "en": "Lab Timer & Tracker",
+    "or": "Sa'aatii fi hordoffii laaboraatorii",
+    "am": "ላብ ሰዓት ቆጣሪ"
+  },
+  "Track multiple experiment timers with notes": {
+    "en": "Track multiple experiment timers with notes",
+    "or": "Sa'aatii yaalii hedduu yaadannoo waliin hordofi",
+    "am": "ብዙ የሙከራ ሰዓቶችን ከማስታወሻ ጋር ይከታተሉ"
+  },
+  "running": {
+    "en": "running",
+    "or": "hojjechaa jira",
+    "am": "በሂደት ላይ"
+  },
+  "Quick Presets": {
+    "en": "Quick Presets",
+    "or": "Qophii ariifataa",
+    "am": "ፈጣን ቅድመ ዝግጅቶች"
+  },
+  "Custom Timer": {
+    "en": "Custom Timer",
+    "or": "Sa'aatii dhuunfaa",
+    "am": "ብጁ ሰዓት ቆጣሪ"
+  },
+  "Label": {
+    "en": "Label",
+    "or": "Asxaa",
+    "am": "ስያሜ"
+  },
+  "e.g. Heating step": {
+    "en": "e.g. Heating step",
+    "or": "Fakkeenyaaf, tarkaanfii ho'isuu",
+    "am": "ለምሳሌ፣ ማሞቂያ"
+  },
+  "Minutes": {
+    "en": "Minutes",
+    "or": "Daqiiqaa",
+    "am": "ደቂቃ"
+  },
+  "Seconds": {
+    "en": "Seconds",
+    "or": "Sekondii",
+    "am": "ሰከንድ"
+  },
+  "No timers yet": {
+    "en": "No timers yet",
+    "or": "Sa'aatiin hin jiru",
+    "am": "ገና ሰዓት ቆጣሪ የለም"
+  },
+  "Add a preset or custom timer to get started": {
+    "en": "Add a preset or custom timer to get started",
+    "or": "Jalqabuuf sa'aatii dabali",
+    "am": "ለመጀመር ሰዓት ቆጣሪ ያክሉ"
+  },
+  "Complete!": {
+    "en": "Complete!",
+    "or": "Xumurame!",
+    "am": "ተጠናቀቀ!"
+  },
+  "Add notes for this step...": {
+    "en": "Add notes for this step...",
+    "or": "Tarkaanfii kanaaf yaadannoo dabali...",
+    "am": "ለዚህ ደረጃ ማስታወሻ ያስገቡ..."
+  },
+  "Completed Log": {
+    "en": "Completed Log",
+    "or": "Galmee xumurame",
+    "am": "የተጠናቀቀ ዝርዝር"
+  },
+  "Quick Heat": {
+    "en": "Quick Heat",
+    "or": "Ho'isuu ariifataa",
+    "am": "ፈጣን ማሞቂያ"
+  },
+  "Reaction Wait": {
+    "en": "Reaction Wait",
+    "or": "Yeroo walnyaatinsaa",
+    "am": "የምላሽ ጊዜ"
+  },
+  "Cooling Period": {
+    "en": "Cooling Period",
+    "or": "Yeroo qabbanaa'uu",
+    "am": "ማቀዝቀዣ ጊዜ"
+  },
+  "Distillation": {
+    "en": "Distillation",
+    "or": "Distileeshinii",
+    "am": "ማጣራት"
+  },
+  "Crystallization": {
+    "en": "Crystallization",
+    "or": "Kiristaala uumuu",
+    "am": "ክሪስታላይዜሽን"
+  },
+  "Drying": {
+    "en": "Drying",
+    "or": "Gogsuu",
+    "am": "ማድረቂያ"
+  },
+  "Select two chemicals and simulate their reaction": {
+    "en": "Select two chemicals and simulate their reaction",
+    "or": "Keemikaalota lama filadhu; walnyaatinsa isaanii ilaali",
+    "am": "ሁለት ኬሚካሎችን ምረጥ እና ምላሻቸውን ተመልከት"
+  },
+  "Search chemicals...": {
+    "en": "Search chemicals...",
+    "or": "Keemikaalota barbaadi...",
+    "am": "ኬሚካሎችን ፈልግ..."
+  },
+  "Select Reactant 1": {
+    "en": "Select Reactant 1",
+    "or": "Walnyaataa 1 filadhu",
+    "am": "ምላሽ ሰጪ 1 ምረጥ"
+  },
+  "Select Reactant 2": {
+    "en": "Select Reactant 2",
+    "or": "Walnyaataa 2 filadhu",
+    "am": "ምላሽ ሰጪ 2 ምረጥ"
+  },
+  "Reacting...": {
+    "en": "Reacting...",
+    "or": "Walnyaataa jira...",
+    "am": "በምላሽ ላይ..."
+  },
+  "Simulate Reaction": {
+    "en": "Simulate Reaction",
+    "or": "Walnyaatinsa fakkeessi",
+    "am": "ምላሽ ጀምር"
+  },
+  "Reset": {
+    "en": "Reset",
+    "or": "Irra deebi'i",
+    "am": "ዳግም ጀምር"
+  },
+  "Balanced Equation": {
+    "en": "Balanced Equation",
+    "or": "Hima walqixxaa madaalame",
+    "am": "ሚዛናዊ ስሌት"
+  },
+  "Reaction Details": {
+    "en": "Reaction Details",
+    "or": "Odeeffannoo walnyaatinsaa",
+    "am": "የምላሽ ዝርዝሮች"
+  },
+  "Energy": {
+    "en": "Energy",
+    "or": "Annisaa",
+    "am": "ኢነርጂ"
+  },
+  "Yield": {
+    "en": "Yield",
+    "or": "Oomisha",
+    "am": "ምርት"
+  },
+  "Products": {
+    "en": "Products",
+    "or": "Oomishoota",
+    "am": "ውጤቶች"
+  },
+  "What You'll See": {
+    "en": "What You'll See",
+    "or": "Waan argitu",
+    "am": "ምን ታያለህ"
+  },
+  "Safety Warning": {
+    "en": "Safety Warning",
+    "or": "Akeekkachiisa nageenya",
+    "am": "የደህንነት ማስጠንቀቂያ"
+  },
+  "No Known Reaction": {
+    "en": "No Known Reaction",
+    "or": "Walnyaatinsi beekamu hin jiru",
+    "am": "የሚታወቅ ምላሽ የለም"
+  },
+  "These chemicals do not have a notable reaction in our database. They may not react, or the reaction requires special conditions.": {
+    "en": "These chemicals do not have a notable reaction in our database. They may not react, or the reaction requires special conditions.",
+    "or": "Keemikaalota kanaaf walnyaatinsi galmaa'e hin jiru. Haalli addaa barbaachisuu danda'a.",
+    "am": "ለእነዚህ ኬሚካሎች የተመዘገበ ምላሽ የለም። ልዩ ሁኔታዎች ሊያስፈልጉ ይችላሉ።"
+  },
+  "Properties": {
+    "en": "Properties",
+    "or": "Amaloota",
+    "am": "ባህሪያት"
+  },
+  "Electron": {
+    "en": "Electron",
+    "or": "Elektiroonii",
+    "am": "ኤሌክትሮን"
+  },
+  "History": {
+    "en": "History",
+    "or": "Seenaa",
+    "am": "ታሪክ"
+  },
+  "Group": {
+    "en": "Group",
+    "or": "Garee",
+    "am": "ቡድን"
+  },
+  "Period": {
+    "en": "Period",
+    "or": "Yeroo",
+    "am": "ጊዜ"
+  },
+  "Block": {
+    "en": "Block",
+    "or": "Blookii",
+    "am": "ብሎክ"
+  },
+  "Atomic Number": {
+    "en": "Atomic Number",
+    "or": "Lakkoofsa atoomii",
+    "am": "አቶሚክ ቁጥር"
+  },
+  "Atomic Mass": {
+    "en": "Atomic Mass",
+    "or": "Ulfaatina atoomii",
+    "am": "አቶሚክ ክብደት"
+  },
+  "Electronegativity": {
+    "en": "Electronegativity",
+    "or": "Elektiroonegatiiviti",
+    "am": "ኤሌክትሮኔጋቲቪቲ"
+  },
+  "Melting Point": {
+    "en": "Melting Point",
+    "or": "Ho'a baquu",
+    "am": "የማቅለጥ ነጥብ"
+  },
+  "Boiling Point": {
+    "en": "Boiling Point",
+    "or": "Ho'a danfuu",
+    "am": "የፍላት ነጥብ"
+  },
+  "Density": {
+    "en": "Density",
+    "or": "Rukkina",
+    "am": "ጥግግት"
+  },
+  "Electron Configuration": {
+    "en": "Electron Configuration",
+    "or": "Qindaa'ina elektiroonii",
+    "am": "የኤሌክትሮን ውቅር"
+  },
+  "Electron Shells": {
+    "en": "Electron Shells",
+    "or": "Qola elektiroonii",
+    "am": "የኤሌክትሮን ሼሎች"
+  },
+  "Discovered by": {
+    "en": "Discovered by",
+    "or": "Nama argate",
+    "am": "ያገኘው"
+  },
+  "About the Element": {
+    "en": "About the Element",
+    "or": "Waa'ee elementii",
+    "am": "ስለ ንጥረ ነገሩ"
+  },
+  "Periodic Table": {
+    "en": "Periodic Table",
+    "or": "Gabatee elementootaa",
+    "am": "የንጥረ ነገሮች ሰንጠረዥ"
+  },
+  "Search elements...": {
+    "en": "Search elements...",
+    "or": "Elementoota barbaadi...",
+    "am": "ንጥረ ነገር ፈልግ..."
+  },
+  "Standard": {
+    "en": "Standard",
+    "or": "Idilee",
+    "am": "መደበኛ"
+  },
+  "Compact": {
+    "en": "Compact",
+    "or": "Xinnaa",
+    "am": "ጥቅጥቅ"
+  },
+  "Show All": {
+    "en": "Show All",
+    "or": "Hunda agarsiisi",
+    "am": "ሁሉንም አሳይ"
+  },
+  "Lanthanides (57-71)": {
+    "en": "Lanthanides (57-71)",
+    "or": "Laantanaayidii (57-71)",
+    "am": "ላንታናይዶች (57-71)"
+  },
+  "Actinides (89-103)": {
+    "en": "Actinides (89-103)",
+    "or": "Aktinaayidii (89-103)",
+    "am": "አክቲናይዶች (89-103)"
+  },
+  "Alkali Metal": {
+    "en": "Alkali Metal",
+    "or": "Sibiila alkaalii",
+    "am": "አልካላይ ብረት"
+  },
+  "Alkaline Earth Metal": {
+    "en": "Alkaline Earth Metal",
+    "or": "Sibiila lafaa alkaaliinii",
+    "am": "አልካላይን ምድር ብረት"
+  },
+  "Transition Metal": {
+    "en": "Transition Metal",
+    "or": "Sibiila ce'umsaa",
+    "am": "ሽግግር ብረት"
+  },
+  "Post-transition Metal": {
+    "en": "Post-transition Metal",
+    "or": "Sibiila ce'umsa boodaa",
+    "am": "ድህረ ሽግግር ብረት"
+  },
+  "Metalloid": {
+    "en": "Metalloid",
+    "or": "Gartokkee sibiila",
+    "am": "ከፊል ብረት"
+  },
+  "Nonmetal": {
+    "en": "Nonmetal",
+    "or": "Sibiila hin taane",
+    "am": "ብረት ያልሆነ"
+  },
+  "Halogen": {
+    "en": "Halogen",
+    "or": "Haaloojinii",
+    "am": "ሃሎጅን"
+  },
+  "Noble Gas": {
+    "en": "Noble Gas",
+    "or": "Gaazii noobilii",
+    "am": "ኖብል ጋዝ"
+  },
+  "Lanthanide": {
+    "en": "Lanthanide",
+    "or": "Laantanaayidii",
+    "am": "ላንታናይድ"
+  },
+  "Actinide": {
+    "en": "Actinide",
+    "or": "Aktinaayidii",
+    "am": "አክቲናይድ"
+  },
+  "Hide 3D Viewer": {
+    "en": "Hide 3D Viewer",
+    "or": "Mul'ata 3D dhoksi",
+    "am": "3D ቪወር ደብቅ"
+  },
+  "3D Molecular Viewer": {
+    "en": "3D Molecular Viewer",
+    "or": "Mul'ata molakiyuulii 3D",
+    "am": "3D ሞለኪውል ቪወር"
+  },
+  "Research Agent": {
+    "en": "Research Agent",
+    "or": "Qorannoo",
+    "am": "ምርምር"
+  },
+  "Risk Agent": {
+    "en": "Risk Agent",
+    "or": "Madaallii balaa",
+    "am": "የአደጋ ግምገማ"
+  },
+  "Environment Agent": {
+    "en": "Environment Agent",
+    "or": "Qorannoo naannoo",
+    "am": "የአካባቢ ምርመራ"
+  },
+  "Safety Agent": {
+    "en": "Safety Agent",
+    "or": "Madaallii nageenya",
+    "am": "የደህንነት ግምገማ"
+  },
+  "Memory Agent": {
+    "en": "Memory Agent",
+    "or": "Yaadannoo",
+    "am": "ማስታወሻ"
+  },
+  "Report Agent": {
+    "en": "Report Agent",
+    "or": "Gabaasa",
+    "am": "ሪፖርት"
+  },
+  "Risk Level": {
+    "en": "Risk Level",
+    "or": "Sadarkaa balaa",
+    "am": "የአደጋ ደረጃ"
+  },
+  "Environment": {
+    "en": "Environment",
+    "or": "Naannoo",
+    "am": "አካባቢ"
+  },
+  "Memory": {
+    "en": "Memory",
+    "or": "Yaadannoo",
+    "am": "ማስታወሻ"
+  },
+  "NEW": {
+    "en": "NEW",
+    "or": "HAARAA",
+    "am": "አዲስ"
+  },
+  "HISTORY": {
+    "en": "HISTORY",
+    "or": "SEENAA",
+    "am": "ታሪክ"
+  },
+  "Analyzed": {
+    "en": "Analyzed",
+    "or": "Xiinxalame",
+    "am": "ተተንትኗል"
+  },
+  "No analyses yet. Start your first investigation.": {
+    "en": "No analyses yet. Start your first investigation.",
+    "or": "Xiinxalli hin jiru. Qorannoo jalqabi.",
+    "am": "ገና ምርመራ የለም። ምርመራ ጀምር።"
+  },
+  "No summary": {
+    "en": "No summary",
+    "or": "Cuunfaan hin jiru",
+    "am": "ማጠቃለያ የለም"
+  },
+  "No prior records": {
+    "en": "No prior records",
+    "or": "Galmeen duraanii hin jiru",
+    "am": "የቀድሞ መዝገብ የለም"
+  },
+  "Properties identified": {
+    "en": "Properties identified",
+    "or": "Amaloonni adda baafaman",
+    "am": "ባህሪያት ተለይተዋል"
+  },
+  "Hazards classified": {
+    "en": "Hazards classified",
+    "or": "Balaawwan ramadaman",
+    "am": "አደጋዎች ተመድበዋል"
+  },
+  "Env impact analyzed": {
+    "en": "Env impact analyzed",
+    "or": "Miidhaan naannoo xiinxalame",
+    "am": "የአካባቢ ተጽዕኖ ተተንትኗል"
+  },
+  "PPE & protocols ready": {
+    "en": "PPE & protocols ready",
+    "or": "Meeshaalee fi qajeelfamni qophaa'an",
+    "am": "መከላከያ እና መመሪያ ዝግጁ"
+  },
+  "Synthesizing final report…": {
+    "en": "Synthesizing final report…",
+    "or": "Gabaasa dhumaa qopheessaa jira…",
+    "am": "የመጨረሻ ሪፖርት በማዘጋጀት ላይ…"
+  },
+  "Report complete": {
+    "en": "Report complete",
+    "or": "Gabaasni xumurame",
+    "am": "ሪፖርት ተጠናቋል"
+  },
+  "Investigation complete": {
+    "en": "Investigation complete",
+    "or": "Qorannoon xumurame",
+    "am": "ምርመራ ተጠናቋል"
+  },
+  "Safe": {
+    "en": "Safe",
+    "or": "Nageenya qaba",
+    "am": "ደህንነቱ የተጠበቀ"
+  },
+  "Medium": {
+    "en": "Medium",
+    "or": "Giddugaleessaa",
+    "am": "መካከለኛ"
+  },
+  "Critical": {
+    "en": "Critical",
+    "or": "Balaa cimaa",
+    "am": "ከባድ"
+  },
+  "Asking AI…": {
+    "en": "Asking AI…",
+    "or": "AI gaafachaa jira…",
+    "am": "AI በመጠየቅ ላይ…"
+  },
+  "Suggest a safer alternative (AI)": {
+    "en": "Suggest a safer alternative (AI)",
+    "or": "Filannoo nageenya qabu dhiyeessi (AI)",
+    "am": "የተሻለ ደህንነት ያለው አማራጭ ጠቁም (AI)"
+  },
+  "Use proper case: H, Na, Ca, Cl. Subscripts as numbers (H2O), parentheses supported.": {
+    "en": "Use proper case: H, Na, Ca, Cl. Subscripts as numbers (H2O), parentheses supported.",
+    "or": "Qubee sirrii fayyadami: H, Na, Ca, Cl. Lakkoofsa akka H2O barreessi; hammattuun ni deeggarama.",
+    "am": "ትክክለኛ ፊደል ይጠቀሙ፦ H, Na, Ca, Cl። ቁጥሮችን እንደ H2O ይጻፉ፤ ቅንፍ ይደገፋል።"
+  },
+  "Could not parse formula. Check element symbols (H, He, Li, Na, Cl…).": {
+    "en": "Could not parse formula. Check element symbols (H, He, Li, Na, Cl…).",
+    "or": "Foormulaan hin hubatamne. Mallattoolee elementii mirkaneessi (H, He, Li, Na, Cl…).",
+    "am": "ቀመሩን ማንበብ አልተቻለም። የንጥረ ነገር ምልክቶችን ያረጋግጡ።"
+  },
+  "Formula: M = n / V": {
+    "en": "Formula: M = n / V",
+    "or": "Foormulaa: M = n / V",
+    "am": "ቀመር፦ M = n / V"
+  },
+  "Formula: C₁V₁ = C₂V₂. ⚠ For acids: always add ACID TO WATER, never the reverse.": {
+    "en": "Formula: C₁V₁ = C₂V₂. ⚠ For acids: always add ACID TO WATER, never the reverse.",
+    "or": "Foormulaa: C₁V₁ = C₂V₂. ⚠ Asiidiin gara bishaaniitti dabalama; faallaa hin godhin.",
+    "am": "ቀመር፦ C₁V₁ = C₂V₂። ⚠ አሲድን ወደ ውሃ ጨምር፤ በተቃራኒው አትጨምር።"
+  },
+  "Hydrogen": {
+    "en": "Hydrogen",
+    "or": "Haayidiroojiinii",
+    "am": "ሃይድሮጅን"
+  },
+  "Oxygen": {
+    "en": "Oxygen",
+    "or": "Oksijiinii",
+    "am": "ኦክስጅን"
+  },
+  "Carbon": {
+    "en": "Carbon",
+    "or": "Kaarboonii",
+    "am": "ካርቦን"
+  },
+  "Nitrogen": {
+    "en": "Nitrogen",
+    "or": "Naayitiroojiinii",
+    "am": "ናይትሮጅን"
+  },
+  "Sodium": {
+    "en": "Sodium",
+    "or": "Soodiyeemii",
+    "am": "ሶዲየም"
+  },
+  "Chlorine": {
+    "en": "Chlorine",
+    "or": "Kilooriinii",
+    "am": "ክሎሪን"
+  },
+  "Sulfur": {
+    "en": "Sulfur",
+    "or": "Salfarii",
+    "am": "ሰልፈር"
+  },
+  "Water": {
+    "en": "Water",
+    "or": "Bishaan",
+    "am": "ውሃ"
+  },
+  "Ammonia": {
+    "en": "Ammonia",
+    "or": "Amooniyaa",
+    "am": "አሞኒያ"
+  },
+  "Sulfuric Acid": {
+    "en": "Sulfuric Acid",
+    "or": "Asiidii salfuurikii",
+    "am": "ሰልፈሪክ አሲድ"
+  },
+  "Sodium Hypochlorite": {
+    "en": "Sodium Hypochlorite",
+    "or": "Soodiyeemii haayipookiloorayitii",
+    "am": "ሶዲየም ሃይፖክሎራይት"
+  },
+  "Hydrochloric Acid": {
+    "en": "Hydrochloric Acid",
+    "or": "Asiidii haayidirookiloorikii",
+    "am": "ሃይድሮክሎሪክ አሲድ"
+  },
+  "Sodium Hydroxide": {
+    "en": "Sodium Hydroxide",
+    "or": "Soodiyeemii haayidirooksaayidii",
+    "am": "ሶዲየም ሃይድሮክሳይድ"
+  },
+  "Carbon Dioxide": {
+    "en": "Carbon Dioxide",
+    "or": "Kaarboon daayooksaayidii",
+    "am": "ካርቦን ዳይኦክሳይድ"
+  },
+  "Sodium Chloride": {
+    "en": "Sodium Chloride",
+    "or": "Soodiyeemii kiloorayidii",
+    "am": "ሶዲየም ክሎራይድ"
+  },
+  "Methane": {
+    "en": "Methane",
+    "or": "Meetaanii",
+    "am": "ሚቴን"
+  },
+  "Glucose": {
+    "en": "Glucose",
+    "or": "Giluukoosii",
+    "am": "ግሉኮስ"
+  },
+  "Calcium Carbonate": {
+    "en": "Calcium Carbonate",
+    "or": "Kaalsiyeemii kaarbooneetii",
+    "am": "ካልሲየም ካርቦኔት"
   }
 };

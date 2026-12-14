@@ -21,7 +21,7 @@ interface NavItem { path: string; label: string; icon: React.ElementType; }
 interface NavGroup { label: string; icon: React.ElementType; items: NavItem[]; }
 
 const AppSidebar: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t, language , tx } = useLanguage();
   const isAm = language === 'am';
   const { user, profile, signOut, isAdmin, isSuperAdmin } = useAuth();
   const location = useLocation();
@@ -31,65 +31,65 @@ const AppSidebar: React.FC = () => {
 
   const navGroups: NavGroup[] = [
     {
-      label: isAm ? 'ዋና' : 'Overview',
+      label: tx('ዋና', 'Overview'),
       icon: LayoutDashboard,
       items: [{ path: '/dashboard', label: t('nav.dashboard'), icon: LayoutDashboard }],
     },
     {
-      label: isAm ? 'ራስ-ገዝ ስርዓት' : 'Autonomous System',
+      label: tx('ራስ-ገዝ ስርዓት', 'Autonomous System'),
       icon: Zap,
       items: [
-        { path: '/investigation', label: isAm ? 'ሙሉ የደህንነት ምርመራ' : 'Full Safety Investigation', icon: Zap },
-        { path: '/safety-history', label: isAm ? 'የእኔ ምርመራዎች' : 'My Safety History', icon: History },
+        { path: '/investigation', label: tx('ሙሉ የደህንነት ምርመራ', 'Full Safety Investigation'), icon: Zap },
+        { path: '/safety-history', label: tx('የእኔ ምርመራዎች', 'My Safety History'), icon: History },
       ],
     },
     {
-      label: isAm ? 'AI ደህንነት' : 'AI Safety',
+      label: tx('AI ደህንነት', 'AI Safety'),
       icon: Sparkles,
       items: [
-        { path: '/what-if', label: isAm ? '"ምን ቢሆንስ?"' : 'What If? Predictor', icon: Sparkles },
-        { path: '/human-impact', label: isAm ? 'የሰው አካል ተጽዕኖ' : 'Human Impact', icon: HeartPulse },
-        { path: '/simplify', label: isAm ? 'በቀላል ግለጽ' : 'Simplify', icon: Wand2 },
-        { path: '/environment', label: isAm ? 'የአካባቢ ደህንነት' : 'Environment-Aware', icon: Wind },
-        { path: '/label-interpreter', label: isAm ? 'መለያ ተርጓሚ' : 'Label Interpreter', icon: ScanLine },
-        { path: '/risk-engine', label: isAm ? 'አደጋ ስርዓት' : 'Risk Engine', icon: ShieldAlert },
-        { path: '/lab-safety-score', label: isAm ? 'የላብ ነጥብ' : 'Lab Safety Score', icon: Gauge },
-        { path: '/ai-assistant', label: isAm ? 'AI ረዳት' : 'AI Assistant', icon: Bot },
+        { path: '/what-if', label: tx('"ምን ቢሆንስ?"', 'What If? Predictor'), icon: Sparkles },
+        { path: '/human-impact', label: tx('የሰው አካል ተጽዕኖ', 'Human Impact'), icon: HeartPulse },
+        { path: '/simplify', label: tx('በቀላል ግለጽ', 'Simplify'), icon: Wand2 },
+        { path: '/environment', label: tx('የአካባቢ ደህንነት', 'Environment-Aware'), icon: Wind },
+        { path: '/label-interpreter', label: tx('መለያ ተርጓሚ', 'Label Interpreter'), icon: ScanLine },
+        { path: '/risk-engine', label: tx('አደጋ ስርዓት', 'Risk Engine'), icon: ShieldAlert },
+        { path: '/lab-safety-score', label: tx('የላብ ነጥብ', 'Lab Safety Score'), icon: Gauge },
+        { path: '/ai-assistant', label: tx('AI ረዳት', 'AI Assistant'), icon: Bot },
       ],
     },
     {
-      label: isAm ? 'አደጋ' : 'Emergency',
+      label: tx('አደጋ', 'Emergency'),
       icon: Siren,
       items: [
-        { path: '/emergency-response', label: isAm ? 'የአደጋ ምላሽ' : 'Emergency Response', icon: Siren },
+        { path: '/emergency-response', label: tx('የአደጋ ምላሽ', 'Emergency Response'), icon: Siren },
         { path: '/safety', label: t('nav.safety'), icon: Shield },
       ],
     },
     {
-      label: isAm ? 'ማመሳከሪያ' : 'Reference',
+      label: tx('ማመሳከሪያ', 'Reference'),
       icon: Wrench,
       items: [
-        { path: '/chemicals', label: isAm ? 'ኬሚካል ዳታቤዝ' : 'Chemical Database', icon: Database },
+        { path: '/chemicals', label: tx('ኬሚካል ዳታቤዝ', 'Chemical Database'), icon: Database },
         { path: '/periodic-table', label: t('nav.periodic'), icon: Atom },
         { path: '/calculator', label: t('nav.calculator'), icon: Calculator },
       ],
     },
     {
-      label: isAm ? 'ላብራቶሪ' : 'Lab Tools',
+      label: tx('ላብራቶሪ', 'Lab Tools'),
       icon: Beaker,
       items: [
         { path: '/recipes', label: t('nav.recipes'), icon: FlaskConical },
-        { path: '/projects', label: isAm ? 'ፕሮጀክቶች' : 'Projects', icon: FolderKanban },
-        { path: '/molecule-builder', label: isAm ? 'ሞለኪዩል ገንቢ' : 'Molecule Builder', icon: Blocks },
-        { path: '/reaction-simulator', label: isAm ? 'የምላሽ ሲሙሌተር' : 'Reaction Simulator', icon: Zap },
-        { path: '/lab-timer', label: isAm ? 'ላብ ሰዓት ቆጣሪ' : 'Lab Timer', icon: Timer },
-        { path: '/lab-notebook', label: isAm ? 'ላብ ማስታወሻ' : 'Lab Notebook', icon: BookOpen },
+        { path: '/projects', label: tx('ፕሮጀክቶች', 'Projects'), icon: FolderKanban },
+        { path: '/molecule-builder', label: tx('ሞለኪዩል ገንቢ', 'Molecule Builder'), icon: Blocks },
+        { path: '/reaction-simulator', label: tx('የምላሽ ሲሙሌተር', 'Reaction Simulator'), icon: Zap },
+        { path: '/lab-timer', label: tx('ላብ ሰዓት ቆጣሪ', 'Lab Timer'), icon: Timer },
+        { path: '/lab-notebook', label: tx('ላብ ማስታወሻ', 'Lab Notebook'), icon: BookOpen },
       ],
     },
     {
-      label: isAm ? 'ሌላ' : 'Other',
+      label: tx('ሌላ', 'Other'),
       icon: Bell,
-      items: [{ path: '/notifications', label: isAm ? 'ማሳወቂያዎች' : 'Notifications', icon: Bell }],
+      items: [{ path: '/notifications', label: tx('ማሳወቂያዎች', 'Notifications'), icon: Bell }],
     },
   ];
 
@@ -122,7 +122,7 @@ const AppSidebar: React.FC = () => {
         {!collapsed && (
           <div className="overflow-hidden">
             <h1 className="text-sm font-bold text-sidebar-foreground truncate">Dehinnet Kemi AI</h1>
-            <p className="text-[10px] text-muted-foreground">Smart Chemistry Safety</p>
+            <p className="text-[10px] text-muted-foreground">{tx('', "Smart Chemistry Safety")}</p>
           </div>
         )}
       </div>
@@ -131,7 +131,7 @@ const AppSidebar: React.FC = () => {
         <div className="px-3 pt-3 pb-1">
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-            <SidebarInput placeholder={isAm ? 'ፈልግ...' : 'Search…'} value={search} onChange={(e) => setSearch(e.target.value)} className="pl-8 h-8 text-xs" />
+            <SidebarInput placeholder={tx('ፈልግ...', 'Search…')} value={search} onChange={(e) => setSearch(e.target.value)} className="pl-8 h-8 text-xs" />
           </div>
         </div>
       )}
@@ -243,12 +243,12 @@ const AppSidebar: React.FC = () => {
               <p className="text-xs font-medium truncate">{profile?.full_name || 'User'}</p>
               <p className="text-[10px] text-muted-foreground truncate">{user.email}</p>
             </div>
-            <button onClick={() => signOut()} className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors" title="Sign out">
+            <button onClick={() => signOut()} className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors" title={tx('', "Sign out")}>
               <LogOut className="h-4 w-4" />
             </button>
           </div>
         ) : (
-          <button onClick={() => signOut()} className="mx-auto p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors" title="Sign out">
+          <button onClick={() => signOut()} className="mx-auto p-2 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors" title={tx('', "Sign out")}>
             <LogOut className="h-4 w-4" />
           </button>
         )}

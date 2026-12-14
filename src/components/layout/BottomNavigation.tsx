@@ -15,6 +15,7 @@ const items = [
 ];
 
 const BottomNavigation: React.FC = () => {
+  const { tx } = useLanguage();
   const { user, profile } = useAuth();
   const location = useLocation();
   if (!user) return null;
@@ -30,19 +31,19 @@ const BottomNavigation: React.FC = () => {
               key={item.to}
               to={item.to}
               className={cn(
-                'flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-xl transition-all duration-300 min-w-[56px]',
+                'flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-xl transition-all duration-300 min-w-0 flex-1',
                 isActive ? 'text-primary bg-primary/10 scale-105' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
               )}
             >
               <Icon className={cn('w-5 h-5 transition-all', isActive && 'animate-pulse')} />
-              <span className={cn('text-[10px] font-medium', isActive && 'font-semibold')}>{item.label}</span>
+              <span className={cn('text-[10px] font-medium', isActive && 'font-semibold')}>{tx('', item.label)}</span>
             </Link>
           );
         })}
         <Link
           to="/profile"
           className={cn(
-            'flex flex-col items-center justify-center gap-0.5 px-2 py-1.5 rounded-xl transition-all duration-300 min-w-[56px]',
+            'flex flex-col items-center justify-center gap-0.5 px-1 py-1.5 rounded-xl transition-all duration-300 min-w-0 flex-1',
             location.pathname === '/profile' ? 'text-primary bg-primary/10 scale-105' : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
           )}
         >
@@ -52,7 +53,7 @@ const BottomNavigation: React.FC = () => {
               {profile?.full_name?.charAt(0) || 'U'}
             </AvatarFallback>
           </Avatar>
-          <span className={cn('text-[10px] font-medium', location.pathname === '/profile' && 'font-semibold')}>Me</span>
+          <span className={cn('text-[10px] font-medium', location.pathname === '/profile' && 'font-semibold')}>{tx('', "Me")}</span>
         </Link>
       </div>
     </nav>

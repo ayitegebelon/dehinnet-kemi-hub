@@ -83,7 +83,7 @@ const REACTIONS: Reaction[] = [
 ];
 
 const ReactionSimulatorPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
 
   const [selectedReactant1, setSelectedReactant1] = useState<Chemical | null>(null);
@@ -92,7 +92,7 @@ const ReactionSimulatorPage: React.FC = () => {
   const [showResult, setShowResult] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
 
-  const getText = (en: string, am: string) => isAm ? am : en;
+  const getText = (en: string, am: string) => tx(am, en);
 
   const filteredChemicals = useMemo(() => {
     if (!searchTerm) return CHEMICALS;
@@ -200,7 +200,7 @@ const ReactionSimulatorPage: React.FC = () => {
                     >
                       <div className="flex items-center justify-between">
                         <div>
-                          <p className="font-semibold text-sm">{isAm ? chem.nameAm : chem.name}</p>
+                          <p className="font-semibold text-sm">{tx(chem.nameAm, chem.name)}</p>
                           <p className="text-xs text-muted-foreground font-mono">{chem.formula} · {chem.molarMass} g/mol</p>
                         </div>
                         <Badge variant="outline" className={`text-[10px] ${typeColors[chem.type]}`}>
@@ -222,7 +222,7 @@ const ReactionSimulatorPage: React.FC = () => {
                 {selectedReactant1 ? (
                   <>
                     <div className="text-3xl font-bold font-mono text-primary mb-2">{selectedReactant1.formula}</div>
-                    <p className="text-sm text-muted-foreground">{isAm ? selectedReactant1.nameAm : selectedReactant1.name}</p>
+                    <p className="text-sm text-muted-foreground">{tx(selectedReactant1.nameAm, selectedReactant1.name)}</p>
                     <Badge className={`mt-2 ${typeColors[selectedReactant1.type]}`}>{selectedReactant1.type}</Badge>
                   </>
                 ) : (
@@ -241,7 +241,7 @@ const ReactionSimulatorPage: React.FC = () => {
                 {selectedReactant2 ? (
                   <>
                     <div className="text-3xl font-bold font-mono text-accent mb-2">{selectedReactant2.formula}</div>
-                    <p className="text-sm text-muted-foreground">{isAm ? selectedReactant2.nameAm : selectedReactant2.name}</p>
+                    <p className="text-sm text-muted-foreground">{tx(selectedReactant2.nameAm, selectedReactant2.name)}</p>
                     <Badge className={`mt-2 ${typeColors[selectedReactant2.type]}`}>{selectedReactant2.type}</Badge>
                   </>
                 ) : (
@@ -299,7 +299,7 @@ const ReactionSimulatorPage: React.FC = () => {
                           {getText('Reaction Details', 'የምላሽ ዝርዝሮች')}
                         </h4>
                         <div className="space-y-2 text-sm">
-                          <div className="flex justify-between"><span className="text-muted-foreground">{getText('Type', 'ዓይነት')}</span><Badge variant="secondary">{isAm ? reaction.typeAm : reaction.type}</Badge></div>
+                          <div className="flex justify-between"><span className="text-muted-foreground">{getText('Type', 'ዓይነት')}</span><Badge variant="secondary">{tx(reaction.typeAm, reaction.type)}</Badge></div>
                           <div className="flex justify-between"><span className="text-muted-foreground">{getText('Energy', 'ኢነርጂ')}</span>
                             <Badge variant="outline" className="gap-1">
                               {reaction.energy === 'exothermic' && <Flame className="w-3 h-3" />}
@@ -325,7 +325,7 @@ const ReactionSimulatorPage: React.FC = () => {
                           {getText('What You\'ll See', 'ምን ታያለህ')}
                         </h4>
                         <p className="text-sm text-muted-foreground">
-                          {isAm ? reaction.observationAm : reaction.observation}
+                          {tx(reaction.observationAm, reaction.observation)}
                         </p>
                       </Card>
                     </div>
@@ -334,7 +334,7 @@ const ReactionSimulatorPage: React.FC = () => {
                     <Alert className={`${safetyColors[reaction.safety]}`}>
                       {React.createElement(safetyIcons[reaction.safety], { className: 'h-5 w-5' })}
                       <AlertTitle>{getText('Safety Warning', 'የደህንነት ማስጠንቀቂያ')}</AlertTitle>
-                      <AlertDescription>{isAm ? reaction.safetyNoteAm : reaction.safetyNote}</AlertDescription>
+                      <AlertDescription>{tx(reaction.safetyNoteAm, reaction.safetyNote)}</AlertDescription>
                     </Alert>
                   </>
                 ) : (

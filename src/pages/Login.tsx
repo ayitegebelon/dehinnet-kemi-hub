@@ -11,7 +11,7 @@ import { Loader2 } from 'lucide-react';
 import logo from '@/assets/logo.png';
 
 const Login: React.FC = () => {
-  const { t, language } = useLanguage();
+  const { t, language , tx } = useLanguage();
   const { signIn } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -27,11 +27,11 @@ const Login: React.FC = () => {
     
     if (error) {
       const friendlyMsg = error.message === 'Invalid login credentials'
-        ? (language === 'am' ? 'ኢሜል ወይም የይለፍ ቃል ስህተት ነው። እባክዎ እንደገና ይሞክሩ።' : 'Incorrect email or password. Please check your credentials and try again.')
+        ? (tx('ኢሜል ወይም የይለፍ ቃል ስህተት ነው። እባክዎ እንደገና ይሞክሩ።', 'Incorrect email or password. Please check your credentials and try again.'))
         : error.message;
       toast({ title: t('common.error'), description: friendlyMsg, variant: 'destructive' });
     } else {
-      toast({ title: t('common.success'), description: language === 'am' ? 'እንኳን ደህና መጡ!' : 'Welcome back!' });
+      toast({ title: t('common.success'), description: tx('እንኳን ደህና መጡ!', 'Welcome back!') });
       navigate('/dashboard');
     }
     setLoading(false);
@@ -46,7 +46,7 @@ const Login: React.FC = () => {
             <img src={logo} alt="ደህንነት ኬሚ" className="h-16 w-16 mx-auto rounded-xl" />
           </Link>
           <CardTitle className="text-2xl font-amharic">{t('auth.login')}</CardTitle>
-          <CardDescription>{language === 'am' ? 'መለያዎን ያስገቡ' : 'Sign in to your account'}</CardDescription>
+          <CardDescription>{tx('መለያዎን ያስገቡ', 'Sign in to your account')}</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

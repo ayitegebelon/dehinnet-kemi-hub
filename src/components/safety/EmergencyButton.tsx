@@ -12,29 +12,29 @@ import { AlertTriangle, Phone, Ambulance, Flame, Shield, X } from 'lucide-react'
 
 const EmergencyButton: React.FC = () => {
   const [open, setOpen] = useState(false);
-  const { t, language } = useLanguage();
+  const { t, language , tx } = useLanguage();
 
   const emergencyNumbers = [
     { 
-      name: language === 'am' ? 'ፖሊስ' : 'Police', 
+      name: tx('ፖሊስ', 'Police'), 
       number: '991', 
       icon: Shield,
       color: 'bg-blue-500 hover:bg-blue-600' 
     },
     { 
-      name: language === 'am' ? 'አምቡላንስ' : 'Ambulance', 
+      name: tx('አምቡላንስ', 'Ambulance'), 
       number: '907', 
       icon: Ambulance,
       color: 'bg-red-500 hover:bg-red-600' 
     },
     { 
-      name: language === 'am' ? 'እሳት ማጥፊያ' : 'Fire Department', 
+      name: tx('እሳት ማጥፊያ', 'Fire Department'), 
       number: '939', 
       icon: Flame,
       color: 'bg-orange-500 hover:bg-orange-600' 
     },
     { 
-      name: language === 'am' ? 'መርዝ መከላከያ' : 'Poison Control', 
+      name: tx('መርዝ መከላከያ', 'Poison Control'), 
       number: '+251115517171', 
       icon: AlertTriangle,
       color: 'bg-purple-500 hover:bg-purple-600' 
@@ -46,7 +46,7 @@ const EmergencyButton: React.FC = () => {
       <button
         onClick={() => setOpen(true)}
         className="emergency-button text-white"
-        aria-label="Emergency"
+        aria-label={tx('', "Emergency")}
       >
         <AlertTriangle className="h-8 w-8" />
       </button>
@@ -59,9 +59,7 @@ const EmergencyButton: React.FC = () => {
               {t('emergency.title')}
             </DialogTitle>
             <DialogDescription>
-              {language === 'am' 
-                ? 'አስቸኳይ እርዳታ ያስፈልግዎታል? ከዚህ በታች ያሉትን ቁጥሮች ይጠቀሙ።'
-                : 'Need immediate help? Use the numbers below.'
+              {tx('አስቸኳይ እርዳታ ያስፈልግዎታል? ከዚህ በታች ያሉትን ቁጥሮች ይጠቀሙ።', 'Need immediate help? Use the numbers below.')
               }
             </DialogDescription>
           </DialogHeader>
@@ -87,12 +85,12 @@ const EmergencyButton: React.FC = () => {
 
           <div className="bg-muted p-4 rounded-lg">
             <h4 className="font-semibold text-sm mb-2">
-              {language === 'am' ? 'የመጀመሪያ እርዳታ ምክር' : 'First Aid Tips'}
+              {tx('የመጀመሪያ እርዳታ ምክር', 'First Aid Tips')}
             </h4>
             <ul className="text-sm text-muted-foreground space-y-1">
-              <li>• {language === 'am' ? 'ተረጋጉ እና ደህንነትዎን ያረጋግጡ' : 'Stay calm and ensure your safety'}</li>
-              <li>• {language === 'am' ? 'ለኬሚካል ግንኙነት - ለ15 ደቂቃ በውሃ ያጠቡ' : 'For chemical contact - flush with water for 15 min'}</li>
-              <li>• {language === 'am' ? 'ያልተበረዘ ቦታ ይሂዱ' : 'Move to an uncontaminated area'}</li>
+              <li>• {tx('ተረጋጉ እና ደህንነትዎን ያረጋግጡ', 'Stay calm and ensure your safety')}</li>
+              <li>• {tx('ለኬሚካል ግንኙነት - ለ15 ደቂቃ በውሃ ያጠቡ', 'For chemical contact - flush with water for 15 min')}</li>
+              <li>• {tx('ያልተበረዘ ቦታ ይሂዱ', 'Move to an uncontaminated area')}</li>
             </ul>
           </div>
         </DialogContent>

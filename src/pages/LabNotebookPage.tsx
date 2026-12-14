@@ -33,7 +33,7 @@ interface LabEntry {
 }
 
 const LabNotebookPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const { user } = useAuth();
   const isAm = language === 'am';
   const [entries, setEntries] = useState<LabEntry[]>([]);
@@ -71,30 +71,30 @@ const LabNotebookPage: React.FC = () => {
   };
 
   const handleSave = async () => {
-    if (!form.title.trim()) { toast.error(isAm ? 'ርዕስ ያስፈልጋል' : 'Title is required'); return; }
+    if (!form.title.trim()) { toast.error(tx('ርዕስ ያስፈልጋል', 'Title is required')); return; }
     try {
       const payload = { ...form, user_id: user!.id };
       if (editingEntry) {
         const { error } = await (supabase.from('lab_notebook' as any) as any).update(payload).eq('id', editingEntry.id);
         if (error) throw error;
-        toast.success(isAm ? 'ተዘምኗል!' : 'Entry updated!');
+        toast.success(tx('ተዘምኗል!', 'Entry updated!'));
       } else {
         const { error } = await (supabase.from('lab_notebook' as any) as any).insert(payload);
         if (error) throw error;
-        toast.success(isAm ? 'ተጨምሯል!' : 'Entry created!');
+        toast.success(tx('ተጨምሯል!', 'Entry created!'));
       }
       setDialogOpen(false);
       resetForm();
       fetchEntries();
     } catch (err) {
-      toast.error(isAm ? 'ስህተት ተከስቷል' : 'Failed to save');
+      toast.error(tx('ስህተት ተከስቷል', 'Failed to save'));
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm(isAm ? 'እርግጠኛ ነዎት?' : 'Are you sure?')) return;
+    if (!confirm(tx('እርግጠኛ ነዎት?', 'Are you sure?'))) return;
     await (supabase.from('lab_notebook' as any) as any).delete().eq('id', id);
-    toast.success(isAm ? 'ተሰርዟል' : 'Deleted');
+    toast.success(tx('ተሰርዟል', 'Deleted'));
     fetchEntries();
   };
 
@@ -119,9 +119,7 @@ const LabNotebookPage: React.FC = () => {
   };
 
   const statusLabel = (status: string) => {
-    const labels: Record<string, string> = isAm
-      ? { planned: 'የታቀደ', in_progress: 'በሂደት ላይ', completed: 'ተጠናቋል' }
-      : { planned: 'Planned', in_progress: 'In Progress', completed: 'Completed' };
+    const labels: Record<string, string> = { planned: tx('የታቀደ', 'Planned'), in_progress: tx('በሂደት ላይ', 'In Progress'), completed: tx('ተጠናቋል', 'Completed') };
     return labels[status] || status;
   };
 
@@ -139,17 +137,17 @@ const LabNotebookPage: React.FC = () => {
               <BookOpen className="w-6 h-6 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold">{isAm ? 'የላብ ማስታወሻ ደብተር' : 'Lab Notebook'}</h1>
-              <p className="text-muted-foreground text-sm">{isAm ? 'ሙከራዎችዎን ይመዝግቡ' : 'Document your experiments'}</p>
+              <h1 className="text-2xl font-bold">{tx('የላብ ማስታወሻ ደብተር', 'Lab Notebook')}</h1>
+              <p className="text-muted-foreground text-sm">{tx('ሙከራዎችዎን ይመዝግቡ', 'Document your experiments')}</p>
             </div>
           </div>
           <div className="flex items-center gap-3">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input placeholder={isAm ? 'ፈልግ...' : 'Search...'} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-9 w-48" />
+              <Input placeholder={tx('ፈልግ...', 'Search...')} value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-9 w-48" />
             </div>
             <Button onClick={() => { resetForm(); setDialogOpen(true); }}>
-              <Plus className="h-4 w-4 mr-2" />{isAm ? 'አዲስ' : 'New Entry'}
+              <Plus className="h-4 w-4 mr-2" />{tx('አዲስ', 'New Entry')}
             </Button>
           </div>
         </div>
@@ -159,10 +157,10 @@ const LabNotebookPage: React.FC = () => {
         ) : filtered.length === 0 ? (
           <Card className="flex flex-col items-center justify-center py-16">
             <FlaskConical className="h-16 w-16 text-muted-foreground/30 mb-4" />
-            <p className="text-lg font-medium text-muted-foreground">{isAm ? 'ገና ምንም ማስታወሻ የለም' : 'No entries yet'}</p>
-            <p className="text-sm text-muted-foreground">{isAm ? 'የመጀመሪያ ሙከራዎን ይመዝግቡ' : 'Start documenting your experiments'}</p>
+            <p className="text-lg font-medium text-muted-foreground">{tx('ገና ምንም ማስታወሻ የለም', 'No entries yet')}</p>
+            <p className="text-sm text-muted-foreground">{tx('የመጀመሪያ ሙከራዎን ይመዝግቡ', 'Start documenting your experiments')}</p>
             <Button onClick={() => { resetForm(); setDialogOpen(true); }} className="mt-4">
-              <Plus className="h-4 w-4 mr-2" />{isAm ? 'ጀምር' : 'Get Started'}
+              <Plus className="h-4 w-4 mr-2" />{tx('ጀምር', 'Get Started')}
             </Button>
           </Card>
         ) : (
@@ -189,7 +187,7 @@ const LabNotebookPage: React.FC = () => {
                 <CardContent className="space-y-2">
                   {entry.hypothesis && (
                     <div>
-                      <p className="text-xs font-medium text-muted-foreground">{isAm ? 'ግምት' : 'Hypothesis'}</p>
+                      <p className="text-xs font-medium text-muted-foreground">{tx('ግምት', 'Hypothesis')}</p>
                       <p className="text-sm line-clamp-2">{entry.hypothesis}</p>
                     </div>
                   )}
@@ -209,44 +207,44 @@ const LabNotebookPage: React.FC = () => {
           <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle>
-                {editingEntry ? (isAm ? 'ማስታወሻ አርትዕ' : 'Edit Entry') : (isAm ? 'አዲስ ማስታወሻ' : 'New Lab Entry')}
+                {editingEntry ? (tx('ማስታወሻ አርትዕ', 'Edit Entry')) : (tx('አዲስ ማስታወሻ', 'New Lab Entry'))}
               </DialogTitle>
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label>{isAm ? 'ርዕስ' : 'Title'} *</Label>
+                  <Label>{tx('ርዕስ', 'Title')} *</Label>
                   <Input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} />
                 </div>
                 <div className="space-y-2">
-                  <Label>{isAm ? 'ቀን' : 'Date'}</Label>
+                  <Label>{tx('ቀን', 'Date')}</Label>
                   <Input type="date" value={form.experiment_date} onChange={e => setForm({ ...form, experiment_date: e.target.value })} />
                 </div>
               </div>
               <div className="space-y-2">
-                <Label>{isAm ? 'ሁኔታ' : 'Status'}</Label>
+                <Label>{tx('ሁኔታ', 'Status')}</Label>
                 <Select value={form.status} onValueChange={v => setForm({ ...form, status: v })}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="planned">{isAm ? 'የታቀደ' : 'Planned'}</SelectItem>
-                    <SelectItem value="in_progress">{isAm ? 'በሂደት ላይ' : 'In Progress'}</SelectItem>
-                    <SelectItem value="completed">{isAm ? 'ተጠናቋል' : 'Completed'}</SelectItem>
+                    <SelectItem value="planned">{tx('የታቀደ', 'Planned')}</SelectItem>
+                    <SelectItem value="in_progress">{tx('በሂደት ላይ', 'In Progress')}</SelectItem>
+                    <SelectItem value="completed">{tx('ተጠናቋል', 'Completed')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
-              <div className="space-y-2"><Label>{isAm ? 'ግምት' : 'Hypothesis'}</Label><Textarea value={form.hypothesis} onChange={e => setForm({ ...form, hypothesis: e.target.value })} rows={2} /></div>
-              <div className="space-y-2"><Label>{isAm ? 'ቁሳቁሶች' : 'Materials'}</Label><Textarea value={form.materials} onChange={e => setForm({ ...form, materials: e.target.value })} rows={2} /></div>
-              <div className="space-y-2"><Label>{isAm ? 'ሂደት' : 'Procedure'}</Label><Textarea value={form.procedure} onChange={e => setForm({ ...form, procedure: e.target.value })} rows={3} /></div>
-              <div className="space-y-2"><Label>{isAm ? 'ምልከታዎች' : 'Observations'}</Label><Textarea value={form.observations} onChange={e => setForm({ ...form, observations: e.target.value })} rows={2} /></div>
-              <div className="space-y-2"><Label>{isAm ? 'ድምዳሜ' : 'Conclusion'}</Label><Textarea value={form.conclusion} onChange={e => setForm({ ...form, conclusion: e.target.value })} rows={2} /></div>
+              <div className="space-y-2"><Label>{tx('ግምት', 'Hypothesis')}</Label><Textarea value={form.hypothesis} onChange={e => setForm({ ...form, hypothesis: e.target.value })} rows={2} /></div>
+              <div className="space-y-2"><Label>{tx('ቁሳቁሶች', 'Materials')}</Label><Textarea value={form.materials} onChange={e => setForm({ ...form, materials: e.target.value })} rows={2} /></div>
+              <div className="space-y-2"><Label>{tx('ሂደት', 'Procedure')}</Label><Textarea value={form.procedure} onChange={e => setForm({ ...form, procedure: e.target.value })} rows={3} /></div>
+              <div className="space-y-2"><Label>{tx('ምልከታዎች', 'Observations')}</Label><Textarea value={form.observations} onChange={e => setForm({ ...form, observations: e.target.value })} rows={2} /></div>
+              <div className="space-y-2"><Label>{tx('ድምዳሜ', 'Conclusion')}</Label><Textarea value={form.conclusion} onChange={e => setForm({ ...form, conclusion: e.target.value })} rows={2} /></div>
               <div className="space-y-2">
-                <Label className="flex items-center gap-1"><AlertTriangle className="h-3.5 w-3.5 text-destructive" />{isAm ? 'የደህንነት ማስታወሻ' : 'Safety Notes'}</Label>
+                <Label className="flex items-center gap-1"><AlertTriangle className="h-3.5 w-3.5 text-destructive" />{tx('የደህንነት ማስታወሻ', 'Safety Notes')}</Label>
                 <Textarea value={form.safety_notes} onChange={e => setForm({ ...form, safety_notes: e.target.value })} rows={2} />
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setDialogOpen(false)}>{isAm ? 'ሰርዝ' : 'Cancel'}</Button>
-              <Button onClick={handleSave}>{editingEntry ? (isAm ? 'ዘምን' : 'Update') : (isAm ? 'ፍጠር' : 'Create')}</Button>
+              <Button variant="outline" onClick={() => setDialogOpen(false)}>{tx('ሰርዝ', 'Cancel')}</Button>
+              <Button onClick={handleSave}>{editingEntry ? (tx('ዘምን', 'Update')) : (tx('ፍጠር', 'Create'))}</Button>
             </DialogFooter>
           </DialogContent>
         </Dialog>

@@ -12,7 +12,7 @@ import AiResultCard from '@/components/safety/AiResultCard';
 import SafetyDisclaimer from '@/components/safety/SafetyDisclaimer';
 
 const WhatIfPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [chemicals, setChemicals] = useState<string[]>(['', '']);
   const { loading, reply, ask } = useAiSafety();
@@ -56,9 +56,9 @@ const WhatIfPage: React.FC = () => {
               <Sparkles className="w-6 h-6 text-primary-foreground" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold">{isAm ? '"ምን ቢሆንስ?" ምላሽ ማስመሰያ' : 'What If? Reaction Predictor'}</h1>
+              <h1 className="text-2xl font-bold">{tx('"ምን ቢሆንስ?" ምላሽ ማስመሰያ', 'What If? Reaction Predictor')}</h1>
               <p className="text-sm text-muted-foreground">
-                {isAm ? 'ሁለት ወይም ከዚያ በላይ ኬሚካሎች ቢቀላቀሉ ምን እንደሚሆን ይተንብዩ' : 'Predict what happens when chemicals are mixed'}
+                {tx('ሁለት ወይም ከዚያ በላይ ኬሚካሎች ቢቀላቀሉ ምን እንደሚሆን ይተንብዩ', 'Predict what happens when chemicals are mixed')}
               </p>
             </div>
           </div>
@@ -69,7 +69,7 @@ const WhatIfPage: React.FC = () => {
         <Card className="p-6 mb-6">
           <Label className="text-sm font-semibold mb-3 block">
 
-            {isAm ? 'የሚቀላቀሉ ኬሚካሎች' : 'Chemicals to mix'}
+            {tx('የሚቀላቀሉ ኬሚካሎች', 'Chemicals to mix')}
           </Label>
           <div className="space-y-2">
             {chemicals.map((c, i) => (
@@ -95,7 +95,7 @@ const WhatIfPage: React.FC = () => {
           <div className="flex gap-2 mt-4">
             {chemicals.length < 5 && (
               <Button variant="outline" size="sm" onClick={addChem}>
-                <Plus className="h-4 w-4 mr-1" /> {isAm ? 'ኬሚካል ጨምር' : 'Add chemical'}
+                <Plus className="h-4 w-4 mr-1" /> {tx('ኬሚካል ጨምር', 'Add chemical')}
               </Button>
             )}
             <Button
@@ -104,7 +104,7 @@ const WhatIfPage: React.FC = () => {
               className="ml-auto"
             >
               <Sparkles className="h-4 w-4 mr-2" />
-              {loading ? (isAm ? 'በመተንተን ላይ…' : 'Analysing…') : (isAm ? 'ተንብይ' : 'Predict reaction')}
+              {loading ? (tx('በመተንተን ላይ…', 'Analysing…')) : (tx('ተንብይ', 'Predict reaction'))}
             </Button>
           </div>
         </Card>
@@ -115,7 +115,7 @@ const WhatIfPage: React.FC = () => {
               <AlertTriangle className="h-5 w-5 text-destructive mt-0.5 flex-shrink-0" />
               <div>
                 <p className="font-bold text-destructive text-sm mb-1">
-                  {isAm ? 'ፈጣን ማስጠንቀቂያ' : 'Instant Warning (from database)'}
+                  {tx('ፈጣን ማስጠንቀቂያ', 'Instant Warning (from database)')}
                 </p>
                 <p className="text-sm">{instantWarning}</p>
               </div>
@@ -123,7 +123,7 @@ const WhatIfPage: React.FC = () => {
           </Card>
         )}
 
-        <AiResultCard loading={loading} reply={reply} emptyText={isAm ? 'ምላሽ ለማየት ኬሚካሎችን ያስገቡ' : 'Add chemicals to see prediction.'} />
+        <AiResultCard loading={loading} reply={reply} emptyText={tx('ምላሽ ለማየት ኬሚካሎችን ያስገቡ', 'Add chemicals to see prediction.')} />
       </div>
     </Layout>
   );

@@ -15,7 +15,7 @@ const typeIcons: Record<string, string> = { info: 'ℹ️', success: '✅', warn
 
 const NotificationsPage: React.FC = () => {
   const { user } = useAuth();
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const [notifications, setNotifications] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -36,14 +36,14 @@ const NotificationsPage: React.FC = () => {
     if (!user) return;
     await supabase.from('notifications').update({ is_read: true }).eq('user_id', user.id).eq('is_read', false);
     setNotifications(prev => prev.map(n => ({ ...n, is_read: true })));
-    toast.success(language === 'am' ? 'ሁሉም ተነበቡ' : 'All marked as read');
+    toast.success(tx('ሁሉም ተነበቡ', 'All marked as read'));
   };
 
   const deleteAll = async () => {
     if (!user) return;
     await supabase.from('notifications').delete().eq('user_id', user.id);
     setNotifications([]);
-    toast.success(language === 'am' ? 'ሁሉም ተሰርዘዋል' : 'All notifications cleared');
+    toast.success(tx('ሁሉም ተሰርዘዋል', 'All notifications cleared'));
   };
 
   const formatDate = (d: string) => new Date(d).toLocaleDateString(language === 'am' ? 'am-ET' : 'en-US', {
@@ -56,16 +56,16 @@ const NotificationsPage: React.FC = () => {
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Bell className="h-6 w-6 text-primary" />
-            {language === 'am' ? 'ማሳወቂያዎች' : 'Notifications'}
+            {tx('ማሳወቂያዎች', 'Notifications')}
           </h1>
           <div className="flex gap-2">
             <Button variant="outline" size="sm" onClick={markAllRead}>
               <Check className="h-3.5 w-3.5 mr-1" />
-              {language === 'am' ? 'ሁሉንም አንብብ' : 'Read all'}
+              {tx('ሁሉንም አንብብ', 'Read all')}
             </Button>
             <Button variant="outline" size="sm" onClick={deleteAll} className="text-destructive hover:text-destructive">
               <Trash2 className="h-3.5 w-3.5 mr-1" />
-              {language === 'am' ? 'አጽዳ' : 'Clear'}
+              {tx('አጽዳ', 'Clear')}
             </Button>
           </div>
         </div>
@@ -78,7 +78,7 @@ const NotificationsPage: React.FC = () => {
           <Card className="text-center py-16">
             <CardContent>
               <Bell className="h-12 w-12 text-muted-foreground/30 mx-auto mb-3" />
-              <p className="text-muted-foreground">{language === 'am' ? 'ምንም ማሳወቂያ የለም' : 'No notifications'}</p>
+              <p className="text-muted-foreground">{tx('ምንም ማሳወቂያ የለም', 'No notifications')}</p>
             </CardContent>
           </Card>
         ) : (
@@ -89,10 +89,10 @@ const NotificationsPage: React.FC = () => {
                   <span className="text-2xl">{typeIcons[n.type] || 'ℹ️'}</span>
                   <div className="flex-1">
                     <p className={cn('text-sm', !n.is_read && 'font-semibold')}>
-                      {language === 'am' ? n.title_am : n.title_en}
+                      {tx(n.title_am, n.title_en)}
                     </p>
                     <p className="text-sm text-muted-foreground mt-1">
-                      {language === 'am' ? n.message_am : n.message_en}
+                      {tx(n.message_am, n.message_en)}
                     </p>
                     <p className="text-xs text-muted-foreground mt-2">{formatDate(n.created_at)}</p>
                   </div>

@@ -10,7 +10,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import AiResultCard from '@/components/safety/AiResultCard';
 
 const LabelInterpreterPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [labelText, setLabelText] = useState('');
   const { loading, reply, ask } = useAiSafety();
@@ -23,16 +23,16 @@ const LabelInterpreterPage: React.FC = () => {
             <ScanLine className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'የመለያ ማብራሪያ' : 'Chemical Label Interpreter'}</h1>
+            <h1 className="text-2xl font-bold">{tx('የመለያ ማብራሪያ', 'Chemical Label Interpreter')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'በመለያ ላይ ያለ ጽሑፍ፣ ምልክት ወይም ኮድ ይፍቱ' : 'Decode warning text, GHS symbols, hazard codes'}
+              {tx('በመለያ ላይ ያለ ጽሑፍ፣ ምልክት ወይም ኮድ ይፍቱ', 'Decode warning text, GHS symbols, hazard codes')}
             </p>
           </div>
         </div>
 
         <Card className="p-6 mb-6 space-y-4">
           <div>
-            <Label>{isAm ? 'በመለያው ላይ ያለውን ይፃፉ' : 'Type what is on the label'}</Label>
+            <Label>{tx('በመለያው ላይ ያለውን ይፃፉ', 'Type what is on the label')}</Label>
             <Textarea
               value={labelText}
               onChange={(e) => setLabelText(e.target.value)}
@@ -42,7 +42,7 @@ const LabelInterpreterPage: React.FC = () => {
             />
           </div>
           <Button onClick={() => ask('label', { labelText: labelText.trim() })} disabled={loading || !labelText.trim()} className="w-full">
-            {loading ? (isAm ? 'በመተርጎም ላይ…' : 'Interpreting…') : (isAm ? 'መለያውን ተርጉም' : 'Interpret label')}
+            {loading ? (tx('በመተርጎም ላይ…', 'Interpreting…')) : (tx('መለያውን ተርጉም', 'Interpret label'))}
           </Button>
         </Card>
 

@@ -10,7 +10,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import AiResultCard from '@/components/safety/AiResultCard';
 
 const SimplifyPage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [text, setText] = useState('');
   const { loading, reply, ask } = useAiSafety();
@@ -23,16 +23,16 @@ const SimplifyPage: React.FC = () => {
             <Wand2 className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">{isAm ? 'በቀላል ቋንቋ ግለጽ' : 'Explain Like I\'m Not a Chemist'}</h1>
+            <h1 className="text-2xl font-bold">{tx('በቀላል ቋንቋ ግለጽ', 'Explain Like I\'m Not a Chemist')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'ውስብስብ የኬሚስትሪ ቃላትን ቀላል ያድርጉ' : 'Turn complex chemistry into plain words'}
+              {tx('ውስብስብ የኬሚስትሪ ቃላትን ቀላል ያድርጉ', 'Turn complex chemistry into plain words')}
             </p>
           </div>
         </div>
 
         <Card className="p-6 mb-6 space-y-4">
           <div>
-            <Label>{isAm ? 'ለመቅለል የሚፈልጉት ጽሑፍ' : 'Text to simplify'}</Label>
+            <Label>{tx('ለመቅለል የሚፈልጉት ጽሑፍ', 'Text to simplify')}</Label>
             <Textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
@@ -43,7 +43,7 @@ const SimplifyPage: React.FC = () => {
           </div>
           <Button onClick={() => ask('simplify', { text: text.trim() })} disabled={loading || !text.trim()} className="w-full">
             <BookOpen className="h-4 w-4 mr-2" />
-            {loading ? (isAm ? 'በመቀየር ላይ…' : 'Simplifying…') : (isAm ? 'አቅልል' : 'Simplify')}
+            {loading ? (tx('በመቀየር ላይ…', 'Simplifying…')) : (tx('አቅልል', 'Simplify'))}
           </Button>
         </Card>
 

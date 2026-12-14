@@ -19,7 +19,7 @@ const QUICK_INCIDENTS = [
 ];
 
 const EmergencyResponsePage: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAm = language === 'am';
   const [incident, setIncident] = useState('');
   const { loading, reply, ask } = useAiSafety();
@@ -37,9 +37,9 @@ const EmergencyResponsePage: React.FC = () => {
             <Siren className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-destructive">{isAm ? 'የአደጋ ምላሽ' : 'Emergency Response'}</h1>
+            <h1 className="text-2xl font-bold text-destructive">{tx('የአደጋ ምላሽ', 'Emergency Response')}</h1>
             <p className="text-sm text-muted-foreground">
-              {isAm ? 'ፈጣን የመጀመሪያ እርዳታ መመሪያ' : 'Instant first-aid guidance'}
+              {tx('ፈጣን የመጀመሪያ እርዳታ መመሪያ', 'Instant first-aid guidance')}
             </p>
           </div>
         </div>
@@ -48,37 +48,37 @@ const EmergencyResponsePage: React.FC = () => {
           <a href="tel:907" className="flex flex-col items-center gap-1 p-3 rounded-lg bg-destructive text-destructive-foreground hover:bg-destructive/90 transition">
             <Phone className="h-5 w-5" />
             <span className="text-xs font-bold">907</span>
-            <span className="text-[10px]">{isAm ? 'አምቡላንስ' : 'Ambulance'}</span>
+            <span className="text-[10px]">{tx('አምቡላንስ', 'Ambulance')}</span>
           </a>
           <a href="tel:939" className="flex flex-col items-center gap-1 p-3 rounded-lg bg-orange-500 text-white hover:opacity-90 transition">
             <Phone className="h-5 w-5" />
             <span className="text-xs font-bold">939</span>
-            <span className="text-[10px]">{isAm ? 'እሳት' : 'Fire'}</span>
+            <span className="text-[10px]">{tx('እሳት', 'Fire')}</span>
           </a>
           <a href="tel:991" className="flex flex-col items-center gap-1 p-3 rounded-lg bg-blue-600 text-white hover:opacity-90 transition">
             <Phone className="h-5 w-5" />
             <span className="text-xs font-bold">991</span>
-            <span className="text-[10px]">{isAm ? 'ፖሊስ' : 'Police'}</span>
+            <span className="text-[10px]">{tx('ፖሊስ', 'Police')}</span>
           </a>
         </div>
 
         <Card className="p-6 mb-6">
-          <Label className="mb-2 block">{isAm ? 'ፈጣን ሁኔታዎች' : 'Quick incidents'}</Label>
+          <Label className="mb-2 block">{tx('ፈጣን ሁኔታዎች', 'Quick incidents')}</Label>
           <div className="flex flex-wrap gap-2 mb-4">
             {QUICK_INCIDENTS.map((q) => (
-              <Button key={q} variant="outline" size="sm" onClick={() => trigger(q)} disabled={loading}>
-                {q}
+              <Button key={tx('', q)} variant="outline" size="sm" onClick={() => trigger(q)} disabled={loading}>
+                {tx('', q)}
               </Button>
             ))}
           </div>
-          <Label className="mb-2 block">{isAm ? 'ወይም ሁኔታውን ይግለጹ' : 'Or describe the incident'}</Label>
-          <Textarea value={incident} onChange={(e) => setIncident(e.target.value)} placeholder="What happened?" rows={3} maxLength={500} />
+          <Label className="mb-2 block">{tx('ወይም ሁኔታውን ይግለጹ', 'Or describe the incident')}</Label>
+          <Textarea value={incident} onChange={(e) => setIncident(e.target.value)} placeholder={tx('', "What happened?")} rows={3} maxLength={500} />
           <Button
             onClick={() => ask('emergency', { incident: incident.trim() })}
             disabled={loading || !incident.trim()}
             className="w-full mt-3 bg-destructive hover:bg-destructive/90 text-destructive-foreground"
           >
-            {loading ? (isAm ? 'በማቅረብ ላይ…' : 'Getting help…') : (isAm ? 'እርዳታ አግኝ' : 'Get emergency help')}
+            {loading ? (tx('በማቅረብ ላይ…', 'Getting help…')) : (tx('እርዳታ አግኝ', 'Get emergency help'))}
           </Button>
         </Card>
 
