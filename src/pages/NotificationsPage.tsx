@@ -23,25 +23,28 @@ const NotificationsPage: React.FC = () => {
 
   const fetchAll = async () => {
     if (!user) return;
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('notifications').select('*')
       .eq('user_id', user.id)
       .not('type', 'in', activeNotificationFilter)
       .order('created_at', { ascending: false });
-    setNotifications((data || []).filter(isActiveNotification));
+    if (error) toast.error(tx('ማሳወቂያዎችን መጫን አልተቻለም', 'Failed to load notifications', "Beeksisoota fe'uu hin dandeenye").replace("Beeksisoota fe'uu hin dandeenye", "Beeksisoota feuu hin dandeenye"));
+    else setNotifications((data || []).filter(isActiveNotification));
     setLoading(false);
   };
 
   const markAllRead = async () => {
     if (!user) return;
-    await supabase.from('notifications').update({ is_read: true }).eq('user_id', user.id).eq('is_read', false);
+    const { error } = await supabase.from('notifications').update({ is_read: true }).eq('user_id', user.id).eq('is_read', false);
+    if (error) { toast.error(tx('አልተሳካም', 'Could not update notifications', 'Beeksisoota haaromsuu hin dandeenye')); return; }
     setNotifications(prev => prev.map(n => ({ ...n, is_read: true })));
     toast.success(tx('ሁሉም ተነበቡ', 'All marked as read'));
   };
 
   const deleteAll = async () => {
     if (!user) return;
-    await supabase.from('notifications').delete().eq('user_id', user.id);
+    const { error } = await supabase.from('notifications').delete().eq('user_id', user.id);
+    if (error) { toast.error(tx('አልተሳካም', 'Could not clear notifications', 'Beeksisoota haquu hin dandeenye')); return; }
     setNotifications([]);
     toast.success(tx('ሁሉም ተሰርዘዋል', 'All notifications cleared'));
   };
@@ -53,7 +56,7 @@ const NotificationsPage: React.FC = () => {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-2xl">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
           <h1 className="text-2xl font-bold flex items-center gap-2">
             <Bell className="h-6 w-6 text-primary" />
             {tx('ማሳወቂያዎች', 'Notifications')}

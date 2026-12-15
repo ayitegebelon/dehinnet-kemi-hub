@@ -27,6 +27,7 @@ const ElementCard: React.FC<{
   isHighlighted: boolean;
   viewMode: 'standard' | 'compact';
 }> = ({ element, onClick, isAmharic, isHighlighted, viewMode }) => {
+  const { tx } = useLanguage();
   const categoryClass = categoryColors[element.category];
   
   const baseClasses = viewMode === 'compact' 
@@ -52,7 +53,7 @@ const ElementCard: React.FC<{
       </span>
       {viewMode === 'standard' && (
         <span className="text-[7px] md:text-[9px] truncate max-w-full px-0.5 text-muted-foreground">
-          {isAmharic ? element.nameAm : element.nameEn}
+          {tx(element.nameAm, element.nameEn)}
         </span>
       )}
     </div>
@@ -65,6 +66,7 @@ const ElementDetailModal: React.FC<{
   onClose: () => void;
   isAmharic: boolean;
 }> = ({ element, onClose, isAmharic }) => {
+  const { tx } = useLanguage();
   if (!element) return null;
   
   const categoryClass = categoryColors[element.category];
@@ -100,9 +102,9 @@ const ElementDetailModal: React.FC<{
               <span className="text-[10px] absolute bottom-1 opacity-60">{element.atomicMass.toFixed(2)}</span>
             </div>
             <div>
-              <h2 className="text-3xl font-bold">{isAmharic ? element.nameAm : element.nameEn}</h2>
+              <h2 className="text-3xl font-bold">{tx(element.nameAm, element.nameEn)}</h2>
               <p className="text-lg text-muted-foreground">
-                {isAmharic ? element.nameEn : element.nameAm}
+                {tx(element.nameEn, element.nameAm)}
               </p>
             </div>
           </DialogTitle>
@@ -112,31 +114,31 @@ const ElementDetailModal: React.FC<{
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="properties">
               <Info className="w-4 h-4 mr-1" />
-              {isAmharic ? 'ባህሪያት' : 'Properties'}
+              {tx('ባህሪያት', 'Properties')}
             </TabsTrigger>
             <TabsTrigger value="electron">
               <Atom className="w-4 h-4 mr-1" />
-              {isAmharic ? 'ኤሌክትሮን' : 'Electron'}
+              {tx('ኤሌክትሮን', 'Electron')}
             </TabsTrigger>
             <TabsTrigger value="history">
               <Sparkles className="w-4 h-4 mr-1" />
-              {isAmharic ? 'ታሪክ' : 'History'}
+              {tx('ታሪክ', 'History')}
             </TabsTrigger>
           </TabsList>
           
           <TabsContent value="properties" className="space-y-4 mt-4">
             <div className="flex flex-wrap gap-2">
               <Badge variant="secondary" className={categoryClass}>
-                {isAmharic ? categoryName.am : categoryName.en}
+                {tx(categoryName.am, categoryName.en)}
               </Badge>
               <Badge variant="outline">
-                {isAmharic ? 'ቡድን' : 'Group'} {element.group || '-'}
+                {tx('ቡድን', 'Group')} {element.group || '-'}
               </Badge>
               <Badge variant="outline">
-                {isAmharic ? 'ጊዜ' : 'Period'} {element.period}
+                {tx('ጊዜ', 'Period')} {element.period}
               </Badge>
               <Badge variant="outline">
-                Block {element.block}
+                {tx('', "Block")}{' '}{element.block}
               </Badge>
             </div>
             
@@ -144,7 +146,7 @@ const ElementDetailModal: React.FC<{
               <div className="stat-card">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
                   <Atom className="w-4 h-4" />
-                  {isAmharic ? 'አቶሚክ ቁጥር' : 'Atomic Number'}
+                  {tx('አቶሚክ ቁጥር', 'Atomic Number')}
                 </div>
                 <p className="text-2xl font-bold">{element.atomicNumber}</p>
               </div>
@@ -152,7 +154,7 @@ const ElementDetailModal: React.FC<{
               <div className="stat-card">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
                   <Scale className="w-4 h-4" />
-                  {isAmharic ? 'አቶሚክ ክብደት' : 'Atomic Mass'}
+                  {tx('አቶሚክ ክብደት', 'Atomic Mass')}
                 </div>
                 <p className="text-2xl font-bold">{element.atomicMass.toFixed(3)}</p>
               </div>
@@ -161,7 +163,7 @@ const ElementDetailModal: React.FC<{
                 <div className="stat-card">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
                     <Zap className="w-4 h-4" />
-                    {isAmharic ? 'ኤሌክትሮኔጋቲቪቲ' : 'Electronegativity'}
+                    {tx('ኤሌክትሮኔጋቲቪቲ', 'Electronegativity')}
                   </div>
                   <p className="text-2xl font-bold">{element.electronegativity}</p>
                 </div>
@@ -171,7 +173,7 @@ const ElementDetailModal: React.FC<{
                 <div className="stat-card">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
                     <Thermometer className="w-4 h-4" />
-                    {isAmharic ? 'የማቅለጥ ነጥብ' : 'Melting Point'}
+                    {tx('የማቅለጥ ነጥብ', 'Melting Point')}
                   </div>
                   <p className="text-2xl font-bold">{element.meltingPoint}°C</p>
                 </div>
@@ -181,7 +183,7 @@ const ElementDetailModal: React.FC<{
                 <div className="stat-card">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
                     <Thermometer className="w-4 h-4 text-red-500" />
-                    {isAmharic ? 'የፍላት ነጥብ' : 'Boiling Point'}
+                    {tx('የፍላት ነጥብ', 'Boiling Point')}
                   </div>
                   <p className="text-2xl font-bold">{element.boilingPoint}°C</p>
                 </div>
@@ -191,7 +193,7 @@ const ElementDetailModal: React.FC<{
                 <div className="stat-card">
                   <div className="flex items-center gap-2 text-sm text-muted-foreground mb-1">
                     <Scale className="w-4 h-4" />
-                    {isAmharic ? 'ጥግግት' : 'Density'}
+                    {tx('ጥግግት', 'Density')}
                   </div>
                   <p className="text-2xl font-bold">{element.density}</p>
                   <p className="text-xs text-muted-foreground">g/cm³</p>
@@ -245,14 +247,14 @@ const ElementDetailModal: React.FC<{
             
             <div className="p-4 rounded-lg bg-muted/50">
               <h4 className="text-sm font-medium mb-2">
-                {isAmharic ? 'የኤሌክትሮን ውቅር' : 'Electron Configuration'}
+                {tx('የኤሌክትሮን ውቅር', 'Electron Configuration')}
               </h4>
               <p className="font-mono text-lg">{element.electronConfig}</p>
             </div>
             
             <div className="p-4 rounded-lg bg-muted/50">
               <h4 className="text-sm font-medium mb-2">
-                {isAmharic ? 'የኤሌክትሮን ሼሎች' : 'Electron Shells'}
+                {tx('የኤሌክትሮን ሼሎች', 'Electron Shells')}
               </h4>
               <div className="flex gap-2">
                 {electronShells.map((count, i) => (
@@ -268,7 +270,7 @@ const ElementDetailModal: React.FC<{
             {element.discoveredBy && (
               <div className="p-4 rounded-lg bg-muted/50">
                 <h4 className="text-sm font-medium mb-2">
-                  {isAmharic ? 'ያገኘው' : 'Discovered by'}
+                  {tx('ያገኘው', 'Discovered by')}
                 </h4>
                 <p className="text-lg font-semibold">{element.discoveredBy}</p>
                 {element.yearDiscovered && (
@@ -279,11 +281,10 @@ const ElementDetailModal: React.FC<{
             
             <div className="p-4 rounded-lg bg-gradient-to-br from-primary/10 to-accent/10">
               <h4 className="text-sm font-medium mb-2">
-                {isAmharic ? 'ስለ ንጥረ ነገሩ' : 'About the Element'}
+                {tx('ስለ ንጥረ ነገሩ', 'About the Element')}
               </h4>
               <p className="text-muted-foreground">
-                {element.nameEn} is a {categoryNames[element.category].en.toLowerCase()} with atomic number {element.atomicNumber}. 
-                It belongs to Period {element.period}{element.group ? ` and Group ${element.group}` : ''} of the periodic table.
+                {tx(element.nameAm, element.nameEn)} — {tx(categoryName.am, categoryName.en)}. {tx('አቶሚክ ቁጥር', 'Atomic Number')}: {element.atomicNumber}. {tx('ጊዜ', 'Period')}: {element.period}. {tx('ቡድን', 'Group')}: {element.group ?? '—'}.
               </p>
             </div>
           </TabsContent>
@@ -294,7 +295,7 @@ const ElementDetailModal: React.FC<{
 };
 
 const EnhancedPeriodicTable: React.FC = () => {
-  const { language } = useLanguage();
+  const { language , tx } = useLanguage();
   const isAmharic = language === 'am';
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedElement, setSelectedElement] = useState<Element | null>(null);
@@ -353,7 +354,7 @@ const EnhancedPeriodicTable: React.FC = () => {
             className="gap-2"
           >
             <Beaker className="w-4 h-4" />
-            {isAmharic ? (showMolecularViewer ? '3D ቪወር ደብቅ' : '3D ሞለኪውል ቪወር') : (showMolecularViewer ? 'Hide 3D Viewer' : '3D Molecular Viewer')}
+            {showMolecularViewer ? tx('3D ቪወር ደብቅ', 'Hide 3D Viewer') : tx('3D ሞለኪውል ቪወር', '3D Molecular Viewer')}
           </Button>
         </div>
         
@@ -372,10 +373,10 @@ const EnhancedPeriodicTable: React.FC = () => {
           </div>
           <div>
             <h2 className="text-2xl md:text-3xl font-bold gradient-text">
-              {isAmharic ? 'የንጥረ ነገሮች ሰንጠረዥ' : 'Periodic Table'}
+              {tx('የንጥረ ነገሮች ሰንጠረዥ', 'Periodic Table')}
             </h2>
             <p className="text-muted-foreground">
-              {isAmharic ? `${elements.length} ንጥረ ነገሮች` : `${elements.length} Elements`}
+              {elements.length} {tx('ንጥረ ነገሮች', 'Elements')}
             </p>
           </div>
         </div>
@@ -384,7 +385,7 @@ const EnhancedPeriodicTable: React.FC = () => {
           <div className="relative flex-1 lg:w-72">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder={isAmharic ? 'ንጥረ ነገር ይፈልጉ...' : 'Search elements...'}
+              placeholder={tx('ንጥረ ነገር ይፈልጉ...', 'Search elements...')}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="pl-10"
@@ -398,7 +399,7 @@ const EnhancedPeriodicTable: React.FC = () => {
               onClick={() => setViewMode('standard')}
             >
               <Grid3X3 className="w-4 h-4 mr-1" />
-              {isAmharic ? 'መደበኛ' : 'Standard'}
+              {tx('መደበኛ', 'Standard')}
             </Button>
             <Button
               variant={viewMode === 'compact' ? 'default' : 'outline'}
@@ -406,7 +407,7 @@ const EnhancedPeriodicTable: React.FC = () => {
               onClick={() => setViewMode('compact')}
             >
               <Grid3X3 className="w-4 h-4 mr-1" />
-              {isAmharic ? 'ጥቅጥቅ' : 'Compact'}
+              {tx('ጥቅጥቅ', 'Compact')}
             </Button>
           </div>
         </div>
@@ -422,7 +423,7 @@ const EnhancedPeriodicTable: React.FC = () => {
               selectedCategory === key ? 'ring-2 ring-primary ring-offset-2 scale-105' : ''
             } ${selectedCategory && selectedCategory !== key ? 'opacity-40' : ''} hover:scale-105`}
           >
-            {isAmharic ? names.am : names.en}
+            {tx(names.am, names.en)}
           </button>
         ))}
         {selectedCategory && (
@@ -431,7 +432,7 @@ const EnhancedPeriodicTable: React.FC = () => {
             className="px-3 py-1.5 rounded-full text-xs font-medium bg-destructive/10 text-destructive flex items-center gap-1 hover:bg-destructive/20"
           >
             <X className="w-3 h-3" />
-            {isAmharic ? 'ሁሉንም አሳይ' : 'Show All'}
+            {tx('ሁሉንም አሳይ', 'Show All')}
           </button>
         )}
       </div>
@@ -494,7 +495,7 @@ const EnhancedPeriodicTable: React.FC = () => {
           <div className="mt-6 pt-4 border-t-2 border-dashed border-border">
             <div className="flex items-center gap-2 mb-2">
               <Badge variant="secondary" className="element-lanthanide">
-                {isAmharic ? 'ላንታናይዶች (57-71)' : 'Lanthanides (57-71)'}
+                {tx('ላንታናይዶች (57-71)', 'Lanthanides (57-71)')}
               </Badge>
             </div>
             <div className={`flex ${viewMode === 'compact' ? 'gap-0.5' : 'gap-1'} flex-wrap`}>
@@ -523,7 +524,7 @@ const EnhancedPeriodicTable: React.FC = () => {
           <div className="mt-4 pt-4 border-t border-dashed border-border">
             <div className="flex items-center gap-2 mb-2">
               <Badge variant="secondary" className="element-actinide">
-                {isAmharic ? 'አክቲናይዶች (89-103)' : 'Actinides (89-103)'}
+                {tx('አክቲናይዶች (89-103)', 'Actinides (89-103)')}
               </Badge>
             </div>
             <div className={`flex ${viewMode === 'compact' ? 'gap-0.5' : 'gap-1'} flex-wrap`}>

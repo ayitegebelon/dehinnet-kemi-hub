@@ -97,7 +97,7 @@ const SafetyInvestigationPage: React.FC = () => {
   }, [memory, memSearch]);
 
   const patternInsight = useMemo(() => {
-    if (!memory.length) return 'No analyses yet. Start your first investigation.';
+    if (!memory.length) return tx('', 'No analyses yet. Start your first investigation.');
     const highs = memory.filter((m) => ['HIGH', 'CRITICAL'].includes((m.risk_level || '').toUpperCase())).length;
     const counts = memory.reduce<Record<string, number>>((acc, m) => {
       const k = m.chemical_name.toLowerCase();
@@ -105,10 +105,10 @@ const SafetyInvestigationPage: React.FC = () => {
       return acc;
     }, {});
     const repeats = Object.values(counts).filter((n) => n > 1).length;
-    if (highs >= 3) return `Recurring exposure to ${highs} high-risk substances. Recommend ventilation & PPE focus.`;
-    if (repeats >= 1) return `${repeats} chemical(s) analyzed multiple times. Pattern memory active.`;
-    return `${memory.length} chemical(s) on record.`;
-  }, [memory]);
+    if (highs >= 3) return tx(`${highs} ከፍተኛ አደጋ ያላቸው መዝገቦች። አየር ማስወጫን እና መከላከያን ይጠቀሙ።`, `Recurring exposure to ${highs} high-risk substances. Recommend ventilation & PPE focus.`, `Galmee balaa olaanaa ${highs}. Qilleensa naannessuu fi meeshaa eegumsaa irratti xiyyeeffadhu.`);
+    if (repeats >= 1) return tx(`${repeats} ኬሚካሎች በተደጋጋሚ ተመርምረዋል።`, `${repeats} chemical(s) analyzed multiple times. Pattern memory active.`, `Keemikaalota ${repeats} yeroo hedduu xiinxalteetta.`);
+    return tx(`${memory.length} የኬሚካል መዝገቦች።`, `${memory.length} chemical(s) on record.`, `Galmee keemikaalaa ${memory.length}.`);
+  }, [memory, tx]);
 
   const updateAgent = (key: AgentKey, status: AgentStatus, note?: string) =>
     setAgents((prev) => prev.map((a) => (a.key === key ? { ...a, status, note } : a)));
@@ -247,10 +247,10 @@ const SafetyInvestigationPage: React.FC = () => {
 
               {/* Quick insight cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mt-4">
-                <InsightCard label="Risk Level" value={report?.risk_level ?? '—'} accent={riskColor(report?.risk_level)} />
-                <InsightCard label="Environment" value={report ? 'Analyzed' : '—'} />
+                <InsightCard label={tx('', "Risk Level")} value={report?.risk_level ?? '—'} accent={riskColor(report?.risk_level)} />
+                <InsightCard label={tx('', "Environment")} value={report ? tx('', 'Analyzed') : '—'} />
                 <InsightCard label={tx('', "Safety Score")} value={report ? safetyScore(report.risk_level) : '—'} />
-                <InsightCard label="Memory" value={memoryStatus === 'HISTORY' ? 'HISTORY' : 'NEW'} />
+                <InsightCard label={tx('', "Memory")} value={tx('', memoryStatus === 'HISTORY' ? 'HISTORY' : 'NEW')} />
               </div>
             </Card>
 
@@ -267,8 +267,8 @@ const SafetyInvestigationPage: React.FC = () => {
                     a.status === 'done' ? 'border-emerald-500/30 bg-emerald-500/5' : 'border-border bg-card/40'
                   }`}>
                     <a.icon className={`h-4 w-4 ${a.status === 'running' ? 'text-primary animate-pulse' : a.status === 'done' ? 'text-emerald-500' : 'text-muted-foreground'}`} />
-                    <span className="text-sm font-medium flex-1">{a.label}</span>
-                    {a.note && <span className="text-xs text-muted-foreground hidden md:inline">{a.note}</span>}
+                    <span className="text-sm font-medium flex-1">{tx('', a.label)}</span>
+                    {a.note && <span className="text-xs text-muted-foreground hidden md:inline">{tx('', a.note)}</span>}
                     {a.status === 'running' ? <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" /> :
                       a.status === 'done' ? <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" /> :
                       <div className="h-2 w-2 rounded-full bg-muted" />}
@@ -286,7 +286,7 @@ const SafetyInvestigationPage: React.FC = () => {
                 <div className="flex flex-wrap gap-2 justify-center">
                   {DEMO_CHEMICALS.map((c) => (
                     <Button key={c} size="sm" variant="outline" onClick={() => { setInput(c); runInvestigation(c); }}>
-                      {tx('', "Try")}{c}
+                      {tx('', "Try")}{' '}{tx('', c)}
                     </Button>
                   ))}
                 </div>
@@ -354,7 +354,7 @@ const SafetyInvestigationPage: React.FC = () => {
                         <span className="text-sm font-medium truncate">{m.chemical_name}</span>
                         <Badge className={`${riskColor(m.risk_level || '')} text-[10px] px-1.5 py-0`}>{m.risk_level || '—'}</Badge>
                       </div>
-                      <p className="text-[11px] text-muted-foreground line-clamp-2">{m.ai_summary || 'No summary'}</p>
+                      <p className="text-[11px] text-muted-foreground line-clamp-2">{m.ai_summary || tx('', 'No summary')}</p>
                       <p className="text-[10px] text-muted-foreground mt-1">{new Date(m.created_at).toLocaleString()}</p>
                     </button>
                   ))}

@@ -59,7 +59,7 @@ const MolarMassTab: React.FC = () => {
       <div>
         <Label>{tx('', "Chemical formula")}</Label>
         <Input value={formula} onChange={(e) => setFormula(e.target.value)} placeholder="e.g., H2SO4, Ca(OH)2, NaCl" />
-        <p className="text-xs text-muted-foreground mt-1">Use proper case: H, Na, Ca, Cl. Subscripts as numbers (H2O), parentheses supported.</p>
+        <p className="text-xs text-muted-foreground mt-1">{tx('', "Use proper case: H, Na, Ca, Cl. Subscripts as numbers (H2O), parentheses supported.")}{' '}</p>
       </div>
 
       {result ? (
@@ -81,7 +81,7 @@ const MolarMassTab: React.FC = () => {
           </div>
         </div>
       ) : (
-        <p className="text-sm text-destructive">Could not parse formula. Check element symbols (H, He, Li, Na, Cl…).</p>
+        <p className="text-sm text-destructive">{tx('', "Could not parse formula. Check element symbols (H, He, Li, Na, Cl…).")}{' '}</p>
       )}
     </Card>
   );
@@ -116,7 +116,7 @@ const MolarityTab: React.FC = () => {
       <div className="p-4 rounded-lg bg-primary/10 border border-primary/30">
         <p className="text-xs uppercase tracking-wider text-muted-foreground">{tx('', "Molarity")}</p>
         <p className="text-3xl font-bold text-primary">{isFinite(molarity) ? molarity.toFixed(3) : '—'} mol/L</p>
-        <p className="text-xs text-muted-foreground mt-1">Formula: M = n / V</p>
+        <p className="text-xs text-muted-foreground mt-1">{tx('', "Formula: M = n / V")}{' '}</p>
       </div>
       <SafetyBanner assessment={assessment} />
     </Card>
@@ -164,7 +164,7 @@ const DilutionTab: React.FC = () => {
           <p className="text-2xl font-bold text-cyan-600 dark:text-cyan-400">{isFinite(water) && water > 0 ? (water * 1000).toFixed(1) : '—'} mL</p>
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">Formula: C₁V₁ = C₂V₂. ⚠ For acids: always add ACID TO WATER, never the reverse.</p>
+      <p className="text-xs text-muted-foreground">{tx('', "Formula: C₁V₁ = C₂V₂. ⚠ For acids: always add ACID TO WATER, never the reverse.")}{' '}</p>
       <SafetyBanner assessment={assessment} />
     </Card>
   );

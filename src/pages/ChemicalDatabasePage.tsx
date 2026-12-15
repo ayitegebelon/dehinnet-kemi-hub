@@ -151,7 +151,7 @@ const ChemicalDatabasePage: React.FC = () => {
                 )}
 
                 <Button onClick={askForAlternative} variant="outline" size="sm" className="w-full" disabled={loading}>
-                  {loading ? 'Asking AI…' : 'Suggest a safer alternative (AI)'}
+                  {loading ? tx('', 'Asking AI…') : tx('', 'Suggest a safer alternative (AI)')}
                 </Button>
 
                 {reply && <AiResultCard loading={false} reply={reply} />}

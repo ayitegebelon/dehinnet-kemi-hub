@@ -50,6 +50,19 @@ const Profile: React.FC = () => {
   const isAmharic = language === 'am';
 
   useEffect(() => {
+    if (!profile || isEditing) return;
+    setFormData({
+      full_name: profile.full_name || '',
+      father_name: (profile as { father_name?: string }).father_name || '',
+      phone: profile.phone || '',
+      age: profile.age?.toString() || '',
+      skill_level: profile.skill_level || 'beginner',
+      preferred_language: language,
+    });
+  }, [profile, isEditing, language]);
+
+
+  useEffect(() => {
     if (profile?.avatar_url) {
       setAvatarUrl(profile.avatar_url);
     }
@@ -554,7 +567,7 @@ const Profile: React.FC = () => {
                     {isEditing ? (
                       <Select
                         value={formData.preferred_language}
-                        onValueChange={(v) => setFormData({...formData, preferred_language: v})}
+                        onValueChange={(v) => { setFormData({...formData, preferred_language: v}); setLanguage(v as 'am' | 'en' | 'or'); }}
                       >
                         <SelectTrigger>
                           <SelectValue />
@@ -562,13 +575,12 @@ const Profile: React.FC = () => {
                         <SelectContent>
                           <SelectItem value="am">አማርኛ</SelectItem>
                           <SelectItem value="en">English</SelectItem>
-                          <SelectItem value="or">Oromiffa</SelectItem>
+                          <SelectItem value="or">Afaan Oromo</SelectItem>
                         </SelectContent>
                       </Select>
                     ) : (
                       <div className="p-3 bg-muted/50 rounded-lg border border-border/50 font-medium">
-                        {profile?.preferred_language === 'am' ? 'አማርኛ' : 
-                         profile?.preferred_language === 'or' ? 'Oromiffa' : 'English'}
+                        {language === 'am' ? 'አማርኛ' : language === 'or' ? 'Afaan Oromo' : 'English'}
                       </div>
                     )}
                   </div>

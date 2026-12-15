@@ -87,7 +87,7 @@ const LabTimerPage: React.FC = () => {
       }));
     }, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [language]);
 
   const addTimer = (label: string, totalSeconds: number) => {
     const timer: LabTimer = {

@@ -56,7 +56,7 @@ const AIAssistantPage: React.FC = () => {
       const systemPrompt = `You are ደህንነት ኬሚ AI Assistant, an expert chemistry tutor specializing in Ethiopian chemistry education and laboratory safety. 
 You help students learn chemistry concepts, understand safety protocols, and solve chemistry problems.
 Always prioritize safety in your responses. When discussing experiments, always mention required safety equipment.
-Respond in ${isAm ? 'Amharic' : 'English'}. Be concise but thorough. Use examples relevant to Ethiopian context when possible.
+Respond in ${language === 'or' ? 'Afaan Oromo' : isAm ? 'Amharic' : 'English'}. Be concise but thorough. Use examples relevant to Ethiopian context when possible.
 IMPORTANT: Do NOT use markdown formatting like ** for bold, ## for headers, or * for bullets. Write in plain text with clear paragraphs. Use numbered lists (1. 2. 3.) and simple dashes (-) for lists. Keep responses clean and readable without any special formatting characters.`;
 
       const { data, error } = await supabase.functions.invoke('ai-chemistry-assistant', {
@@ -93,7 +93,12 @@ IMPORTANT: Do NOT use markdown formatting like ** for bold, ## for headers, or *
     }
   };
 
-  const suggestedPrompts = isAm ? SUGGESTED_PROMPTS_AM : SUGGESTED_PROMPTS_EN;
+  const suggestedPrompts = language === 'or' ? [
+    "Gabateen elementootaa maalidha? Akkamitti qindaa'a?",
+    'Asiidii qabachuuf of eeggannoo barbaachisu ibsi',
+    'Hidhata ayoonikii fi koovaalentii gidduu garaagarummaan maalidha?',
+    'Hima walqixxaa keemikaalaa akkamitti madaala?',
+  ] : isAm ? SUGGESTED_PROMPTS_AM : SUGGESTED_PROMPTS_EN;
 
   return (
     <Layout>
