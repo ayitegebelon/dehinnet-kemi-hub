@@ -1,4 +1,5 @@
 # Cleanup and language fixes
-- [ ] Remove learning leftovers from admin, dashboard, profile, and notifications.
-- [ ] Complete missing language handling across active pages and shared navigation.
-- [ ] Verify authenticated pages, language persistence, and current error signals.
+- [x] Remove learning forms, dashboard/profile learning counts, and retired notifications; preserve safety tools.
+- [x] Connect active interface labels to Amharic, English, and Afaan Oromo; translate shared safety and account controls. Existing saved reports and custom content retain their original text.
+- [x] Run notification regression tests (11 passing) and verify signed-in dashboard/profile/admin and Oromo language switching before Cloud paused; current compilation signal is clean.
+- [ ] Repeat the final live-data verification after the hosted database resumes. Blocker: Cloud is paused; awaiting permission to resume it.

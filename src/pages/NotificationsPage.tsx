@@ -28,7 +28,7 @@ const NotificationsPage: React.FC = () => {
       .eq('user_id', user.id)
       .not('type', 'in', activeNotificationFilter)
       .order('created_at', { ascending: false });
-    if (error) toast.error(tx('ማሳወቂያዎችን መጫን አልተቻለም', 'Failed to load notifications', "Beeksisoota fe'uu hin dandeenye").replace("Beeksisoota fe'uu hin dandeenye", "Beeksisoota feuu hin dandeenye"));
+    if (error) toast.error(tx('ማሳወቂያዎችን መጫን አልተቻለም', 'Failed to load notifications', "Beeksisoota fe'uu hin dandeenye"));
     else setNotifications((data || []).filter(isActiveNotification));
     setLoading(false);
   };
