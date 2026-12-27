@@ -1264,7 +1264,10 @@ import { localMaterialsProjects } from './localMaterialsProjects';
 // Combined projects array with all projects
 export const allChemistryProjects: ChemistryProject[] = [
   ...chemistryProjects,
-  ...localMaterialsProjects
+  ...localMaterialsProjects.map(project => ({
+    ...project,
+    id: chemistryProjects.some(existing => existing.id === project.id) ? `local-${project.id}` : project.id,
+  }))
 ];
 
 export const getProjectsByLevel = (level: ProjectLevel) => 

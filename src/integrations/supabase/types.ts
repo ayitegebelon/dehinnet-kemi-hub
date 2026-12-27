@@ -287,6 +287,8 @@ export type Database = {
       }
       experiments: {
         Row: {
+          activity_key: string | null
+          activity_progress: NonNullable<Json>
           created_at: string | null
           end_time: string | null
           id: string
@@ -301,6 +303,8 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          activity_key?: string | null
+          activity_progress?: NonNullable<Json>
           created_at?: string | null
           end_time?: string | null
           id?: string
@@ -314,6 +318,8 @@ export type Database = {
           user_id: string
         }
         Update: {
+          activity_key?: string | null
+          activity_progress?: NonNullable<Json>
           created_at?: string | null
           end_time?: string | null
           id?: string
