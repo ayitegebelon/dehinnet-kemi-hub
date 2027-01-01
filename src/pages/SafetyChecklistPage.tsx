@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import Layout from '@/components/layout/Layout';
 import SafetyChecklist from '@/components/safety/SafetyChecklist';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { getActivity } from '@/activities/catalog';
+import { activityPath, libraryPath } from '@/activities/rules';
+import { writeSafety } from '@/activities/safety';
+import { useAuth } from '@/contexts/AuthContext';
+import { labels } from '@/activities/i18n';
+import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 import { useProjectSafety } from '@/hooks/useProjectSafety';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -16,7 +22,11 @@ interface ProjectContext {
 
 const SafetyChecklistPage: React.FC = () => {
   const navigate = useNavigate();
-  const { language } = useLanguage();
+  const { language, tx } = useLanguage();
+  const { user } = useAuth();
+  const [params] = useSearchParams();
+  const activity = getActivity(params.get('activity') || '');
+  const [acknowledged, setAcknowledged] = useState(false);
   const { getStartContext, clearStartContext, verifySafety } = useProjectSafety();
   const [projectContext, setProjectContext] = useState<ProjectContext | null>(null);
 
@@ -38,6 +48,12 @@ const SafetyChecklistPage: React.FC = () => {
   }, [getStartContext]);
   
   const handleComplete = () => {
+    if (params.has('activity')) {
+      if (!activity || !user || !acknowledged) return;
+      writeSafety(user.id, activity.key);
+      navigate(activityPath(activity.key));
+      return;
+    }
     if (projectContext) {
       // Verify safety for this specific project
       verifySafety(projectContext.projectId);
@@ -66,6 +82,7 @@ const SafetyChecklistPage: React.FC = () => {
   };
 
   const handleCancel = () => {
+    if (activity) { navigate(libraryPath(activity.key)); return; }
     clearStartContext();
     navigate('/projects');
   };
@@ -73,6 +90,7 @@ const SafetyChecklistPage: React.FC = () => {
   return (
     <Layout>
       <div className="container mx-auto px-4 py-8 max-w-3xl">
+        {activity && <Card className="p-5 mb-6 space-y-4"><h1 className="text-2xl font-bold">{tx(activity.title.am, activity.title.en, activity.title.or)}</h1><p>{tx(labels.safety.am, labels.safety.en, labels.safety.or)}</p><p className="text-warning">{tx(activity.limitation.am, activity.limitation.en, activity.limitation.or)}</p><label className="flex gap-3 items-start"><Checkbox checked={acknowledged} onCheckedChange={v=>setAcknowledged(v===true)} aria-label={tx(labels.understood.am, labels.understood.en, labels.understood.or)}/><span>{tx(labels.understood.am, labels.understood.en, labels.understood.or)}</span></label><Button variant="outline" onClick={handleCancel}>{tx(labels.cancel.am, labels.cancel.en, labels.cancel.or)}</Button></Card>}
         {/* Project Context Header */}
         {projectContext && (
           <Card className="mb-6 p-4 bg-gradient-to-r from-primary/10 to-accent/10 border-primary/20">
@@ -117,7 +135,7 @@ const SafetyChecklistPage: React.FC = () => {
           </div>
         )}
 
-        <SafetyChecklist onComplete={handleComplete} />
+        {params.has('activity') && !activity ? <p role="alert">{tx(labels.unavailable.am,labels.unavailable.en,labels.unavailable.or)}</p> : <SafetyChecklist onComplete={handleComplete} completionDisabled={!!activity&&!acknowledged} />}
       </div>
     </Layout>
   );

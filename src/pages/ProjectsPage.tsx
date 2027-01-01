@@ -98,9 +98,9 @@ const ProjectsPage: React.FC = () => {
               </h1>
               <p className="text-muted-foreground">
                 {getText(
-                  `${allChemistryProjects.length} hands-on experiments with 3D animations`,
-                  `${allChemistryProjects.length} በ3D አኒሜሽን ያሉ ተግባራዊ ሙከራዎች`,
-                  `Muuxannoo harkaa ${allChemistryProjects.length} animeshiinii 3D waliin`
+                  `${allChemistryProjects.length} virtual science activities`,
+                  `${allChemistryProjects.length} ምናባዊ የሳይንስ ተግባራት`,
+                  `Gochoota saayinsii yaadaa ${allChemistryProjects.length}`
                 )}
               </p>
             </div>

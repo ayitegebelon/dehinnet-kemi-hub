@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -36,6 +37,7 @@ import SafetyInvestigationPage from "./pages/SafetyInvestigationPage";
 import SafetyHistoryPage from "./pages/SafetyHistoryPage";
 import NotFound from "./pages/NotFound";
 
+const ActivityPage = lazy(() => import('./pages/ActivityPage'));
 const queryClient = new QueryClient();
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -65,6 +67,7 @@ const AppRoutes = () => (
     <Route path="/periodic-table" element={<ProtectedRoute><PeriodicTablePage /></ProtectedRoute>} />
     <Route path="/calculator" element={<ProtectedRoute><RecipeCalculatorPage /></ProtectedRoute>} />
     <Route path="/safety" element={<ProtectedRoute><SafetyChecklistPage /></ProtectedRoute>} />
+    <Route path="/activities/:activityKey" element={<ProtectedRoute><Suspense fallback={<div role="status" className="p-8">…</div>}><ActivityPage /></Suspense></ProtectedRoute>} />
     <Route path="/projects" element={<ProtectedRoute><ProjectsPage /></ProtectedRoute>} />
     <Route path="/notifications" element={<ProtectedRoute><NotificationsPage /></ProtectedRoute>} />
     <Route path="/ai-assistant" element={<ProtectedRoute><AIAssistantPage /></ProtectedRoute>} />

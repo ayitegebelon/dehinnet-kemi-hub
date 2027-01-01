@@ -76,10 +76,11 @@ const categoryNames = {
 
 interface SafetyChecklistProps {
   onComplete?: () => void;
+  completionDisabled?: boolean;
   experimentType?: string;
 }
 
-const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimentType }) => {
+const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimentType, completionDisabled }) => {
   const { language , tx } = useLanguage();
   const isAmharic = language === 'am';
   const [checkedItems, setCheckedItems] = useState<Record<string, boolean>>({});
@@ -227,7 +228,7 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
       <div className="flex gap-3">
         <Button
           onClick={onComplete}
-          disabled={!allRequiredCompleted}
+          disabled={!allRequiredCompleted || completionDisabled}
           className="flex-1"
           size="lg"
         >

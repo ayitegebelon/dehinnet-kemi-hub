@@ -1,348 +1,37 @@
-import { defaultRecipes, Recipe } from '@/data/activityRecipes';
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
 import Layout from '@/components/layout/Layout';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { toast } from 'sonner';
-import {
-  Search,
-  FlaskConical,
-  Clock,
-  Star,
-  Crown,
-  Lock,
-  CheckCircle,
-  AlertTriangle,
-  Beaker,
-  Sparkles,
-  Shield,
-  Play,
-  BookOpen
-} from 'lucide-react';
-
-const Recipes: React.FC = () => {
-  const { t, language , tx } = useLanguage();
-  const { profile } = useAuth();
-  const navigate = useNavigate();
-  const [recipes, setRecipes] = useState<Recipe[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedRecipe, setSelectedRecipe] = useState<Recipe | null>(null);
-  const [isDetailOpen, setIsDetailOpen] = useState(false);
-
-  const isAmharic = language === 'am';
-  const isPremium = profile?.subscription_tier === 'premium' || profile?.subscription_tier === 'institution';
-
-  useEffect(() => {
-    fetchRecipes();
-  }, []);
-
-  const fetchRecipes = async () => {
-    try {
-      const { data, error } = await supabase
-        .from('recipes')
-        .select('*')
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      
-      if (data && data.length > 0) {
-        setRecipes(data as Recipe[]);
-      } else {
-        setRecipes(defaultRecipes as Recipe[]);
-      }
-    } catch (error) {
-      console.error('Error fetching recipes:', error);
-      setRecipes(defaultRecipes as Recipe[]);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleViewRecipe = (recipe: Recipe) => {
-    if (recipe.is_premium && !isPremium) {
-      toast.error(tx('ይህ ሪሰፒ ፕሪሚየም ብቻ ነው', 'This recipe is premium only'));
-      navigate('/subscription');
-      return;
-    }
-    setSelectedRecipe(recipe);
-    setIsDetailOpen(true);
-  };
-
-  const handleStartExperiment = () => {
-    if (selectedRecipe) {
-      // Store recipe context for safety checklist, then navigate
-      sessionStorage.setItem('projectStartContext', JSON.stringify({
-        projectId: selectedRecipe.id,
-        projectTitle: tx(selectedRecipe.name_am, selectedRecipe.name_en),
-      }));
-      setIsDetailOpen(false);
-      setSelectedRecipe(null);
-      navigate('/safety');
-    }
-  };
-
-  const filteredRecipes = recipes.filter(recipe => {
-    const matchesSearch = (recipe.name_en?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         recipe.name_am?.includes(searchTerm));
-    const matchesCategory = selectedCategory === 'all' || recipe.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
-
-  const categories = ['all', 'soap', 'detergent', 'cleaner', 'cosmetic'];
-
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
-      case 'beginner': return 'bg-success text-success-foreground';
-      case 'intermediate': return 'bg-warning text-warning-foreground';
-      case 'advanced': return 'bg-danger text-danger-foreground';
-      default: return 'bg-muted';
-    }
-  };
-
-  const getCategoryIcon = (category: string) => {
-    switch (category) {
-      case 'soap': return <FlaskConical className="w-4 h-4" />;
-      case 'detergent': return <Sparkles className="w-4 h-4" />;
-      case 'cleaner': return <Beaker className="w-4 h-4" />;
-      default: return <FlaskConical className="w-4 h-4" />;
-    }
-  };
-
-  return (
-    <Layout>
-      <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-science flex items-center justify-center">
-              <FlaskConical className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-bold">{t('nav.recipes')}</h1>
-              <p className="text-muted-foreground">
-                {tx('ከ50+ ሪሰፕቶች ይምረጡ', 'Choose from 50+ recipes')}
-              </p>
-            </div>
-          </div>
-          <div className="relative w-full md:w-64">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder={t('periodic.search')}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-9"
-            />
-          </div>
-        </div>
-
-        {/* Category Tabs */}
-        <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="mb-8">
-          <TabsList className="grid grid-cols-5 w-full max-w-lg">
-            {categories.map((cat) => (
-              <TabsTrigger key={cat} value={cat} className="capitalize">
-                {cat === 'all' ? (tx('ሁሉም', 'All')) : cat}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-
-        {/* Recipe Grid */}
-        {loading ? (
-          <div className="flex justify-center py-12">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-          </div>
-        ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredRecipes.map((recipe) => (
-              <Card 
-                key={recipe.id}
-                className="group overflow-hidden hover:shadow-xl transition-all cursor-pointer relative"
-                onClick={() => handleViewRecipe(recipe)}
-              >
-                {recipe.is_premium && !isPremium && (
-                  <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-10 flex items-center justify-center">
-                    <div className="text-center p-4">
-                      <Lock className="w-8 h-8 mx-auto mb-2 text-ethiopian-gold" />
-                      <p className="font-medium">{tx('ፕሪሚየም ብቻ', 'Premium Only')}</p>
-                      <Button size="sm" className="mt-2 bg-ethiopian-gold text-black hover:bg-ethiopian-gold/90">
-                        <Crown className="w-4 h-4 mr-1" />
-                        {tx('አሳድግ', 'Upgrade')}
-                      </Button>
-                    </div>
-                  </div>
-                )}
-                <CardHeader className="pb-3">
-                  <div className="flex items-start justify-between">
-                    <Badge variant="secondary" className="flex items-center gap-1">
-                      {getCategoryIcon(recipe.category)}
-                      {recipe.category}
-                    </Badge>
-                    {recipe.is_premium && (
-                      <Crown className="w-5 h-5 text-ethiopian-gold" />
-                    )}
-                  </div>
-                  <CardTitle className="text-lg line-clamp-2 group-hover:text-primary transition-colors">
-                    {tx(recipe.name_am, recipe.name_en)}
-                  </CardTitle>
-                  <CardDescription className="line-clamp-2">
-                    {tx(recipe.description_am, recipe.description_en)}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="pb-3">
-                  <div className="flex flex-wrap gap-2">
-                    <Badge className={getDifficultyColor(recipe.difficulty)}>
-                      {t(`recipe.${recipe.difficulty}`)}
-                    </Badge>
-                    {recipe.estimated_time_minutes && (
-                      <Badge variant="outline" className="flex items-center gap-1">
-                        <Clock className="w-3 h-3" />
-                        {recipe.estimated_time_minutes} min
-                      </Badge>
-                    )}
-                  </div>
-                </CardContent>
-                <CardFooter className="pt-0">
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Star className="w-4 h-4 text-ethiopian-gold fill-ethiopian-gold" />
-                    <span>{recipe.success_rate_percent || 95}% success</span>
-                  </div>
-                </CardFooter>
-              </Card>
-            ))}
-          </div>
-        )}
-
-        {/* Recipe Detail Dialog */}
-        <Dialog open={isDetailOpen} onOpenChange={setIsDetailOpen}>
-          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
-            {selectedRecipe && (
-              <>
-                <DialogHeader>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Badge variant="secondary">{selectedRecipe.category}</Badge>
-                    <Badge className={getDifficultyColor(selectedRecipe.difficulty)}>
-                      {t(`recipe.${selectedRecipe.difficulty}`)}
-                    </Badge>
-                    {selectedRecipe.is_premium && (
-                      <Badge className="bg-ethiopian-gold text-black">
-                        <Crown className="w-3 h-3 mr-1" />
-                        {tx('', "Premium")}</Badge>
-                    )}
-                  </div>
-                  <DialogTitle className="text-2xl">
-                    {tx(selectedRecipe.name_am, selectedRecipe.name_en)}
-                  </DialogTitle>
-                  <DialogDescription>
-                    {tx(selectedRecipe.description_am, selectedRecipe.description_en)}
-                  </DialogDescription>
-                </DialogHeader>
-
-                <div className="space-y-6 py-4">
-                  {/* Stats */}
-                  <div className="grid grid-cols-3 gap-4">
-                    <div className="text-center p-3 bg-muted/50 rounded-lg">
-                      <Clock className="w-5 h-5 mx-auto mb-1 text-primary" />
-                      <p className="font-medium">{selectedRecipe.estimated_time_minutes || 60} min</p>
-                      <p className="text-xs text-muted-foreground">{tx('ጊዜ', 'Time')}</p>
-                    </div>
-                    <div className="text-center p-3 bg-muted/50 rounded-lg">
-                      <Star className="w-5 h-5 mx-auto mb-1 text-ethiopian-gold" />
-                      <p className="font-medium">{selectedRecipe.success_rate_percent || 95}%</p>
-                      <p className="text-xs text-muted-foreground">{tx('ስኬት', 'Success')}</p>
-                    </div>
-                    <div className="text-center p-3 bg-muted/50 rounded-lg">
-                      <Shield className="w-5 h-5 mx-auto mb-1 text-success" />
-                      <p className="font-medium">{Array.isArray(selectedRecipe.safety_requirements) ? selectedRecipe.safety_requirements.length : 3}</p>
-                      <p className="text-xs text-muted-foreground">{tx('ደህንነት', 'Safety')}</p>
-                    </div>
-                  </div>
-
-                  {/* Safety Requirements */}
-                  <div>
-                    <h4 className="font-medium flex items-center gap-2 mb-3">
-                      <AlertTriangle className="w-4 h-4 text-warning" />
-                      {tx('የደህንነት መስፈርቶች', 'Safety Requirements')}
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {(Array.isArray(selectedRecipe.safety_requirements) 
-                        ? selectedRecipe.safety_requirements 
-                        : ['Goggles', 'Gloves', 'Ventilation']
-                      ).map((req: string, idx: number) => (
-                        <Badge key={idx} variant="outline" className="border-warning text-warning">
-                          <Shield className="w-3 h-3 mr-1" />
-                          {req}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Ingredients */}
-                  <div>
-                    <h4 className="font-medium flex items-center gap-2 mb-3">
-                      <Beaker className="w-4 h-4 text-primary" />
-                      {t('recipe.ingredients')}
-                    </h4>
-                    <ul className="space-y-2">
-                      {(Array.isArray(selectedRecipe.ingredients) 
-                        ? selectedRecipe.ingredients 
-                        : []
-                      ).map((ing: any, idx: number) => (
-                        <li key={idx} className="flex items-center justify-between p-2 bg-muted/30 rounded">
-                          <span>{ing.name}</span>
-                          <Badge variant="secondary">{ing.amount}</Badge>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Steps */}
-                  <div>
-                    <h4 className="font-medium flex items-center gap-2 mb-3">
-                      <BookOpen className="w-4 h-4 text-primary" />
-                      {t('recipe.steps')}
-                    </h4>
-                    <ol className="space-y-3">
-                      {(Array.isArray(selectedRecipe.steps) 
-                        ? selectedRecipe.steps 
-                        : []
-                      ).map((step: any, idx: number) => (
-                        <li key={idx} className="flex gap-3">
-                          <span className="flex-shrink-0 w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-medium">
-                            {step.step || idx + 1}
-                          </span>
-                          <span className="pt-0.5">{step.instruction}</span>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-
-                <div className="flex gap-3 pt-4">
-                  <Button variant="outline" onClick={() => setIsDetailOpen(false)} className="flex-1">
-                    {t('common.back')}
-                  </Button>
-                  <Button onClick={handleStartExperiment} className="flex-1">
-                    <Play className="w-4 h-4 mr-2" />
-                    {tx('ሙከራ ጀምር', 'Start Experiment')}
-                  </Button>
-                </div>
-              </>
-            )}
-          </DialogContent>
-        </Dialog>
-      </div>
-    </Layout>
-  );
+import { defaultRecipes, Recipe } from '@/data/activityRecipes';
+import { getActivity, recipeActivityKey } from '@/activities/catalog';
+import { labels, text, Localized } from '@/activities/i18n';
+import { readSafety } from '@/activities/safety';
+import { activityPath } from '@/activities/rules';
+import { Search, FlaskConical, Clock, Star, Lock, Shield, Play, Beaker } from 'lucide-react';
+const Recipes:React.FC=()=>{
+ const {t,tx}=useLanguage();const {user,profile}=useAuth();const l=(v:Localized)=>tx(v.am,v.en,v.or);const [search,setSearch]=useState('');const [category,setCategory]=useState('all');const [selected,setSelected]=useState<Recipe|null>(null);
+ const premium=profile?.subscription_tier==='premium'||profile?.subscription_tier==='institution';
+ const query=useQuery({queryKey:['recipes'],queryFn:async()=>{const {data,error}=await supabase.from('recipes').select('*').order('created_at',{ascending:false});if(error)throw error;return data as Recipe[];}});
+ const recipes=query.data?.length?query.data:defaultRecipes as Recipe[];
+ const activity=(r:Recipe)=>getActivity(recipeActivityKey(r)||'');
+ const title=(r:Recipe)=>{const a=activity(r);return a?l(a.title):tx(r.name_am,r.name_en);};const description=(r:Recipe)=>{const a=activity(r);return a?l(a.description):tx(r.description_am,r.description_en);};
+ const filtered=recipes.filter(r=>(title(r).toLowerCase().includes(search.toLowerCase())||r.name_en.toLowerCase().includes(search.toLowerCase())||r.name_am.includes(search))&&(category==='all'||r.category===category));
+ const cats={all:text('All','ሁሉም','Hunda'),soap:text('Soap','ሳሙና','Saamunaa'),detergent:text('Detergent','ማጠቢያ','Detergent'),cleaner:text('Cleaner','ማጽጃ','Qulqulleessaa'),cosmetic:text('Cosmetic','መዋቢያ','Miidhagina')};const a=selected?activity(selected):undefined;
+ return <Layout><div className="container mx-auto px-4 py-8"><div className="flex flex-wrap justify-between items-center gap-4 mb-6"><div className="flex gap-3 items-center"><div className="rounded-xl bg-primary/15 p-3 text-primary"><FlaskConical/></div><div><h1 className="text-2xl font-bold">{t('nav.recipes')}</h1><p className="text-muted-foreground">{tx(`${recipes.length} ተفاعላዊ ሪሰፕቶችን ያስሱ`,`Explore ${recipes.length} Interactive Recipes`,`Qophii walitti hirmaannaa ${recipes.length} sakatta’i`)}</p></div></div><div className="relative w-full md:w-72"><Search className="absolute left-3 top-3 w-4 h-4 text-muted-foreground"/><Input className="pl-10" aria-label={t('periodic.search')} placeholder={t('periodic.search')} value={search} onChange={e=>setSearch(e.target.value)}/></div></div>
+ {query.isError&&<div role="alert" className="rounded-xl border border-warning p-4 mb-4"><p>{tx('የተቀመጡ ሪሰፕቶችን መጫን አልተቻለም። ዋናዎቹ አራት ሪሰፕቶች በታች ይገኛሉ።','Saved recipes could not be loaded. The four built-in recipes remain available below.','Qophii olkaa’ame fe’uun hin danda’amne. Qophiin afran bu’uuraa gadii jiru.')}</p><Button variant="outline" size="sm" onClick={()=>query.refetch()}>{l(labels.retry)}</Button></div>}
+ <Tabs value={category} onValueChange={setCategory} className="mb-6"><TabsList className="flex flex-wrap h-auto">{Object.entries(cats).map(([key,v])=><TabsTrigger key={key} value={key}>{l(v)}</TabsTrigger>)}</TabsList></Tabs>
+ {query.isPending?<p role="status" className="p-12 text-center">{l(labels.loading)}</p>:<div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">{filtered.map(r=><Card key={r.id} className="overflow-hidden flex flex-col"><div className="h-36 bg-gradient-to-br from-primary/20 via-card to-accent/20 flex items-center justify-center"><FlaskConical className="w-14 h-14 text-primary/70"/></div><CardHeader><div className="flex gap-2 justify-between"><Badge variant="secondary">{tx('',r.difficulty==='beginner'?'Beginner':r.difficulty==='intermediate'?'Intermediate':'Advanced')}</Badge>{r.is_premium&&<Badge variant="outline"><Lock className="w-3 h-3 mr-1"/>{tx('ፕሪሚየም','Premium','Premium')}</Badge>}</div><CardTitle className="text-lg">{title(r)}</CardTitle></CardHeader><CardContent className="space-y-4 flex-1 flex flex-col"><p className="text-sm text-muted-foreground flex-1">{description(r)}</p><div className="flex justify-between text-sm text-muted-foreground"><span className="flex gap-1"><Clock className="w-4 h-4"/>{r.estimated_time_minutes} {tx('ደቂቃ','min','daqiiqaa')}</span><span className="flex gap-1"><Star className="w-4 h-4"/>{r.success_rate_percent}%</span></div><Button variant="outline" className="w-full" onClick={()=>setSelected(r)}>{tx('ሪሰፒ እይ','View Recipe','Qophii ilaali')}</Button></CardContent></Card>)}</div>}
+ {!query.isPending&&filtered.length===0&&<p className="text-center p-12">{tx('ሪሰፒ አልተገኘም','No recipes found','Qophiin hin argamne')}</p>}
+ <Dialog open={!!selected} onOpenChange={open=>{if(!open)setSelected(null);}}><DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">{selected&&<><DialogHeader><DialogTitle>{title(selected)}</DialogTitle><DialogDescription>{description(selected)}</DialogDescription></DialogHeader><div className="flex gap-3 flex-wrap"><Badge variant="outline"><Clock className="w-3 h-3 mr-1"/>{selected.estimated_time_minutes} {tx('ደቂቃ','min','daqiiqaa')}</Badge><Badge variant="outline">{selected.success_rate_percent}%</Badge></div>{a&&<section className="rounded-xl border p-4 space-y-3"><h3 className="font-semibold flex gap-2"><Beaker className="w-5 h-5"/>{l(labels.objects)}</h3><div className="flex flex-wrap gap-2">{a.objects.map(o=><Badge key={o.id} variant="secondary">{l(o.name)}</Badge>)}</div><p className="text-sm text-muted-foreground">{l(a.explanation)}</p></section>}<p className="text-warning text-sm flex gap-2 border border-warning/30 rounded-xl p-3"><Shield className="w-5 h-5 shrink-0"/>{l(labels.safety)}</p>{selected.is_premium&&!premium?<p>{l(labels.premium)}</p>:a?<Button asChild><Link to={user&&readSafety(user.id,a.key)>Date.now()?activityPath(a.key):`/safety?activity=${encodeURIComponent(a.key)}`}><Play className="w-4 h-4 mr-2"/>{l(labels.continue)}</Link></Button>:<p>{tx('ለዚህ ሪሰፒ የ3D ተግባር ገና የለም።','A 3D activity has not yet been prepared for this recipe.','Qophii kanaaf gochi 3D ammatti hin qophoofne.')}</p>}<Button variant="outline" onClick={()=>setSelected(null)}>{t('common.back')}</Button></>}</DialogContent></Dialog>
+ </div></Layout>;
 };
-
 export default Recipes;
