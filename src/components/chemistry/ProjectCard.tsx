@@ -70,7 +70,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClick, isSafetyVer
       onClick={onClick}
     >
       {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       
       {/* 3D Equipment Preview */}
       <div className="relative h-40 bg-gradient-to-b from-muted/50 to-muted/20 flex items-center justify-center overflow-hidden">

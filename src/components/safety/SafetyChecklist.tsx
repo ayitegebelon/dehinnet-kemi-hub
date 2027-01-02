@@ -170,6 +170,8 @@ const SafetyChecklist: React.FC<SafetyChecklistProps> = ({ onComplete, experimen
                   )}
                 >
                   <Checkbox
+                    aria-label={tx(item.labelAm, item.labelEn)}
+                    onClick={event => event.stopPropagation()}
                     checked={checkedItems[item.id] || false}
                     onCheckedChange={() => toggleItem(item.id)}
                     className="data-[state=checked]:bg-primary data-[state=checked]:border-primary"

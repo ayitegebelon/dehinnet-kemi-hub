@@ -8,6 +8,8 @@ import ProjectDetailModal from '@/components/chemistry/ProjectDetailModal';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { useAuth } from '@/contexts/AuthContext';
+import { readSafety } from '@/activities/safety';
 import { useProjectSafety } from '@/hooks/useProjectSafety';
 import { toast } from 'sonner';
 import { 
@@ -22,6 +24,7 @@ import {
 
 const ProjectsPage: React.FC = () => {
   const { language } = useLanguage();
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const { getStartContext, clearStartContext, isSafetyVerified } = useProjectSafety();
   
@@ -186,7 +189,7 @@ const ProjectsPage: React.FC = () => {
                 key={project.id}
                 project={project}
                 onClick={() => setSelectedProject(project)}
-                isSafetyVerified={isSafetyVerified(project.id)}
+                isSafetyVerified={!!user && readSafety(user.id, `project:${project.id}`) > Date.now()}
               />
             ))}
           </div>
